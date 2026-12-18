@@ -1,0 +1,7 @@
+# Changelog
+
+## 2026-12-16
+- Initial hub: 12-week plan, system design, components, DSA, Java, Spring and AI tracks, revision sheets, mocks and question drill. All pages marked reviewed.
+
+## 2026-12-18
+- Study plan: Java moves to weeks 1 to 3 (collections and concurrency, language core and modern Java in week 1; JVM and GC in week 3) so it comes before the LLD case studies, which are written in Java. Playbook and fundamentals move to week 2 with the LLD principles. LLD case studies run weeks 3 to 5. DSA order unchanged.

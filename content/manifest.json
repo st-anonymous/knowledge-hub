@@ -1,0 +1,1846 @@
+{
+ "title": "Tech knowledge hub",
+ "blurb": "Interview prep for SDE2 and SDE3, one area at a time. Each topic goes from fundamentals to internals, with diagrams, code and the questions interviewers actually ask.",
+ "areas": [
+  {
+   "id": "study-plan",
+   "title": "Study plan",
+   "blurb": "What to study each week, with the pages and practice for it.",
+   "sections": [
+    {
+     "id": "weeks",
+     "title": "Weeks",
+     "groups": [
+      {
+       "id": "week-1",
+       "title": "Week 1: 21 to 27 Dec",
+       "blurb": "Java first: collections, concurrency, modern Java, first DSA patterns.",
+       "pages": [
+        {
+         "id": "week-1-plan",
+         "title": "Week 1 checklist",
+         "file": "study-plan/week-1.md",
+         "blurb": "Reading, practice and self-check for the week.",
+         "reviewed": "2026-12-18"
+        }
+       ]
+      },
+      {
+       "id": "week-2",
+       "title": "Week 2: 28 Dec to 3 Jan",
+       "blurb": "Playbook, fundamentals, LLD principles, binary search, monotonic stack.",
+       "pages": [
+        {
+         "id": "week-2-plan",
+         "title": "Week 2 checklist",
+         "file": "study-plan/week-2.md",
+         "blurb": "Reading, practice and self-check for the week.",
+         "reviewed": "2026-12-18"
+        }
+       ]
+      },
+      {
+       "id": "week-3",
+       "title": "Week 3: 4 to 10 Jan",
+       "blurb": "LLD case studies, JVM and GC, heaps and trees.",
+       "pages": [
+        {
+         "id": "week-3-plan",
+         "title": "Week 3 checklist",
+         "file": "study-plan/week-3.md",
+         "blurb": "Reading, practice and self-check for the week.",
+         "reviewed": "2026-12-18"
+        }
+       ]
+      },
+      {
+       "id": "week-4",
+       "title": "Week 4: 11 to 17 Jan",
+       "blurb": "Kafka refresh, PostgreSQL, Redis, three LLD case studies, graphs.",
+       "pages": [
+        {
+         "id": "week-4-plan",
+         "title": "Week 4 checklist",
+         "file": "study-plan/week-4.md",
+         "blurb": "Reading, practice and self-check for the week.",
+         "reviewed": "2026-12-18"
+        }
+       ]
+      },
+      {
+       "id": "week-5",
+       "title": "Week 5: 18 to 24 Jan",
+       "blurb": "Kubernetes, API gateway, last LLD case studies, shortest paths, union-find.",
+       "pages": [
+        {
+         "id": "week-5-plan",
+         "title": "Week 5 checklist",
+         "file": "study-plan/week-5.md",
+         "blurb": "Reading, practice and self-check for the week.",
+         "reviewed": "2026-12-18"
+        }
+       ]
+      },
+      {
+       "id": "week-6",
+       "title": "Week 6: 25 to 31 Jan",
+       "blurb": "Elasticsearch, Cassandra, consolidation, backtracking, tries.",
+       "pages": [
+        {
+         "id": "week-6-plan",
+         "title": "Week 6 checklist",
+         "file": "study-plan/week-6.md",
+         "blurb": "Reading, practice and self-check for the week.",
+         "reviewed": "2026-12-16"
+        }
+       ]
+      },
+      {
+       "id": "week-7",
+       "title": "Week 7: 1 to 7 Feb",
+       "blurb": "Flink, Spark, comparisons, Spring core and Boot, URL shortener, rate limiter HLD, DP part 1.",
+       "pages": [
+        {
+         "id": "week-7-plan",
+         "title": "Week 7 checklist",
+         "file": "study-plan/week-7.md",
+         "blurb": "Reading, practice and self-check for the week.",
+         "reviewed": "2026-12-16"
+        }
+       ]
+      },
+      {
+       "id": "week-8",
+       "title": "Week 8: 8 to 14 Feb",
+       "blurb": "Spring MVC, transactions, JPA; chat, news feed, notification HLDs; DP part 2.",
+       "pages": [
+        {
+         "id": "week-8-plan",
+         "title": "Week 8 checklist",
+         "file": "study-plan/week-8.md",
+         "blurb": "Reading, practice and self-check for the week.",
+         "reviewed": "2026-12-16"
+        }
+       ]
+      },
+      {
+       "id": "week-9",
+       "title": "Week 9: 15 to 21 Feb",
+       "blurb": "Spring Security, microservices, testing; video, ride hailing, payments; greedy and intervals.",
+       "pages": [
+        {
+         "id": "week-9-plan",
+         "title": "Week 9 checklist",
+         "file": "study-plan/week-9.md",
+         "blurb": "Reading, practice and self-check for the week.",
+         "reviewed": "2026-12-16"
+        }
+       ]
+      },
+      {
+       "id": "week-10",
+       "title": "Week 10: 22 to 28 Feb",
+       "blurb": "AI basics, prompting, RAG, vector DBs; distributed cache, autocomplete; bits and linked lists.",
+       "pages": [
+        {
+         "id": "week-10-plan",
+         "title": "Week 10 checklist",
+         "file": "study-plan/week-10.md",
+         "blurb": "Reading, practice and self-check for the week.",
+         "reviewed": "2026-12-16"
+        }
+       ]
+      },
+      {
+       "id": "week-11",
+       "title": "Week 11: 1 to 7 Mar",
+       "blurb": "Agents, evals, GenAI design; web crawler, ticket booking; revision sheets.",
+       "pages": [
+        {
+         "id": "week-11-plan",
+         "title": "Week 11 checklist",
+         "file": "study-plan/week-11.md",
+         "blurb": "Reading, practice and self-check for the week.",
+         "reviewed": "2026-12-16"
+        }
+       ]
+      },
+      {
+       "id": "week-12",
+       "title": "Week 12: 8 to 14 Mar",
+       "blurb": "Mocks every day, question drill, final checklist.",
+       "pages": [
+        {
+         "id": "week-12-plan",
+         "title": "Week 12 checklist",
+         "file": "study-plan/week-12.md",
+         "blurb": "Reading, practice and self-check for the week.",
+         "reviewed": "2026-12-16"
+        }
+       ]
+      }
+     ]
+    },
+    {
+     "id": "revision",
+     "title": "Revision sheets",
+     "groups": [
+      {
+       "id": "revision-sheets",
+       "title": "One page per track",
+       "pages": [
+        {
+         "id": "rev-system-design",
+         "title": "System design",
+         "file": "revision/system-design.md",
+         "blurb": "HLD script, numbers, fundamentals and case studies in one line each.",
+         "reviewed": "2026-12-16"
+        },
+        {
+         "id": "rev-components",
+         "title": "Components",
+         "file": "revision/components.md",
+         "blurb": "Kafka, Postgres, Redis, Kubernetes, ES, Cassandra, Flink, Spark.",
+         "reviewed": "2026-12-16"
+        },
+        {
+         "id": "rev-java-spring",
+         "title": "Java and Spring",
+         "file": "revision/java-spring.md",
+         "blurb": "Internals, concurrency, Spring proxies, transactions, JPA.",
+         "reviewed": "2026-12-16"
+        },
+        {
+         "id": "rev-dsa",
+         "title": "DSA patterns",
+         "file": "revision/dsa.md",
+         "blurb": "Signal to pattern to complexity, constraint table, round script.",
+         "reviewed": "2026-12-16"
+        },
+        {
+         "id": "rev-ai",
+         "title": "AI",
+         "file": "revision/ai.md",
+         "blurb": "LLMs, RAG, vector search, agents, evals, GenAI design.",
+         "reviewed": "2026-12-16"
+        }
+       ],
+       "blurb": "One-page summaries per track, with links to every full page."
+      }
+     ]
+    },
+    {
+     "id": "final-prep",
+     "title": "Mocks and final prep",
+     "groups": [
+      {
+       "id": "mock-interviews",
+       "title": "Mock interview scripts",
+       "blurb": "Timed scripts with interviewer prompts and rubrics.",
+       "pages": [
+        {
+         "id": "hld-mock",
+         "title": "System design mock",
+         "file": "mocks/hld-mock.md",
+         "blurb": "60-minute script, five prompts with hidden focus, rubric.",
+         "reviewed": "2026-12-16"
+        },
+        {
+         "id": "coding-lld-mock",
+         "title": "Coding and LLD mock",
+         "file": "mocks/coding-lld-mock.md",
+         "blurb": "DSA pairs in C++ and machine-coding prompts with twists.",
+         "reviewed": "2026-12-16"
+        },
+        {
+         "id": "deep-dive-mock",
+         "title": "Experience and deep-dive mock",
+         "file": "mocks/deep-dive-mock.md",
+         "blurb": "Project stories, internals follow-ups, behavioural questions.",
+         "reviewed": "2026-12-16"
+        }
+       ]
+      },
+      {
+       "id": "final-checklist-g",
+       "title": "Final checklist",
+       "blurb": "What to do in the last two weeks, the day before and in the room.",
+       "pages": [
+        {
+         "id": "final-checklist",
+         "title": "Final checklist",
+         "file": "mocks/final-checklist.md",
+         "blurb": "Two weeks before, the week before, the day before, in the room.",
+         "reviewed": "2026-12-16"
+        }
+       ]
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "system-design",
+   "title": "System design (HLD / LLD)",
+   "blurb": "Building blocks first, then whole-system designs. Component pages explain how each piece works inside and where it breaks; case studies put them together. Code in Java.",
+   "sections": [
+    {
+     "id": "sd-start",
+     "title": "Start here",
+     "groups": [
+      {
+       "id": "sd-playbook",
+       "title": "Interview playbook",
+       "blurb": "How design rounds run at SDE2/3, frameworks for HLD and LLD, estimation.",
+       "pages": [
+        {
+         "id": "playbook-rounds",
+         "title": "Design rounds at SDE2 and SDE3",
+         "file": "system-design/playbook/01-rounds.md",
+         "blurb": "Round types, what is scored, how expectations change by level.",
+         "reviewed": "2026-12-16"
+        },
+        {
+         "id": "playbook-hld",
+         "title": "HLD framework",
+         "file": "system-design/playbook/02-hld-framework.md",
+         "blurb": "A 45-minute plan from requirements to deep dives.",
+         "reviewed": "2026-12-16"
+        },
+        {
+         "id": "playbook-lld",
+         "title": "LLD and machine coding framework",
+         "file": "system-design/playbook/03-lld-framework.md",
+         "blurb": "From requirements to running code in 60 to 90 minutes.",
+         "reviewed": "2026-12-16"
+        },
+        {
+         "id": "playbook-estimation",
+         "title": "Back-of-envelope estimation",
+         "file": "system-design/playbook/04-estimation.md",
+         "blurb": "Numbers to know and a worked example.",
+         "reviewed": "2026-12-16"
+        },
+        {
+         "id": "playbook-signals",
+         "title": "Signals, mistakes and phrasing",
+         "file": "system-design/playbook/05-signals.md",
+         "blurb": "What gets a strong hire, what sinks a round.",
+         "reviewed": "2026-12-16"
+        }
+       ]
+      }
+     ]
+    },
+    {
+     "id": "fundamentals",
+     "title": "Fundamentals",
+     "blurb": "Concepts every design answer leans on.",
+     "groups": [
+      {
+       "id": "scalability",
+       "title": "Scalability and availability",
+       "blurb": "Latency vs throughput, SLAs, redundancy.",
+       "pages": [
+        {
+         "id": "fund-scalability",
+         "title": "Scalability and availability",
+         "file": "system-design/fundamentals/scalability.md",
+         "blurb": "Latency vs throughput, SLAs, redundancy.",
+         "reviewed": "2026-12-16"
+        }
+       ]
+      },
+      {
+       "id": "consistency",
+       "title": "Consistency and consensus",
+       "blurb": "CAP, PACELC, consistency models, Raft.",
+       "pages": [
+        {
+         "id": "fund-consistency",
+         "title": "Consistency and consensus",
+         "file": "system-design/fundamentals/consistency.md",
+         "blurb": "CAP, PACELC, consistency models, Raft.",
+         "reviewed": "2026-12-16"
+        }
+       ]
+      },
+      {
+       "id": "replication-sharding",
+       "title": "Replication and sharding",
+       "blurb": "Leader-follower, quorums, consistent hashing.",
+       "pages": [
+        {
+         "id": "fund-replication-sharding",
+         "title": "Replication and sharding",
+         "file": "system-design/fundamentals/replication-sharding.md",
+         "blurb": "Leader-follower, quorums, consistent hashing.",
+         "reviewed": "2026-12-16"
+        }
+       ]
+      },
+      {
+       "id": "caching",
+       "title": "Caching and CDNs",
+       "blurb": "Patterns, eviction, invalidation, stampedes.",
+       "pages": [
+        {
+         "id": "fund-caching",
+         "title": "Caching and CDNs",
+         "file": "system-design/fundamentals/caching.md",
+         "blurb": "Patterns, eviction, invalidation, stampedes.",
+         "reviewed": "2026-12-16"
+        }
+       ]
+      },
+      {
+       "id": "load-balancing",
+       "title": "Load balancing",
+       "blurb": "L4 vs L7, algorithms, health checks.",
+       "pages": [
+        {
+         "id": "fund-load-balancing",
+         "title": "Load balancing",
+         "file": "system-design/fundamentals/load-balancing.md",
+         "blurb": "L4 vs L7, algorithms, health checks.",
+         "reviewed": "2026-12-16"
+        }
+       ]
+      },
+      {
+       "id": "messaging",
+       "title": "Messaging and async patterns",
+       "blurb": "Queues vs logs, idempotency, retries, backpressure.",
+       "pages": [
+        {
+         "id": "fund-messaging",
+         "title": "Messaging and async patterns",
+         "file": "system-design/fundamentals/messaging.md",
+         "blurb": "Queues vs logs, idempotency, retries, backpressure.",
+         "reviewed": "2026-12-16"
+        }
+       ]
+      },
+      {
+       "id": "distributed-txn",
+       "title": "Distributed transactions",
+       "blurb": "2PC, sagas, outbox, idempotency keys.",
+       "pages": [
+        {
+         "id": "fund-distributed-txn",
+         "title": "Distributed transactions",
+         "file": "system-design/fundamentals/distributed-transactions.md",
+         "blurb": "2PC, sagas, outbox, idempotency keys.",
+         "reviewed": "2026-12-16"
+        }
+       ]
+      },
+      {
+       "id": "rate-limiting",
+       "title": "Rate limiting",
+       "blurb": "Token bucket, sliding window, distributed limits.",
+       "pages": [
+        {
+         "id": "fund-rate-limiting",
+         "title": "Rate limiting",
+         "file": "system-design/fundamentals/rate-limiting.md",
+         "blurb": "Token bucket, sliding window, distributed limits.",
+         "reviewed": "2026-12-16"
+        }
+       ]
+      },
+      {
+       "id": "id-generation",
+       "title": "ID generation",
+       "blurb": "UUIDs, Snowflake, ticket servers.",
+       "pages": [
+        {
+         "id": "fund-id-generation",
+         "title": "ID generation",
+         "file": "system-design/fundamentals/id-generation.md",
+         "blurb": "UUIDs, Snowflake, ticket servers.",
+         "reviewed": "2026-12-16"
+        }
+       ]
+      },
+      {
+       "id": "storage-choices",
+       "title": "Choosing a database",
+       "blurb": "SQL vs NoSQL, indexes, access patterns.",
+       "pages": [
+        {
+         "id": "fund-storage-choices",
+         "title": "Choosing a database",
+         "file": "system-design/fundamentals/storage-choices.md",
+         "blurb": "SQL vs NoSQL, indexes, access patterns.",
+         "reviewed": "2026-12-16"
+        }
+       ]
+      },
+      {
+       "id": "observability",
+       "title": "Observability",
+       "blurb": "Metrics, logs, traces, SLOs.",
+       "pages": [
+        {
+         "id": "fund-observability",
+         "title": "Observability",
+         "file": "system-design/fundamentals/observability.md",
+         "blurb": "Metrics, logs, traces, SLOs.",
+         "reviewed": "2026-12-16"
+        }
+       ]
+      },
+      {
+       "id": "security-basics",
+       "title": "Security basics",
+       "blurb": "AuthN, AuthZ, OAuth 2, JWT, TLS.",
+       "pages": [
+        {
+         "id": "fund-security-basics",
+         "title": "Security basics",
+         "file": "system-design/fundamentals/security.md",
+         "blurb": "AuthN, AuthZ, OAuth 2, JWT, TLS.",
+         "reviewed": "2026-12-16"
+        }
+       ]
+      }
+     ]
+    },
+    {
+     "id": "principles",
+     "title": "Design principles",
+     "blurb": "The toolkit LLD answers are judged on.",
+     "groups": [
+      {
+       "id": "patterns",
+       "title": "SOLID and design patterns",
+       "blurb": "The patterns that recur in LLD rounds and the smells they fix.",
+       "pages": [
+        {
+         "id": "lld-patterns",
+         "title": "Design patterns for interviews",
+         "file": "system-design/principles/patterns.md",
+         "blurb": "Pattern table, SOLID, anti-patterns.",
+         "reviewed": "2026-12-16"
+        }
+       ]
+      },
+      {
+       "id": "java-concurrency-lld",
+       "title": "Concurrency for LLD",
+       "blurb": "Find the race, name the invariant, pick the lightest tool.",
+       "pages": [
+        {
+         "id": "lld-concurrency",
+         "title": "Concurrency for LLD",
+         "file": "system-design/principles/concurrency.md",
+         "blurb": "Atomic claims, CAS, lock ordering, producer-consumer.",
+         "reviewed": "2026-12-16"
+        }
+       ]
+      }
+     ]
+    },
+    {
+     "id": "lld",
+     "title": "Low-level design case studies",
+     "blurb": "Object models, patterns, code and concurrency for a single service.",
+     "groups": [
+      {
+       "id": "parking-lot",
+       "title": "Parking lot",
+       "blurb": "The classic LLD: entities, allocation strategy, pricing, concurrency.",
+       "pages": [
+        {
+         "id": "parking-requirements",
+         "title": "Requirements and scope",
+         "file": "system-design/case-studies/lld/parking-lot/01-requirements.md",
+         "blurb": "Clarifying questions and the agreed scope.",
+         "reviewed": "2026-12-16"
+        },
+        {
+         "id": "parking-model",
+         "title": "Domain model and class diagram",
+         "file": "system-design/case-studies/lld/parking-lot/02-domain-model.md",
+         "blurb": "Entities, relationships, responsibilities.",
+         "reviewed": "2026-12-16"
+        },
+        {
+         "id": "parking-patterns",
+         "title": "Patterns and key decisions",
+         "file": "system-design/case-studies/lld/parking-lot/03-patterns.md",
+         "blurb": "Strategy, factory, state, and why.",
+         "reviewed": "2026-12-16"
+        },
+        {
+         "id": "parking-code",
+         "title": "Java implementation",
+         "file": "system-design/case-studies/lld/parking-lot/04-implementation.md",
+         "blurb": "Working core code you can write in 40 minutes.",
+         "reviewed": "2026-12-16"
+        },
+        {
+         "id": "parking-concurrency",
+         "title": "Concurrency and scaling",
+         "file": "system-design/case-studies/lld/parking-lot/05-concurrency-scaling.md",
+         "blurb": "Races on spots, multiple gates, moving to a multi-lot service.",
+         "reviewed": "2026-12-16"
+        },
+        {
+         "id": "parking-questions",
+         "title": "Follow-up questions",
+         "file": "system-design/case-studies/lld/parking-lot/06-interview-questions.md",
+         "blurb": "What interviewers push on, with answers.",
+         "reviewed": "2026-12-16"
+        }
+       ]
+      },
+      {
+       "id": "lru-cache",
+       "title": "LRU cache",
+       "blurb": "HashMap plus doubly linked list, thread safety.",
+       "pages": [
+        {
+         "id": "lld-lru",
+         "title": "LRU cache",
+         "file": "system-design/case-studies/lld/lru-cache/lru-cache.md",
+         "blurb": "O(1) design, thread safety options, TTL and LFU follow-ups.",
+         "reviewed": "2026-12-16"
+        }
+       ]
+      },
+      {
+       "id": "rate-limiter-lld",
+       "title": "Rate limiter",
+       "blurb": "Token bucket, sliding window, thread safety.",
+       "pages": [
+        {
+         "id": "lld-rate-limiter",
+         "title": "Rate limiter",
+         "file": "system-design/case-studies/lld/rate-limiter/rate-limiter.md",
+         "blurb": "Three algorithms behind one interface, injectable clock, contention test.",
+         "reviewed": "2026-12-16"
+        }
+       ]
+      },
+      {
+       "id": "elevator",
+       "title": "Elevator system",
+       "blurb": "Scheduling, state machines, requests.",
+       "pages": [
+        {
+         "id": "lld-elevator",
+         "title": "Elevator system",
+         "file": "system-design/case-studies/lld/elevator/elevator.md",
+         "blurb": "LOOK scheduling, dispatch strategy, actor-style controller.",
+         "reviewed": "2026-12-16"
+        }
+       ]
+      },
+      {
+       "id": "splitwise",
+       "title": "Expense sharing",
+       "blurb": "Balances, simplification, ledgers.",
+       "pages": [
+        {
+         "id": "lld-splitwise",
+         "title": "Expense sharing",
+         "file": "system-design/case-studies/lld/splitwise/expense-sharing.md",
+         "blurb": "Exact money, split strategies, net balances, debt simplification.",
+         "reviewed": "2026-12-16"
+        }
+       ]
+      },
+      {
+       "id": "booking",
+       "title": "Movie ticket booking",
+       "blurb": "Seat locking, holds, payments.",
+       "pages": [
+        {
+         "id": "lld-movie-booking",
+         "title": "Movie ticket booking",
+         "file": "system-design/case-studies/lld/booking/movie-booking.md",
+         "blurb": "Seat holds with TTL, all-or-nothing, payment outside the lock.",
+         "reviewed": "2026-12-16"
+        }
+       ]
+      },
+      {
+       "id": "vending-machine",
+       "title": "Vending machine",
+       "blurb": "State pattern, inventory, change.",
+       "pages": [
+        {
+         "id": "lld-vending",
+         "title": "Vending machine",
+         "file": "system-design/case-studies/lld/vending-machine/vending-machine.md",
+         "blurb": "State pattern and bounded change-making.",
+         "reviewed": "2026-12-16"
+        }
+       ]
+      },
+      {
+       "id": "logger",
+       "title": "Logging framework",
+       "blurb": "Levels, appenders, chain of responsibility.",
+       "pages": [
+        {
+         "id": "lld-logger",
+         "title": "Logging framework",
+         "file": "system-design/case-studies/lld/logger/logger.md",
+         "blurb": "Appenders, formatters, hierarchy, bounded async queue.",
+         "reviewed": "2026-12-16"
+        }
+       ]
+      },
+      {
+       "id": "notification-lld",
+       "title": "Notification service",
+       "blurb": "Channels, templates, retries.",
+       "pages": [
+        {
+         "id": "lld-notification",
+         "title": "Notification service",
+         "file": "system-design/case-studies/lld/notification/notification.md",
+         "blurb": "Channels, templates, retries with jitter, idempotency.",
+         "reviewed": "2026-12-16"
+        }
+       ]
+      },
+      {
+       "id": "snake-ladder",
+       "title": "Snake and ladder",
+       "blurb": "Game loop, board model, extensibility.",
+       "pages": [
+        {
+         "id": "lld-snake-ladder",
+         "title": "Snake and ladder",
+         "file": "system-design/case-studies/lld/snake-ladder/snake-ladder.md",
+         "blurb": "Machine coding: model, validation, injectable dice.",
+         "reviewed": "2026-12-16"
+        }
+       ]
+      }
+     ]
+    },
+    {
+     "id": "components",
+     "title": "Components",
+     "blurb": "One folder per component: architecture, internals, trade-offs and a question bank.",
+     "groups": [
+      {
+       "id": "kafka",
+       "title": "Kafka",
+       "blurb": "Distributed commit log: partitions, replication, consumer groups, exactly-once.",
+       "pages": [
+        {
+         "id": "kafka-overview",
+         "title": "Overview and when to use it",
+         "file": "system-design/components/kafka/01-overview.md",
+         "blurb": "The log abstraction, core vocabulary, Kafka vs queues.",
+         "reviewed": "2026-12-16"
+        },
+        {
+         "id": "kafka-architecture",
+         "title": "Architecture and KRaft",
+         "file": "system-design/components/kafka/02-architecture.md",
+         "blurb": "Brokers, controllers, topics, partitions, request flow.",
+         "reviewed": "2026-12-16"
+        },
+        {
+         "id": "kafka-replication",
+         "title": "Replication and durability",
+         "file": "system-design/components/kafka/03-replication.md",
+         "blurb": "Leaders, ISR, high watermark, acks, min.insync.replicas.",
+         "reviewed": "2026-12-16"
+        },
+        {
+         "id": "kafka-producers",
+         "title": "Producers",
+         "file": "system-design/components/kafka/04-producers.md",
+         "blurb": "Batching, partitioning, idempotence, ordering.",
+         "reviewed": "2026-12-16"
+        },
+        {
+         "id": "kafka-consumers",
+         "title": "Consumers and groups",
+         "file": "system-design/components/kafka/05-consumers.md",
+         "blurb": "Group coordination, rebalancing, offsets, lag.",
+         "reviewed": "2026-12-16"
+        },
+        {
+         "id": "kafka-semantics",
+         "title": "Delivery semantics and transactions",
+         "file": "system-design/components/kafka/06-semantics.md",
+         "blurb": "At-most, at-least and exactly-once in practice.",
+         "reviewed": "2026-12-16"
+        },
+        {
+         "id": "kafka-storage",
+         "title": "Storage internals",
+         "file": "system-design/components/kafka/07-storage.md",
+         "blurb": "Segments, indexes, retention, compaction, tiered storage, why it is fast.",
+         "reviewed": "2026-12-16"
+        },
+        {
+         "id": "kafka-patterns",
+         "title": "Design patterns and operations",
+         "file": "system-design/components/kafka/08-patterns-ops.md",
+         "blurb": "Partition sizing, hot keys, DLQs, outbox, schemas, monitoring.",
+         "reviewed": "2026-12-16"
+        },
+        {
+         "id": "kafka-questions",
+         "title": "Interview question bank",
+         "file": "system-design/components/kafka/09-interview-questions.md",
+         "blurb": "Graded questions with model answers.",
+         "reviewed": "2026-12-16"
+        },
+        {
+         "id": "kafka-revision",
+         "title": "Revision sheet",
+         "file": "system-design/components/kafka/10-revision.md",
+         "blurb": "Numbers, mechanisms, decision rules and ten rapid questions.",
+         "reviewed": "2026-12-16"
+        }
+       ]
+      },
+      {
+       "id": "postgres",
+       "title": "PostgreSQL",
+       "blurb": "MVCC, WAL, indexes, replication, vacuum, partitioning.",
+       "pages": [
+        {
+         "id": "pg-internals",
+         "title": "Internals: MVCC, WAL, vacuum",
+         "file": "system-design/components/postgres/01-internals.md",
+         "blurb": "Process model, MVCC costs, what commit waits for, autovacuum.",
+         "reviewed": "2026-12-16"
+        },
+        {
+         "id": "pg-indexes",
+         "title": "Indexes and query planning",
+         "file": "system-design/components/postgres/02-indexes-queries.md",
+         "blurb": "Index types, composite design, EXPLAIN, classic traps.",
+         "reviewed": "2026-12-16"
+        },
+        {
+         "id": "pg-transactions",
+         "title": "Transactions and locking",
+         "file": "system-design/components/postgres/03-transactions-locking.md",
+         "blurb": "Isolation levels, anomalies, row locks, SKIP LOCKED, safe migrations.",
+         "reviewed": "2026-12-16"
+        },
+        {
+         "id": "pg-scaling",
+         "title": "Replication, HA, partitioning, sharding",
+         "file": "system-design/components/postgres/04-scaling-ha.md",
+         "blurb": "Streaming and logical replication, Patroni, partitioning, Citus.",
+         "reviewed": "2026-12-16"
+        },
+        {
+         "id": "pg-questions",
+         "title": "Interview questions",
+         "file": "system-design/components/postgres/05-questions.md",
+         "blurb": "Graded questions and scenarios with model answers.",
+         "reviewed": "2026-12-16"
+        }
+       ]
+      },
+      {
+       "id": "redis",
+       "title": "Redis",
+       "blurb": "Data structures, persistence, clustering, caching patterns.",
+       "pages": [
+        {
+         "id": "redis-core",
+         "title": "Core model and data structures",
+         "file": "system-design/components/redis/01-core.md",
+         "blurb": "Why it is fast, structures per use case, eviction, atomicity.",
+         "reviewed": "2026-12-16"
+        },
+        {
+         "id": "redis-cluster",
+         "title": "Persistence, replication, cluster",
+         "file": "system-design/components/redis/02-persistence-cluster.md",
+         "blurb": "RDB vs AOF, Sentinel, hash slots, hot keys, what you lose.",
+         "reviewed": "2026-12-16"
+        },
+        {
+         "id": "redis-patterns",
+         "title": "Patterns and failure modes",
+         "file": "system-design/components/redis/03-patterns.md",
+         "blurb": "Cache-aside, stampedes, locks and fencing, rate limiting.",
+         "reviewed": "2026-12-16"
+        },
+        {
+         "id": "redis-questions",
+         "title": "Interview questions",
+         "file": "system-design/components/redis/04-questions.md",
+         "blurb": "Graded questions and scenarios with model answers.",
+         "reviewed": "2026-12-16"
+        }
+       ]
+      },
+      {
+       "id": "kubernetes",
+       "title": "Kubernetes",
+       "blurb": "Control plane, scheduling, networking, autoscaling.",
+       "pages": [
+        {
+         "id": "k8s-architecture",
+         "title": "Architecture and the control loop",
+         "file": "system-design/components/kubernetes/01-architecture.md",
+         "blurb": "Components, what apply does, core objects, scheduling.",
+         "reviewed": "2026-12-16"
+        },
+        {
+         "id": "k8s-workloads",
+         "title": "Running a service well",
+         "file": "system-design/components/kubernetes/02-workloads-networking.md",
+         "blurb": "Probes, resources, rollouts, autoscaling, networking.",
+         "reviewed": "2026-12-16"
+        },
+        {
+         "id": "k8s-questions",
+         "title": "Interview questions",
+         "file": "system-design/components/kubernetes/03-questions.md",
+         "blurb": "Graded questions and scenarios with model answers.",
+         "reviewed": "2026-12-16"
+        }
+       ]
+      },
+      {
+       "id": "api-gateway",
+       "title": "API gateway and load balancers",
+       "blurb": "Routing, auth, rate limiting at the edge.",
+       "pages": [
+        {
+         "id": "gateway-page",
+         "title": "Gateway, edge and load balancers",
+         "file": "system-design/components/api-gateway/01-gateway.md",
+         "blurb": "Responsibilities, products, failure modes, auth at the edge.",
+         "reviewed": "2026-12-16"
+        }
+       ]
+      },
+      {
+       "id": "elasticsearch",
+       "title": "Elasticsearch",
+       "blurb": "Inverted index, shards, relevance, near real time.",
+       "pages": [
+        {
+         "id": "es-internals",
+         "title": "How search works inside",
+         "file": "system-design/components/elasticsearch/01-internals.md",
+         "blurb": "Inverted index, write and read paths, refresh, shards.",
+         "reviewed": "2026-12-16"
+        },
+        {
+         "id": "es-design",
+         "title": "Elasticsearch in system design",
+         "file": "system-design/components/elasticsearch/02-in-design.md",
+         "blurb": "CDC sync, relevance, failure modes, scenarios.",
+         "reviewed": "2026-12-16"
+        }
+       ]
+      },
+      {
+       "id": "cassandra",
+       "title": "Cassandra",
+       "blurb": "Wide-column, tunable consistency, LSM trees.",
+       "pages": [
+        {
+         "id": "cassandra-modeling",
+         "title": "Architecture and data modelling",
+         "file": "system-design/components/cassandra/01-architecture-modeling.md",
+         "blurb": "Leaderless ring, LSM, query-first tables, bounded partitions.",
+         "reviewed": "2026-12-16"
+        },
+        {
+         "id": "cassandra-ops",
+         "title": "Consistency, repair, operations",
+         "file": "system-design/components/cassandra/02-consistency-ops.md",
+         "blurb": "Tunable consistency, LWT, tombstones, repair, scenarios.",
+         "reviewed": "2026-12-16"
+        }
+       ]
+      },
+      {
+       "id": "flink",
+       "title": "Flink",
+       "blurb": "Stateful streaming, checkpoints, watermarks, windows.",
+       "pages": [
+        {
+         "id": "flink-page",
+         "title": "Flink",
+         "file": "system-design/components/flink/flink.md",
+         "blurb": "Event time, watermarks, keyed state, checkpoints, exactly-once.",
+         "reviewed": "2026-12-16"
+        }
+       ]
+      },
+      {
+       "id": "spark",
+       "title": "Spark",
+       "blurb": "DAGs, shuffles, partitioning, Catalyst.",
+       "pages": [
+        {
+         "id": "spark-page",
+         "title": "Spark",
+         "file": "system-design/components/spark/spark.md",
+         "blurb": "Stages and shuffles, joins, skew, lakehouse context.",
+         "reviewed": "2026-12-16"
+        }
+       ]
+      },
+      {
+       "id": "comparisons",
+       "title": "Quick comparisons",
+       "blurb": "ClickHouse, RabbitMQ, MongoDB, service mesh, S3 and Iceberg.",
+       "pages": [
+        {
+         "id": "cmp-datastores",
+         "title": "Datastores compared",
+         "file": "system-design/components/comparisons/datastores.md",
+         "blurb": "ClickHouse, MongoDB and a store-selection table.",
+         "reviewed": "2026-12-16"
+        },
+        {
+         "id": "cmp-messaging",
+         "title": "Messaging, mesh and lake",
+         "file": "system-design/components/comparisons/messaging-mesh-lake.md",
+         "blurb": "RabbitMQ vs Kafka vs SQS, service mesh, S3 and Iceberg.",
+         "reviewed": "2026-12-16"
+        }
+       ]
+      }
+     ]
+    },
+    {
+     "id": "hld",
+     "title": "High-level design case studies",
+     "blurb": "End-to-end designs: requirements, estimates, architecture, deep dives.",
+     "groups": [
+      {
+       "id": "url-shortener",
+       "title": "URL shortener",
+       "blurb": "ID generation, redirects, caching, analytics.",
+       "pages": [
+        {
+         "id": "hld-url-shortener",
+         "title": "URL shortener",
+         "file": "system-design/case-studies/hld/url-shortener.md",
+         "blurb": "Key generation, caching, viral links, analytics.",
+         "reviewed": "2026-12-16"
+        }
+       ]
+      },
+      {
+       "id": "rate-limiter-hld",
+       "title": "Distributed rate limiter",
+       "blurb": "Redis counters, consistency, edge enforcement.",
+       "pages": [
+        {
+         "id": "hld-rate-limiter",
+         "title": "Distributed rate limiter",
+         "file": "system-design/case-studies/hld/rate-limiter.md",
+         "blurb": "Redis token bucket, hybrid local limits, failure policy, multi-region.",
+         "reviewed": "2026-12-16"
+        }
+       ]
+      },
+      {
+       "id": "chat-system",
+       "title": "Chat system",
+       "blurb": "WebSockets, fan-out, delivery receipts, presence.",
+       "pages": [
+        {
+         "id": "hld-chat",
+         "title": "Chat system",
+         "file": "system-design/case-studies/hld/chat.md",
+         "blurb": "WebSockets, ordering, offline sync, group fan-out, presence.",
+         "reviewed": "2026-12-16"
+        }
+       ]
+      },
+      {
+       "id": "news-feed",
+       "title": "News feed",
+       "blurb": "Fan-out on write vs read, ranking, caching.",
+       "pages": [
+        {
+         "id": "hld-news-feed",
+         "title": "News feed",
+         "file": "system-design/case-studies/hld/news-feed.md",
+         "blurb": "Hybrid fan-out, celebrities, ranking, pagination.",
+         "reviewed": "2026-12-16"
+        }
+       ]
+      },
+      {
+       "id": "notification-hld",
+       "title": "Notification system",
+       "blurb": "Priorities, providers, retries, preferences.",
+       "pages": [
+        {
+         "id": "hld-notification",
+         "title": "Notification system",
+         "file": "system-design/case-studies/hld/notification.md",
+         "blurb": "Priority isolation, idempotency, failover, campaigns.",
+         "reviewed": "2026-12-16"
+        }
+       ]
+      },
+      {
+       "id": "video-streaming",
+       "title": "Video streaming",
+       "blurb": "Transcoding, CDN, adaptive bitrate.",
+       "pages": [
+        {
+         "id": "hld-video",
+         "title": "Video streaming",
+         "file": "system-design/case-studies/hld/video-streaming.md",
+         "blurb": "Upload, parallel transcoding, adaptive bitrate, CDN.",
+         "reviewed": "2026-12-16"
+        }
+       ]
+      },
+      {
+       "id": "ride-hailing",
+       "title": "Ride hailing",
+       "blurb": "Geo-indexing, matching, location updates.",
+       "pages": [
+        {
+         "id": "hld-ride-hailing",
+         "title": "Ride hailing",
+         "file": "system-design/case-studies/hld/ride-hailing.md",
+         "blurb": "Location stream, H3 geo index, atomic matching, surge.",
+         "reviewed": "2026-12-16"
+        }
+       ]
+      },
+      {
+       "id": "payments",
+       "title": "Payment system",
+       "blurb": "Ledgers, idempotency, reconciliation.",
+       "pages": [
+        {
+         "id": "hld-payments",
+         "title": "Payment system",
+         "file": "system-design/case-studies/hld/payments.md",
+         "blurb": "Idempotency, payment state machine, double-entry ledger.",
+         "reviewed": "2026-12-16"
+        }
+       ]
+      },
+      {
+       "id": "distributed-cache",
+       "title": "Distributed cache",
+       "blurb": "Sharding, replication, eviction.",
+       "pages": [
+        {
+         "id": "hld-distributed-cache",
+         "title": "Distributed cache",
+         "file": "system-design/case-studies/hld/distributed-cache.md",
+         "blurb": "Consistent hashing, replication, eviction, hot keys.",
+         "reviewed": "2026-12-16"
+        }
+       ]
+      },
+      {
+       "id": "autocomplete",
+       "title": "Search autocomplete",
+       "blurb": "Tries, top-k, freshness.",
+       "pages": [
+        {
+         "id": "hld-autocomplete",
+         "title": "Search autocomplete",
+         "file": "system-design/case-studies/hld/autocomplete.md",
+         "blurb": "Top-k trie, offline aggregation, caching, freshness.",
+         "reviewed": "2026-12-16"
+        }
+       ]
+      },
+      {
+       "id": "web-crawler",
+       "title": "Web crawler",
+       "blurb": "Frontier, politeness, dedup.",
+       "pages": [
+        {
+         "id": "hld-web-crawler",
+         "title": "Web crawler",
+         "file": "system-design/case-studies/hld/web-crawler.md",
+         "blurb": "URL frontier, politeness, dedup with Bloom and SimHash, recrawl.",
+         "reviewed": "2026-12-16"
+        }
+       ]
+      },
+      {
+       "id": "ticket-booking",
+       "title": "Ticket booking at scale",
+       "blurb": "Inventory, contention, fairness.",
+       "pages": [
+        {
+         "id": "hld-ticket-booking",
+         "title": "Ticket booking at scale",
+         "file": "system-design/case-studies/hld/ticket-booking.md",
+         "blurb": "Waiting room, seat holds without overselling, flash crowds.",
+         "reviewed": "2026-12-16"
+        }
+       ]
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "dsa",
+   "title": "Data structures and algorithms",
+   "blurb": "Patterns with C++ templates and curated problems.",
+   "sections": [
+    {
+     "id": "dsa-basics",
+     "title": "Start here",
+     "groups": [
+      {
+       "id": "dsa-cpp-stl",
+       "title": "C++ interview toolkit",
+       "blurb": "Idioms and traps that cost time in timed rounds.",
+       "pages": [
+        {
+         "id": "dsa-cpp",
+         "title": "C++ interview toolkit",
+         "file": "dsa/basics/cpp-toolkit.md",
+         "blurb": "Containers, algorithms, comparators, pitfalls.",
+         "reviewed": "2026-12-16"
+        }
+       ]
+      },
+      {
+       "id": "dsa-complexity",
+       "title": "Pattern recognition",
+       "blurb": "Constraints to approach, and how a senior runs the round.",
+       "pages": [
+        {
+         "id": "dsa-recognition",
+         "title": "Pattern recognition and the senior approach",
+         "file": "dsa/basics/recognition.md",
+         "blurb": "Constraints to complexity, signals to patterns, practice method.",
+         "reviewed": "2026-12-16"
+        }
+       ]
+      }
+     ]
+    },
+    {
+     "id": "dsa-patterns",
+     "title": "Patterns",
+     "groups": [
+      {
+       "id": "dsa-arrays",
+       "title": "Hashing and prefix sums",
+       "blurb": "Subarray counts, balances, 2D prefix, difference arrays.",
+       "pages": [
+        {
+         "id": "dsa-hashing",
+         "title": "Hashing and prefix sums",
+         "file": "dsa/patterns/hashing-prefix.md",
+         "blurb": "Six solved problems in C++ and a practice list.",
+         "reviewed": "2026-12-16"
+        }
+       ]
+      },
+      {
+       "id": "dsa-two-pointers",
+       "title": "Two pointers and sliding window",
+       "blurb": "Opposite ends, variable windows, monotonic deque, exactly-K.",
+       "pages": [
+        {
+         "id": "dsa-window",
+         "title": "Two pointers and sliding window",
+         "file": "dsa/patterns/two-pointers-window.md",
+         "blurb": "Six solved problems in C++ and a practice list.",
+         "reviewed": "2026-12-16"
+        }
+       ]
+      },
+      {
+       "id": "dsa-binary-search",
+       "title": "Binary search and on the answer",
+       "blurb": "Monotonic predicates, minimise the maximum, partition search.",
+       "pages": [
+        {
+         "id": "dsa-bsearch",
+         "title": "Binary search and search on the answer",
+         "file": "dsa/patterns/binary-search.md",
+         "blurb": "One template, five solved problems in C++.",
+         "reviewed": "2026-12-16"
+        }
+       ]
+      },
+      {
+       "id": "dsa-stack",
+       "title": "Monotonic stack",
+       "blurb": "Next greater, histograms, contribution counting.",
+       "pages": [
+        {
+         "id": "dsa-mono-stack",
+         "title": "Monotonic stack",
+         "file": "dsa/patterns/monotonic-stack.md",
+         "blurb": "Six solved problems in C++.",
+         "reviewed": "2026-12-16"
+        }
+       ]
+      },
+      {
+       "id": "dsa-linked-list",
+       "title": "Linked lists",
+       "blurb": "",
+       "pages": [
+        {
+         "id": "dsa-lists-page",
+         "title": "Linked lists",
+         "file": "dsa/patterns/linked-lists.md",
+         "blurb": "Dummy head, fast/slow pointers, reversal, merge sort.",
+         "reviewed": "2026-12-16"
+        }
+       ]
+      },
+      {
+       "id": "dsa-trees",
+       "title": "Trees and BST",
+       "blurb": "",
+       "pages": [
+        {
+         "id": "dsa-trees-bst",
+         "title": "Trees and BST",
+         "file": "dsa/patterns/trees-bst.md",
+         "blurb": "Recursion contracts, bounds, LCA, iterative in-order, serialize.",
+         "reviewed": "2026-12-16"
+        }
+       ]
+      },
+      {
+       "id": "dsa-heaps",
+       "title": "Heaps and top-k",
+       "blurb": "",
+       "pages": [
+        {
+         "id": "dsa-heaps-topk",
+         "title": "Heaps and top-k",
+         "file": "dsa/patterns/heaps-top-k.md",
+         "blurb": "Size-k heaps, quickselect, k-way merge, two heaps.",
+         "reviewed": "2026-12-16"
+        }
+       ]
+      },
+      {
+       "id": "dsa-graphs",
+       "title": "Graphs: BFS, DFS, topological sort",
+       "blurb": "",
+       "pages": [
+        {
+         "id": "dsa-graphs-page",
+         "title": "Graphs: BFS, DFS, topological sort",
+         "file": "dsa/patterns/graphs.md",
+         "blurb": "Multi-source BFS, components, Kahn, cycles, bipartite.",
+         "reviewed": "2026-12-16"
+        }
+       ]
+      },
+      {
+       "id": "dsa-shortest-path",
+       "title": "Shortest paths",
+       "blurb": "",
+       "pages": [
+        {
+         "id": "dsa-paths-page",
+         "title": "Shortest paths",
+         "file": "dsa/patterns/shortest-paths.md",
+         "blurb": "Dijkstra, Bellman-Ford with k stops, 0-1 BFS, Floyd.",
+         "reviewed": "2026-12-16"
+        }
+       ]
+      },
+      {
+       "id": "dsa-union-find",
+       "title": "Union-find",
+       "blurb": "",
+       "pages": [
+        {
+         "id": "dsa-union-find-page",
+         "title": "Union-find",
+         "file": "dsa/patterns/union-find.md",
+         "blurb": "DSU, cycle detection, Kruskal, grouping, online connectivity.",
+         "reviewed": "2026-12-16"
+        }
+       ]
+      },
+      {
+       "id": "dsa-backtracking",
+       "title": "Backtracking",
+       "blurb": "",
+       "pages": [
+        {
+         "id": "dsa-backtracking-page",
+         "title": "Backtracking",
+         "file": "dsa/patterns/backtracking.md",
+         "blurb": "Template, duplicate rules, pruning, N-Queens bitmasks.",
+         "reviewed": "2026-12-16"
+        }
+       ]
+      },
+      {
+       "id": "dsa-dp",
+       "title": "Dynamic programming families",
+       "blurb": "",
+       "pages": [
+        {
+         "id": "dsa-dp-core",
+         "title": "DP part 1: core families",
+         "file": "dsa/patterns/dp-core.md",
+         "blurb": "Linear, knapsack, LIS, two-string, grid, prefix DP.",
+         "reviewed": "2026-12-16"
+        },
+        {
+         "id": "dsa-dp-advanced",
+         "title": "DP part 2: advanced states",
+         "file": "dsa/patterns/dp-advanced.md",
+         "blurb": "Interval, state machine, tree, bitmask and digit DP.",
+         "reviewed": "2026-12-16"
+        }
+       ]
+      },
+      {
+       "id": "dsa-greedy",
+       "title": "Greedy and intervals",
+       "blurb": "",
+       "pages": [
+        {
+         "id": "dsa-greedy-page",
+         "title": "Greedy and intervals",
+         "file": "dsa/patterns/greedy-intervals.md",
+         "blurb": "Exchange arguments, interval patterns, sweep line, where greedy fails.",
+         "reviewed": "2026-12-16"
+        }
+       ]
+      },
+      {
+       "id": "dsa-tries",
+       "title": "Tries and strings",
+       "blurb": "",
+       "pages": [
+        {
+         "id": "dsa-tries-page",
+         "title": "Tries and string search",
+         "file": "dsa/patterns/tries.md",
+         "blurb": "Trie pool, wildcards, word search II, XOR trie, KMP pointers.",
+         "reviewed": "2026-12-16"
+        }
+       ]
+      },
+      {
+       "id": "dsa-bits",
+       "title": "Bit manipulation and math",
+       "blurb": "",
+       "pages": [
+        {
+         "id": "dsa-bits-page",
+         "title": "Bit manipulation and math",
+         "file": "dsa/patterns/bits-math.md",
+         "blurb": "XOR tricks, submasks, modular arithmetic, reservoir sampling.",
+         "reviewed": "2026-12-16"
+        }
+       ]
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "java",
+   "title": "Java",
+   "blurb": "Language, JVM internals, concurrency, collections. Code in Java 21.",
+   "sections": [
+    {
+     "id": "java-core",
+     "title": "Core",
+     "groups": [
+      {
+       "id": "java-core",
+       "title": "Language core",
+       "blurb": "OOP, equals and hashCode, immutability, generics, exceptions.",
+       "pages": [
+        {
+         "id": "java-core-page",
+         "title": "Language core",
+         "file": "java/core.md",
+         "blurb": "equals and hashCode, immutability, generics, exceptions, streams.",
+         "reviewed": "2026-12-16"
+        }
+       ]
+      },
+      {
+       "id": "java-modern",
+       "title": "Modern Java",
+       "blurb": "Records, sealed types, pattern matching, streams.",
+       "pages": [
+        {
+         "id": "java-modern-page",
+         "title": "Modern Java (17 to 25)",
+         "file": "java/modern.md",
+         "blurb": "Records, sealed types, pattern matching, what each LTS added.",
+         "reviewed": "2026-12-16"
+        }
+       ]
+      }
+     ]
+    },
+    {
+     "id": "java-internals",
+     "title": "Internals",
+     "groups": [
+      {
+       "id": "java-collections",
+       "title": "Collections internals",
+       "blurb": "HashMap, ConcurrentHashMap, TreeMap, ArrayList.",
+       "pages": [
+        {
+         "id": "java-hashmap",
+         "title": "HashMap and ConcurrentHashMap",
+         "file": "java/hashmap-chm.md",
+         "blurb": "put, resize, treeification, CAS bins, size counting.",
+         "reviewed": "2026-12-16"
+        }
+       ]
+      },
+      {
+       "id": "java-jvm",
+       "title": "JVM and memory",
+       "blurb": "Heap, stack, class loading, JIT.",
+       "pages": [
+        {
+         "id": "java-jvm-page",
+         "title": "JVM memory, class loading, JIT",
+         "file": "java/jvm.md",
+         "blurb": "Memory areas, container sizing, warm-up, diagnostics.",
+         "reviewed": "2026-12-16"
+        }
+       ]
+      },
+      {
+       "id": "java-gc",
+       "title": "Garbage collection",
+       "blurb": "G1, ZGC, tuning, leaks.",
+       "pages": [
+        {
+         "id": "java-gc-page",
+         "title": "Garbage collection",
+         "file": "java/gc.md",
+         "blurb": "G1 and ZGC, symptoms, tuning order, references.",
+         "reviewed": "2026-12-16"
+        }
+       ]
+      }
+     ]
+    },
+    {
+     "id": "java-concurrency",
+     "title": "Concurrency",
+     "groups": [
+      {
+       "id": "java-threads",
+       "title": "Threads and the memory model",
+       "blurb": "happens-before, volatile, synchronized.",
+       "pages": [
+        {
+         "id": "java-jmm",
+         "title": "Memory model and threads",
+         "file": "java/memory-model.md",
+         "blurb": "Happens-before, volatile, final fields, safe publication.",
+         "reviewed": "2026-12-16"
+        }
+       ]
+      },
+      {
+       "id": "java-executors",
+       "title": "Executors and CompletableFuture",
+       "blurb": "Pools, futures, async composition.",
+       "pages": [
+        {
+         "id": "java-executors-page",
+         "title": "Executors, CompletableFuture, virtual threads",
+         "file": "java/executors.md",
+         "blurb": "Pool sizing, rejection, async composition, Loom.",
+         "reviewed": "2026-12-16"
+        }
+       ]
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "spring",
+   "title": "Spring",
+   "blurb": "Spring Boot internals and the questions around them. Code in Java.",
+   "sections": [
+    {
+     "id": "spring-core",
+     "title": "Core",
+     "groups": [
+      {
+       "id": "spring-di",
+       "title": "Spring Core and DI",
+       "blurb": "Beans, scopes, lifecycle, proxies.",
+       "pages": [
+        {
+         "id": "spring-di-page",
+         "title": "Container, DI and proxies",
+         "file": "spring/core-di.md",
+         "blurb": "Bean lifecycle, scopes, proxies, self-invocation, with a tested mini container.",
+         "reviewed": "2026-12-16"
+        }
+       ]
+      },
+      {
+       "id": "spring-boot",
+       "title": "Spring Boot internals",
+       "blurb": "Auto-configuration, starters, profiles.",
+       "pages": [
+        {
+         "id": "spring-boot-page",
+         "title": "Spring Boot internals",
+         "file": "spring/boot.md",
+         "blurb": "Auto-configuration, configuration precedence, startup, Actuator, versions.",
+         "reviewed": "2026-12-16"
+        }
+       ]
+      }
+     ]
+    },
+    {
+     "id": "spring-web-data",
+     "title": "Web and data",
+     "groups": [
+      {
+       "id": "spring-mvc",
+       "title": "Spring MVC and REST",
+       "blurb": "Request lifecycle, validation, errors.",
+       "pages": [
+        {
+         "id": "spring-mvc-page",
+         "title": "Spring MVC and REST",
+         "file": "spring/mvc.md",
+         "blurb": "Request flow, threading, API design, errors, HTTP clients.",
+         "reviewed": "2026-12-16"
+        }
+       ]
+      },
+      {
+       "id": "spring-tx",
+       "title": "Transactions",
+       "blurb": "Propagation, isolation, proxy pitfalls.",
+       "pages": [
+        {
+         "id": "spring-tx-page",
+         "title": "Transactions",
+         "file": "spring/transactions.md",
+         "blurb": "How @Transactional works, propagation, traps, outbox.",
+         "reviewed": "2026-12-16"
+        }
+       ]
+      },
+      {
+       "id": "spring-jpa",
+       "title": "Spring Data JPA and Hibernate",
+       "blurb": "N+1, fetching, caching, locking.",
+       "pages": [
+        {
+         "id": "spring-jpa-page",
+         "title": "Spring Data JPA and Hibernate",
+         "file": "spring/jpa.md",
+         "blurb": "Persistence context, N+1, batching, locking, when to use SQL.",
+         "reviewed": "2026-12-16"
+        }
+       ]
+      }
+     ]
+    },
+    {
+     "id": "spring-prod",
+     "title": "Production",
+     "groups": [
+      {
+       "id": "spring-security",
+       "title": "Spring Security",
+       "blurb": "Filters, JWT, OAuth 2.",
+       "pages": [
+        {
+         "id": "spring-security-page",
+         "title": "Spring Security",
+         "file": "spring/security.md",
+         "blurb": "Filter chain, JWT resource server, method security, CSRF and CORS.",
+         "reviewed": "2026-12-16"
+        }
+       ]
+      },
+      {
+       "id": "spring-microservices",
+       "title": "Microservice patterns",
+       "blurb": "Config, resilience, discovery, observability.",
+       "pages": [
+        {
+         "id": "spring-micro-page",
+         "title": "Microservice patterns",
+         "file": "spring/microservices.md",
+         "blurb": "Boundaries, sagas, outbox, resilience, monolith or not.",
+         "reviewed": "2026-12-16"
+        }
+       ]
+      },
+      {
+       "id": "spring-testing",
+       "title": "Testing",
+       "blurb": "Slices, Testcontainers, mocks.",
+       "pages": [
+        {
+         "id": "spring-testing-page",
+         "title": "Testing Spring services",
+         "file": "spring/testing.md",
+         "blurb": "Test levels, Testcontainers, testing concurrency, retries and N+1.",
+         "reviewed": "2026-12-16"
+        }
+       ]
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "ai",
+   "title": "AI",
+   "blurb": "LLMs, RAG and agents for engineers. Code in Python.",
+   "sections": [
+    {
+     "id": "ai-foundations",
+     "title": "Foundations",
+     "groups": [
+      {
+       "id": "ai-llm-basics",
+       "title": "How LLMs work",
+       "blurb": "Transformers, tokens, inference, sampling.",
+       "pages": [
+        {
+         "id": "ai-llm-page",
+         "title": "LLM basics for engineers",
+         "file": "ai/llm-basics.md",
+         "blurb": "Tokens, context, sampling, cost and latency budgets.",
+         "reviewed": "2026-12-16"
+        }
+       ]
+      },
+      {
+       "id": "ai-prompting",
+       "title": "Prompting",
+       "blurb": "Patterns, structured output, tool calls.",
+       "pages": [
+        {
+         "id": "ai-prompting-page",
+         "title": "Prompting and structured output",
+         "file": "ai/prompting.md",
+         "blurb": "Templates, schemas, validation and retry, prompt injection.",
+         "reviewed": "2026-12-16"
+        }
+       ]
+      }
+     ]
+    },
+    {
+     "id": "ai-building",
+     "title": "Building with LLMs",
+     "groups": [
+      {
+       "id": "ai-rag",
+       "title": "RAG",
+       "blurb": "Chunking, embeddings, retrieval, reranking.",
+       "pages": [
+        {
+         "id": "ai-rag-page",
+         "title": "RAG end to end",
+         "file": "ai/rag.md",
+         "blurb": "Chunking, embeddings, hybrid retrieval, grounding, retrieval evals.",
+         "reviewed": "2026-12-16"
+        }
+       ]
+      },
+      {
+       "id": "ai-vector-db",
+       "title": "Vector databases",
+       "blurb": "ANN indexes, HNSW, filtering.",
+       "pages": [
+        {
+         "id": "ai-vector-page",
+         "title": "Vector databases",
+         "file": "ai/vector-db.md",
+         "blurb": "Flat, IVF, HNSW, recall vs latency, filtering, pgvector.",
+         "reviewed": "2026-12-16"
+        }
+       ]
+      },
+      {
+       "id": "ai-agents",
+       "title": "Agents and tool use",
+       "blurb": "Loops, planning, memory, MCP.",
+       "pages": [
+        {
+         "id": "ai-agents-page",
+         "title": "Agents and tool use",
+         "file": "ai/agents.md",
+         "blurb": "The agent loop, tool validation, permissions, stop conditions, security.",
+         "reviewed": "2026-12-16"
+        }
+       ]
+      },
+      {
+       "id": "ai-eval",
+       "title": "Evaluation",
+       "blurb": "Offline evals, LLM judges, monitoring.",
+       "pages": [
+        {
+         "id": "ai-eval-page",
+         "title": "Evaluating LLM features",
+         "file": "ai/evaluation.md",
+         "blurb": "Datasets, graders, LLM judges, confidence intervals, regression gates.",
+         "reviewed": "2026-12-16"
+        }
+       ]
+      }
+     ]
+    },
+    {
+     "id": "ai-design",
+     "title": "Design",
+     "groups": [
+      {
+       "id": "ai-system-design",
+       "title": "GenAI system design",
+       "blurb": "A RAG assistant end to end.",
+       "pages": [
+        {
+         "id": "ai-system-design-page",
+         "title": "GenAI system design",
+         "file": "ai/genai-system-design.md",
+         "blurb": "A support assistant end to end: retrieval, tools, safety, cost.",
+         "reviewed": "2026-12-16"
+        }
+       ]
+      }
+     ]
+    }
+   ]
+  }
+ ]
+}
