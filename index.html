@@ -31,6 +31,13 @@ header .brand::before{content:"";width:22px;height:22px;border-radius:6px;backgr
 #menu{display:none;background:none;border:0;color:#fff;width:44px;height:44px;font-size:22px;cursor:pointer}
 #q{flex:1;max-width:520px;margin-left:auto;height:40px;border-radius:10px;border:1px solid #2c333c;padding:0 14px;font-size:16px;background:#1b2128;color:#fff}
 #q::placeholder{color:#9aa4b2}
+#sync-btn{color:#fff;text-decoration:none;font-weight:700;font-size:14px;display:flex;align-items:center;gap:7px;padding:8px 10px;border-radius:8px;white-space:nowrap;min-height:40px}
+#sync-btn:hover{background:#1b2128}
+#sync-btn i{width:9px;height:9px;border-radius:50%;background:#5c6672}
+#sync-btn[data-s=ok] i{background:#3fb950}#sync-btn[data-s=busy] i{background:var(--yel)}#sync-btn[data-s=err] i{background:#f85149}
+.syncf{display:flex;gap:8px;flex-wrap:wrap;margin:14px 0}.syncf input{flex:1;min-width:240px;height:44px;border:1px solid var(--line);border-radius:10px;padding:0 12px;background:var(--bg)}
+.syncf button{border:1px solid var(--line);background:var(--bg);border-radius:10px;padding:8px 16px;cursor:pointer;min-height:44px;font-weight:600}.syncf .ok{background:var(--yel);border-color:var(--yel);color:var(--yelink)}
+.syncmsg{font-weight:600}
 #q:focus{background:#fff;color:#101418;border-color:var(--yel);outline:none}
 .wrap{display:grid;grid-template-columns:300px minmax(0,1fr);min-height:calc(100% - 60px)}
 nav{background:var(--side);border-right:1px solid var(--line);padding:12px 12px 48px;position:sticky;top:60px;height:calc(100vh - 60px);overflow-y:auto;font-size:14.5px;scrollbar-width:thin}
@@ -164,7 +171,7 @@ article input[type=checkbox]{accent-color:var(--ok);width:16px;height:16px;verti
  header .brand{font-size:17px}
 }
 @media(prefers-reduced-motion:reduce){nav,.card,details.qa{transition:none}a.card:hover{transform:none}}
-@media(max-width:600px){article table{font-size:13px}details.qa .a{padding-left:18px}.stats b{font-size:28px}}
+@media(max-width:600px){#sync-btn span{display:none}article table{font-size:13px}details.qa .a{padding-left:18px}.stats b{font-size:28px}}
 </style>
 </head>
 <body>
@@ -172,6 +179,7 @@ article input[type=checkbox]{accent-color:var(--ok);width:16px;height:16px;verti
  <button id="menu" aria-label="Open navigation">&#9776;</button>
  <a class="brand" href="#home">Knowledge hub</a>
  <input id="q" type="search" placeholder="Search notes and questions" autocomplete="off" aria-label="Search">
+ <a id="sync-btn" href="#sync" title="Sync progress across devices"><i></i><span>Sync</span></a>
 </header>
 <div class="wrap">
  <nav id="nav" aria-label="Topics"><div class="load">Loading topics…</div></nav>
@@ -287,7 +295,7 @@ async function showPage(e){
  const qs=art.querySelectorAll('details.qa');
  if(hs.length>2){const t=document.createElement('div');t.className='toc';t.innerHTML=hs.map(h=>`<a href="#${p.id}" data-to="${h.id}">${esc(h.textContent)}</a>`).join('');(art.querySelector('.upd')||art.querySelector('h1'))?.after(t)}
  if(qs.length>3){const b=document.createElement('div');b.className='qbar';b.innerHTML=`<button data-x="1">Expand all answers</button><button data-x="0">Collapse all</button><span style="align-self:center;color:var(--mute)">${qs.length} questions</span>`;(art.querySelector('.toc')||art.querySelector('h1'))?.after(b)}
- $('#rev').onclick=()=>{done[p.id]=!done[p.id];if(!done[p.id])delete done[p.id];store.set('kh-reviewed',done);showPageChrome(p);drawNav()};
+ $('#rev').onclick=()=>{done[p.id]=!done[p.id];if(!done[p.id])delete done[p.id];store.set('kh-reviewed',done);const rt=store.get('kh-reviewed-t',{});rt[p.id]=Date.now();store.set('kh-reviewed-t',rt);Sync.soon();showPageChrome(p);drawNav()};
  window.scrollTo(0,0);
  await enhance(art);
 }
@@ -327,11 +335,79 @@ async function route(){
  if(q.value&&id!=='search')q.value='';
  if(id==='search'&&q.value.trim())return;
  if(id==='drill'){await showDrill();window.scrollTo(0,0);return}
+ if(id==='sync'){Sync.page();window.scrollTo(0,0);return}
  if(!e){showHome();window.scrollTo(0,0);return}
  if(e.kind==='area')showArea(e.a);else if(e.kind==='group')showGroup(e);else await showPage(e);
  if(e.kind!=='page')window.scrollTo(0,0);
 }
 addEventListener('hashchange',route);
+
+// Progress sync: a private GitHub Gist holds reviewed marks and drill history, merged per item by last change
+const Sync=(()=>{
+ const FILE='kh-progress.json',API='https://api.github.com';
+ let cfg=store.get('kh-sync',{}),timer=null,busy=null,last='';
+ const btn=$('#sync-btn');
+ function status(s,msg){btn.dataset.s=s;btn.title=msg||'Sync progress across devices';last=msg||last;const m=$('#sync-status');if(m)m.textContent=last}
+ async function gh(path,opt={}){
+  const r=await fetch(API+path,{...opt,headers:{Authorization:'Bearer '+cfg.token,Accept:'application/vnd.github+json','Content-Type':'application/json'}});
+  if(!r.ok)throw new Error(r.status===401?'GitHub rejected the token (401).':r.status===404?'Not found (404): does the token have the gist scope?':'GitHub error '+r.status);
+  return r.json()}
+ function local(){
+  const rt=store.get('kh-reviewed-t',{}),rv={};
+  for(const id of new Set([...Object.keys(done),...Object.keys(rt)]))rv[id]={v:!!done[id],t:rt[id]||0};
+  return {v:1,reviewed:rv,drill:store.get('kh-drill',{}),drillCleared:store.get('kh-drill-cleared',0)}}
+ function merge(a,b){
+  const out={v:1,reviewed:{},drill:{},drillCleared:Math.max(a.drillCleared||0,b.drillCleared||0)};
+  for(const src of [a.reviewed||{},b.reviewed||{}])for(const[id,e]of Object.entries(src)){const c=out.reviewed[id];if(!c||(e.t||0)>(c.t||0))out.reviewed[id]=e}
+  for(const src of [a.drill||{},b.drill||{}])for(const[k,e]of Object.entries(src)){if((e.t||0)<out.drillCleared&&out.drillCleared)continue;const c=out.drill[k];if(!c||(e.t||0)>(c.t||0))out.drill[k]=e}
+  return out}
+ function apply(d){
+  const nd={},rt={};for(const[id,e]of Object.entries(d.reviewed)){rt[id]=e.t;if(e.v)nd[id]=true}
+  for(const k of Object.keys(done))delete done[k];Object.assign(done,nd);
+  store.set('kh-reviewed',done);store.set('kh-reviewed-t',rt);store.set('kh-drill',d.drill);store.set('kh-drill-cleared',d.drillCleared);
+  for(const k of Object.keys(dr))delete dr[k];Object.assign(dr,d.drill)}
+ async function findGist(){
+  for(let page=1;page<=10;page++){const gs=await gh('/gists?per_page=100&page='+page);const g=gs.find(g=>g.files&&g.files[FILE]);if(g)return g.id;if(gs.length<100)break}
+  const g=await gh('/gists',{method:'POST',body:JSON.stringify({description:'Knowledge hub progress (synced by the site)',public:false,files:{[FILE]:{content:JSON.stringify(local())}}})});
+  return g.id}
+ async function run(){
+  if(!cfg.token)return;
+  if(busy)return busy;
+  busy=(async()=>{
+   status('busy','Syncing…');
+   try{
+    if(!cfg.gist){cfg.gist=await findGist();store.set('kh-sync',cfg)}
+    const g=await gh('/gists/'+cfg.gist),f=g.files[FILE];
+    let remote={};if(f){let txt=f.content;if(f.truncated)txt=await (await fetch(f.raw_url)).text();try{remote=JSON.parse(txt)}catch(e){}}
+    const before=JSON.stringify(local()),m=merge(remote,local()),after=JSON.stringify(m);
+    apply(m);
+    if(after!==JSON.stringify(merge(remote,remote)))await gh('/gists/'+cfg.gist,{method:'PATCH',body:JSON.stringify({files:{[FILE]:{content:after}}})});
+    status('ok','Synced at '+new Date().toLocaleTimeString([], {hour:'2-digit',minute:'2-digit'}));
+    if(before!==JSON.stringify(local())){drawNav();const h=location.hash.slice(1);if(h!=='drill'&&h!=='sync')route()}
+   }catch(e){status('err','Sync failed: '+e.message)}
+   finally{busy=null}})();
+  return busy}
+ function soon(){if(!cfg.token)return;clearTimeout(timer);status('busy','Changes waiting to sync…');timer=setTimeout(run,1500)}
+ function page(){
+  const on=!!cfg.token;
+  main.innerHTML=`<article><h1>Sync progress</h1>
+  <p>Your "reviewed" marks and question drill history are saved in this browser. To keep them in step across devices, the hub can store them in a private GitHub Gist on your account. Changes sync a moment after you make them, and every time the hub opens.</p>
+  ${on?`<p class="syncmsg">Sync is on.${cfg.gist?` Progress is stored in <a href="https://gist.github.com/${esc(cfg.gist)}" target="_blank" rel="noopener">this private gist</a>.`:''}</p>
+  <p id="sync-status">${esc(last)}</p>
+  <div class="syncf"><button class="ok" id="sync-now">Sync now</button><button id="sync-off">Turn off on this device</button></div>`:
+  `<h2>Set it up (once per device)</h2>
+  <ol><li>On GitHub, create a <a href="https://github.com/settings/tokens/new?scopes=gist&amp;description=Knowledge%20hub%20sync" target="_blank" rel="noopener">classic personal access token with only the <code>gist</code> scope</a>. Fine-grained tokens can't access gists. Pick an expiry you're comfortable with.</li>
+  <li>Paste it below. The token stays in this browser's local storage and is only sent to api.github.com.</li>
+  <li>Do the same on your other devices, with the same token or another one from the same account. They all find the same gist.</li></ol>
+  <div class="syncf"><input id="sync-tok" type="password" placeholder="ghp_…" autocomplete="off" aria-label="GitHub token"><button class="ok" id="sync-save">Turn on sync</button></div>
+  <p id="sync-status">${esc(last)}</p>`}
+  <p>Anyone who can use this browser can read the token, so only turn sync on for devices you own.</p></article>`;
+  if(on){$('#sync-now').onclick=()=>run().then(page);$('#sync-off').onclick=()=>{cfg={};store.set('kh-sync',cfg);status('', 'Sync is off on this device.');page()}}
+  else $('#sync-save').onclick=async()=>{const t=$('#sync-tok').value.trim();if(!t)return;cfg={token:t};store.set('kh-sync',cfg);await run();if(btn.dataset.s==='err'){const m=last;cfg={};store.set('kh-sync',cfg);last=m}page()};
+ }
+ if(cfg.token){status('', 'Sync on');addEventListener('visibilitychange',()=>{if(document.visibilityState==='visible')run()})}
+ return {run,soon,page};
+})();
 
 // Question drill: every :::q block across the hub, one at a time, with known/missed tracking
 const QRE=/^:::q(?:\[([^\]]*)\])?[ \t]+(.+)\n([\s\S]*?)^:::[ \t]*$/gm;
@@ -368,7 +444,7 @@ async function showDrill(){
  <div id="d-card"></div></article>`;
  const re=()=>{dopt={area:$('#d-area').value,lvl:$('#d-lvl').value,missed:$('#d-missed').checked};store.set('kh-drill-opt',dopt);showDrill()};
  $('#d-area').onchange=re;$('#d-lvl').onchange=re;$('#d-missed').onchange=re;
- $('#d-clear').onclick=()=>{const b=$('#d-clear');if(b.dataset.sure){dr={};store.set('kh-drill',dr);showDrill()}else{b.dataset.sure='1';b.textContent='Click again to clear'}};
+ $('#d-clear').onclick=()=>{const b=$('#d-clear');if(b.dataset.sure){dr={};store.set('kh-drill',dr);store.set('kh-drill-cleared',Date.now());Sync.soon();showDrill()}else{b.dataset.sure='1';b.textContent='Click again to clear'}};
  drawCard();
 }
 async function drawCard(){
@@ -383,7 +459,7 @@ async function drawCard(){
   const a=$('#d-ans');a.className='ans';a.innerHTML=marked.parse(pre(x.a));
   $('#d-acts').innerHTML='<button class="ok" data-r="ok">I knew it</button><button class="miss" data-r="miss">I missed it</button>';
   $('#d-acts').onclick=e=>{const r=e.target.closest('[data-r]')?.dataset.r;if(!r)return;
-   const c=dr[x.key]||{ok:0,miss:0};c[r]=(c[r]||0)+1;c.last=r;dr[x.key]=c;store.set('kh-drill',dr);dpos++;drawCard()};
+   const c=dr[x.key]||{ok:0,miss:0};c[r]=(c[r]||0)+1;c.last=r;c.t=Date.now();dr[x.key]=c;store.set('kh-drill',dr);Sync.soon();dpos++;drawCard()};
   await enhance(a);
  };
  $('#d-skip').onclick=()=>{dpos++;drawCard()};
@@ -412,7 +488,7 @@ async function search(){
 }
 addEventListener('keydown',e=>{if(e.key==='/'&&document.activeElement!==q){e.preventDefault();q.focus()}});
 
-load().catch(()=>{main.innerHTML='<p>Could not load the topic list.</p>'});
+load().then(()=>Sync.run()).catch(()=>{main.innerHTML='<p>Could not load the topic list.</p>'});
 }
 </script>
 </body>
