@@ -6,3 +6,6 @@
 ## 2026-12-18
 - Study plan: Java moves to weeks 1 to 3 (collections and concurrency, language core and modern Java in week 1; JVM and GC in week 3) so it comes before the LLD case studies, which are written in Java. Playbook and fundamentals move to week 2 with the LLD principles. LLD case studies run weeks 3 to 5. DSA order unchanged.
 - Progress sync: a Sync page in the header keeps reviewed marks and drill history in a private GitHub Gist, so they follow you across devices. Merges per item by last change; no backend needed.
+
+## 2026-12-25
+- Renamed the site to "Knowledge Hub" (browser tab, header and home page) and added a logo, also used as the tab icon and phone home screen icon.

@@ -1,4 +1,4 @@
-# Tech knowledge hub
+# Knowledge Hub
 
 Personal interview prep for SDE2/SDE3: system design (HLD/LLD), components, DSA in C++, Java, Spring and AI, with a 12-week study plan, revision sheets, mock interview scripts and a question drill.
 
