@@ -3,7 +3,9 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Tech knowledge hub</title>
+<title>Knowledge Hub</title>
+<link rel="icon" href="logo.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="apple-touch-icon.png">
 <meta name="claude:search" content="A personal tech interview prep wiki with a sidebar of areas, components and case studies. Each topic is a set of pages with diagrams, code and collapsible interview questions, plus search and a reviewed tick per page. Covers system design (HLD and LLD) components such as Kafka and case studies such as a parking lot; like a private study notebook or docs site.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;500;600;700;800&family=JetBrains+Mono:wght@400;500&display=swap">
@@ -27,7 +29,7 @@ button,input,select{font:inherit;color:inherit}
 :focus-visible{outline:3px solid var(--yel);outline-offset:2px}
 header{position:sticky;top:0;z-index:20;background:var(--hd);border-bottom:1px solid #262c34;color:#fff;display:flex;align-items:center;gap:14px;padding:0 max(16px,2vw);height:60px}
 header .brand{font-size:19px;color:#fff;text-decoration:none;white-space:nowrap;display:flex;align-items:center;gap:10px}
-header .brand::before{content:"";width:22px;height:22px;border-radius:6px;background:var(--yel);box-shadow:inset -7px -7px 0 rgba(16,20,24,.18)}
+header .brand img{width:28px;height:28px;flex:none}
 #menu{display:none;background:none;border:0;color:#fff;width:44px;height:44px;font-size:22px;cursor:pointer}
 #q{flex:1;max-width:520px;margin-left:auto;height:40px;border-radius:10px;border:1px solid #2c333c;padding:0 14px;font-size:16px;background:#1b2128;color:#fff}
 #q::placeholder{color:#9aa4b2}
@@ -168,7 +170,7 @@ article input[type=checkbox]{accent-color:var(--ok);width:16px;height:16px;verti
  .wrap{grid-template-columns:minmax(0,1fr)}
  nav{position:fixed;left:0;top:60px;width:min(320px,88vw);z-index:15;transform:translateX(-105%);transition:transform .2s;box-shadow:0 0 40px rgba(0,0,0,.3)}
  body.nav nav{transform:none}
- header .brand{font-size:17px}
+ header .brand{font-size:17px;gap:8px}header .brand img{width:24px;height:24px}
 }
 @media(prefers-reduced-motion:reduce){nav,.card,details.qa{transition:none}a.card:hover{transform:none}}
 @media(max-width:600px){#sync-btn span{display:none}article table{font-size:13px}details.qa .a{padding-left:18px}.stats b{font-size:28px}}
@@ -177,7 +179,7 @@ article input[type=checkbox]{accent-color:var(--ok);width:16px;height:16px;verti
 <body>
 <header>
  <button id="menu" aria-label="Open navigation">&#9776;</button>
- <a class="brand" href="#home">Knowledge hub</a>
+ <a class="brand" href="#home"><img src="logo.svg" alt="" width="28" height="28">Knowledge Hub</a>
  <input id="q" type="search" placeholder="Search notes and questions" autocomplete="off" aria-label="Search">
  <a id="sync-btn" href="#sync" title="Sync progress across devices"><i></i><span>Sync</span></a>
 </header>
