@@ -78,6 +78,8 @@ Safe publication options: a `final` field, a `volatile` field, a lock, a static 
 - **Lock contention** shows up as BLOCKED threads in thread dumps (`jstack`, JFR). Shrink critical sections, stripe locks, or go lock-free.
 - **Deadlock detection:** thread dumps report Java-level deadlocks; prevent with lock ordering or `tryLock` timeouts (see [concurrency for LLD](#lld-concurrency)).
 
+Next: how [locks and synchronizers](#java-locks-page) and [atomics](#java-atomics-page) are built on these rules.
+
 ## Quick check
 
 :::q[mid] A background thread loops on `while (!stopped)` and never stops after another thread sets `stopped = true`. Why?

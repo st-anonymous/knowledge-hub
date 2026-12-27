@@ -38,6 +38,14 @@ Skim what you know; spend the time on the trade-off tables and the senior questi
 1. [Design patterns for interviews](#lld-patterns): learn the "smell it fixes" column, not definitions.
 2. [Concurrency for LLD](#lld-concurrency): the five-step method and the tool table. It applies last week's memory model and executors, and comes up in every case study.
 
+## Java depth (optional, about 2 hours)
+
+These build on week 1 and pair well with the LLD concurrency page. Skip them if the week is full; [the reading order](#java-references-page) shows where they fit later.
+
+1. [Locks and synchronizers](#java-locks-page): conditions, `tryLock`, and how AQS queues threads.
+2. [Atomics, CAS and lock-free code](#java-atomics-page): the retry loop, ABA, and `LongAdder`.
+3. [The collections framework](#java-collections-page): the choosing table and comparator traps.
+
 ## DSA in C++ (about 6 hours)
 
 1. [Binary search and search on the answer](#dsa-bsearch): solve 8 from the list, including 410, 4 and 2141.

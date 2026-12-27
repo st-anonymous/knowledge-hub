@@ -122,6 +122,8 @@ static long chmCounts() throws Exception {
 
 ## Other collections worth one sentence each
 
+The full comparison, with costs, comparators and views, is in [The collections framework](#java-collections-page).
+
 | Collection | Internals | Interview point |
 |---|---|---|
 | `ArrayList` | Array, grows by 1.5x | Amortised O(1) add; `remove(0)` is O(n) |

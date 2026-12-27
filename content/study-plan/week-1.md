@@ -17,7 +17,7 @@ After each page, close it and answer its "Quick check" questions out loud. Inter
 ## Java: language core and modern Java (about 3 hours)
 
 1. [Language core](#java-core-page): equals and hashCode, immutability, generics and erasure, exceptions, streams.
-2. [Modern Java (17 to 25)](#java-modern-page): records, sealed types, pattern matching. You will use records and sealed hierarchies in the LLD case studies, so write a small example of each now.
+2. [Modern Java (17 to 27)](#java-modern-page): records, sealed types, pattern matching. You will use records and sealed hierarchies in the LLD case studies, so write a small example of each now.
 
 ## DSA in C++ (about 7 hours)
 

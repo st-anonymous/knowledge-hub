@@ -22,9 +22,11 @@ Terms: **stop-the-world (STW) pause**, **throughput** (fraction of time not in G
 |---|---|---|---|
 | Serial | `-XX:+UseSerialGC` | STW, single thread | Tiny heaps, CLI tools, small containers (1 CPU) |
 | Parallel | `-XX:+UseParallelGC` | STW, many threads | Batch jobs: maximum throughput, pauses do not matter |
-| **G1** (default) | `-XX:+UseG1GC` | Mostly short, target `MaxGCPauseMillis` (200 ms default) | General services, heaps from 1 GB to tens of GB |
+| **G1** (default; see note) | `-XX:+UseG1GC` | Mostly short, target `MaxGCPauseMillis` (200 ms default) | General services, heaps from 1 GB to tens of GB |
 | **ZGC** (generational) | `-XX:+UseZGC` | Sub-millisecond, independent of heap size | Latency-sensitive services, large heaps (to many TB) |
 | Shenandoah | `-XX:+UseShenandoahGC` | Sub-10 ms, concurrent compaction | Similar to ZGC; generational mode is a product feature in JDK 25 |
+
+**Default collector:** before JDK 27, the JVM silently chose **Serial** on machines it did not consider server class (fewer than 2 CPUs or under about 2 GB of memory), which includes many small containers. From JDK 27, G1 is the default everywhere (JEP 523). On older versions, set the collector explicitly.
 
 ZGC became generational in JDK 21 and generational is the only mode since JDK 24. Trade-off for low-pause collectors: some throughput and extra CPU and memory headroom (they need room to allocate while collecting).
 
@@ -64,6 +66,8 @@ ZGC became generational in JDK 21 and generational is the only mode since JDK 24
 | Soft | Under memory pressure | Memory-sensitive caches (unpredictable: prefer a bounded cache like Caffeine) |
 | Weak | Next GC if only weakly reachable | `WeakHashMap` metadata keyed by objects, canonicalising maps |
 | Phantom | After finalisation, for cleanup | `Cleaner` instead of `finalize()` (finalisation is deprecated for removal) |
+
+Hands-on commands for GC logs, JFR and heap dumps are in [Profiling and diagnosis](#java-profiling-page).
 
 ## Quick check
 
