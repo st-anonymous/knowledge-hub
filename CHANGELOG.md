@@ -9,3 +9,6 @@
 
 ## 2026-12-25
 - Renamed the site to "Knowledge Hub" (browser tab, header and home page) and added a logo, also used as the tab icon and phone home screen icon.
+
+## 2026-12-27
+- Redis core page: new Lua scripting section (EVAL and EVALSHA, error handling, no rollback, blocking, cluster keys, Functions, Spring usage) and one interview question.

@@ -858,7 +858,7 @@
          "title": "Core model and data structures",
          "file": "system-design/components/redis/01-core.md",
          "blurb": "Why it is fast, structures per use case, eviction, atomicity.",
-         "reviewed": "2026-12-16"
+         "reviewed": "2026-12-27"
         },
         {
          "id": "redis-cluster",
