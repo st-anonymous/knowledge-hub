@@ -35,7 +35,7 @@
          "title": "Week 2 checklist",
          "file": "study-plan/week-2.md",
          "blurb": "Reading, practice and self-check for the week.",
-         "reviewed": "2026-12-27"
+         "reviewed": "2026-12-28"
         }
        ]
       },
@@ -49,7 +49,7 @@
          "title": "Week 3 checklist",
          "file": "study-plan/week-3.md",
          "blurb": "Reading, practice and self-check for the week.",
-         "reviewed": "2026-12-27"
+         "reviewed": "2026-12-28"
         }
        ]
       },
@@ -208,7 +208,7 @@
          "title": "Java and Spring",
          "file": "revision/java-spring.md",
          "blurb": "Internals, concurrency, Spring proxies, transactions, JPA.",
-         "reviewed": "2026-12-27"
+         "reviewed": "2026-12-28"
         },
         {
          "id": "rev-dsa",
@@ -1462,7 +1462,7 @@
   {
    "id": "java",
    "title": "Java",
-   "blurb": "Language, JVM internals, concurrency, collections. Code in Java 21.",
+   "blurb": "Language, JVM internals, concurrency, collections. Targets Java 25 (LTS).",
    "sections": [
     {
      "id": "java-core",
@@ -1478,7 +1478,7 @@
          "title": "Language core",
          "file": "java/core.md",
          "blurb": "equals and hashCode, immutability, generics, exceptions, streams.",
-         "reviewed": "2026-12-27"
+         "reviewed": "2026-12-28"
         }
        ]
       },
@@ -1492,7 +1492,7 @@
          "title": "Objects, classes and dispatch",
          "file": "java/oop.md",
          "blurb": "Pass-by-value, overload vs override, init order, nested classes, enums.",
-         "reviewed": "2026-12-27"
+         "reviewed": "2026-12-28"
         }
        ]
       },
@@ -1506,7 +1506,7 @@
          "title": "Strings, numbers and dates",
          "file": "java/values.md",
          "blurb": "Money, overflow, string pool, code points, time zones, testable clocks.",
-         "reviewed": "2026-12-27"
+         "reviewed": "2026-12-28"
         }
        ]
       },
@@ -1520,7 +1520,7 @@
          "title": "Generics and type erasure",
          "file": "java/generics.md",
          "blurb": "Bridge methods, type tokens, heap pollution, wildcard capture.",
-         "reviewed": "2026-12-27"
+         "reviewed": "2026-12-28"
         }
        ]
       },
@@ -1534,7 +1534,7 @@
          "title": "Lambdas, streams and Optional",
          "file": "java/streams.md",
          "blurb": "Functional interfaces, laziness, collectors, gatherers, Optional.",
-         "reviewed": "2026-12-27"
+         "reviewed": "2026-12-28"
         }
        ]
       },
@@ -1548,7 +1548,7 @@
          "title": "Exceptions, resources and I/O",
          "file": "java/exceptions-io.md",
          "blurb": "try-with-resources, files, I/O models, zero copy, serialization risks.",
-         "reviewed": "2026-12-27"
+         "reviewed": "2026-12-28"
         }
        ]
       },
@@ -1562,7 +1562,7 @@
          "title": "Annotations, reflection and proxies",
          "file": "java/reflection.md",
          "blurb": "Retention, reflection costs, JDK proxies vs CGLIB, modules.",
-         "reviewed": "2026-12-27"
+         "reviewed": "2026-12-28"
         }
        ]
       },
@@ -1573,10 +1573,10 @@
        "pages": [
         {
          "id": "java-modern-page",
-         "title": "Modern Java (17 to 27)",
+         "title": "Modern Java (17 to 25)",
          "file": "java/modern.md",
          "blurb": "Records, sealed types, pattern matching, what each LTS added.",
-         "reviewed": "2026-12-27"
+         "reviewed": "2026-12-28"
         }
        ]
       }
@@ -1596,14 +1596,14 @@
          "title": "HashMap and ConcurrentHashMap",
          "file": "java/hashmap-chm.md",
          "blurb": "put, resize, treeification, CAS bins, size counting.",
-         "reviewed": "2026-12-27"
+         "reviewed": "2026-12-28"
         },
         {
          "id": "java-collections-page",
          "title": "The collections framework",
          "file": "java/collections.md",
          "blurb": "Choosing a collection, costs, comparators, views, blocking queues.",
-         "reviewed": "2026-12-27"
+         "reviewed": "2026-12-28"
         }
        ]
       },
@@ -1617,7 +1617,7 @@
          "title": "JVM memory, class loading, JIT",
          "file": "java/jvm.md",
          "blurb": "Memory areas, container sizing, warm-up, diagnostics.",
-         "reviewed": "2026-12-27"
+         "reviewed": "2026-12-28"
         }
        ]
       },
@@ -1631,7 +1631,7 @@
          "title": "Garbage collection",
          "file": "java/gc.md",
          "blurb": "G1 and ZGC, symptoms, tuning order, references.",
-         "reviewed": "2026-12-27"
+         "reviewed": "2026-12-28"
         }
        ]
       },
@@ -1645,7 +1645,7 @@
          "title": "Profiling, benchmarking and incidents",
          "file": "java/profiling.md",
          "blurb": "Symptom to tool, thread dumps, JFR, leak hunting, JMH, load tests.",
-         "reviewed": "2026-12-27"
+         "reviewed": "2026-12-28"
         }
        ]
       }
@@ -1665,7 +1665,7 @@
          "title": "Memory model and threads",
          "file": "java/memory-model.md",
          "blurb": "Happens-before, volatile, final fields, safe publication.",
-         "reviewed": "2026-12-27"
+         "reviewed": "2026-12-28"
         }
        ]
       },
@@ -1679,7 +1679,7 @@
          "title": "Locks and synchronizers",
          "file": "java/locks.md",
          "blurb": "Conditions, read-write and stamped locks, latches, semaphores, AQS.",
-         "reviewed": "2026-12-27"
+         "reviewed": "2026-12-28"
         }
        ]
       },
@@ -1693,7 +1693,7 @@
          "title": "Atomics, CAS and lock-free code",
          "file": "java/atomics.md",
          "blurb": "CAS loops, ABA, LongAdder, false sharing, VarHandle, ThreadLocal.",
-         "reviewed": "2026-12-27"
+         "reviewed": "2026-12-28"
         }
        ]
       },
@@ -1707,7 +1707,7 @@
          "title": "Executors, CompletableFuture, virtual threads",
          "file": "java/executors.md",
          "blurb": "Pool sizing, rejection, async composition, Loom.",
-         "reviewed": "2026-12-27"
+         "reviewed": "2026-12-28"
         }
        ]
       },
@@ -1721,7 +1721,7 @@
          "title": "Virtual threads and structured concurrency",
          "file": "java/virtual.md",
          "blurb": "Carriers, pinning, migration checks, scoped values, task scopes.",
-         "reviewed": "2026-12-27"
+         "reviewed": "2026-12-28"
         }
        ]
       }
@@ -1741,7 +1741,7 @@
          "title": "Java question bank",
          "file": "java/questions.md",
          "blurb": "Mixed questions on language, collections, concurrency, JVM and versions.",
-         "reviewed": "2026-12-27"
+         "reviewed": "2026-12-28"
         }
        ]
       },
@@ -1755,7 +1755,7 @@
          "title": "Official Java references",
          "file": "java/references.md",
          "blurb": "Guides, specifications, tools and a reading order.",
-         "reviewed": "2026-12-27"
+         "reviewed": "2026-12-28"
         }
        ]
       }

@@ -1,6 +1,6 @@
-# Modern Java (17 to 27)
+# Modern Java (17 to 25)
 
-Interviewers at product companies increasingly expect Java 17+ idioms: records for data, sealed types with pattern matching for closed domain models, and knowing what Java 21 and 25 (the two most recent LTS releases) changed. The latest feature release is 27 (September 2026); the next LTS is planned to be 29 (September 2027). Use them in machine-coding rounds; they make code shorter and safer.
+Interviewers at product companies increasingly expect Java 17+ idioms: records for data, sealed types with pattern matching for closed domain models, and knowing what Java 21 and 25 (the current LTS releases) changed. This hub targets Java 25. Use them in machine-coding rounds; they make code shorter and safer.
 
 ## What changed, LTS to LTS
 
@@ -10,10 +10,8 @@ Interviewers at product companies increasingly expect Java 17+ idioms: records f
 | **21** (LTS) | **Virtual threads**, pattern matching for `switch` and **record patterns**, sequenced collections (`getFirst`, `addFirst`, `reversed`), generational ZGC |
 | 22 to 24 | Unnamed variables `_`, foreign function and memory API (final), stream gatherers (final in 24), class-file API, virtual threads no longer pin on `synchronized` (JEP 491, Java 24) |
 | **25** (LTS) | Scoped values (final), flexible constructor bodies (statements before `super(...)`), module import declarations, compact source files and instance `main`, compact object headers (product), AOT method profiling |
-| 26 | HTTP/3 in `HttpClient`, higher G1 throughput (JEP 522), AOT cache with any collector including ZGC, warnings when reflection changes a `final` field (JEP 500), Applet API removed |
-| 27 | **G1 is the default collector everywhere** (JEP 523), **compact object headers on by default** (JEP 534), post-quantum hybrid key exchange for TLS 1.3, JFR redaction of secrets |
 
-Structured concurrency is still a preview in 27 (its seventh), as are primitive types in patterns and lazy constants; mention them as the direction, not as production API.
+Structured concurrency is still a preview in 25, as are primitive types in patterns and stable values; mention them as the direction, not as production API.
 
 ## Records
 

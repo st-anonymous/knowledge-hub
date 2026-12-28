@@ -108,7 +108,7 @@ static Page load(Callable<String> user, Callable<String> orders) throws Interrup
 | `awaitAll()` | Wait for everything and inspect each result |
 
 :::warn Still changing
-It is in its fifth preview in JDK 25, sixth in 26 and seventh in 27 (JEP 533), so it needs `--enable-preview`. Names and exceptions move between releases: `join()` throws `StructuredTaskScope.FailedException` in 25, and `ExecutionException` in 27. `anySuccessfulResultOrThrow` is called `anySuccessfulOrThrow` in newer previews. Know the idea for interviews, and do not build production code on it yet.
+It is a preview in JDK 25 (its fifth, JEP 505), so it needs `--enable-preview`, and names and exceptions can still change in later releases. Know the idea for interviews, and do not build production code on it yet.
 :::
 
 ## Virtual threads or reactive?
@@ -140,7 +140,7 @@ A clear owner. With `CompletableFuture`, if one call fails, the others keep runn
 :::
 
 :::note Tested
-The fan-out example comes from `ConcurrencyToolsDemo.java` (Java 21). The scoped value and structured concurrency examples come from `StructuredDemo.java`, run on JDK 25 with `--enable-preview`.
+The fan-out example comes from `ConcurrencyToolsDemo.java` (Java 25). The scoped value and structured concurrency examples come from `StructuredDemo.java`, run on JDK 25 with `--enable-preview`.
 :::
 
 **Official references:** [Virtual threads guide](https://docs.oracle.com/en/java/javase/25/core/virtual-threads.html), [Structured concurrency guide](https://docs.oracle.com/en/java/javase/25/core/structured-concurrency.html) and [JEP 505](https://openjdk.org/jeps/505).

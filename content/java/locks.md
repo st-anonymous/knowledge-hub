@@ -193,7 +193,7 @@ If the pool has four threads, all of them are waiting, so the subtasks never sta
 :::
 
 :::note Tested
-The code on this page comes from `ConcurrencyToolsDemo.java` (Java 21) in the hub's `code/java` folder. Its `main` runs each class under contention.
+The code on this page comes from `ConcurrencyToolsDemo.java` (Java 25) in the hub's `code/java` folder. Its `main` runs each class under contention.
 :::
 
 **Official references:** [Java Language Specification, chapter 17](https://docs.oracle.com/javase/specs/jls/se25/html/) and the [Java Core Libraries guide](https://docs.oracle.com/en/java/javase/25/core/index.html).

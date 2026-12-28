@@ -178,7 +178,7 @@ Each intermediate operation adds a stage to a linked list. The terminal operatio
 :::
 
 :::note Tested
-The code comes from `CollectionsStreamsDemo.java` (Java 21) in the hub's `code/java` folder. The gatherer example comes from `StructuredDemo.java`, run on JDK 25.
+The code comes from `CollectionsStreamsDemo.java` (Java 25) in the hub's `code/java` folder. The gatherer example comes from `StructuredDemo.java`, run on JDK 25.
 :::
 
 **Official references:** [Collections and streams on dev.java](https://dev.java/learn/api/collections-and-streams/) and the [Gatherer API](https://dev.java/learn/api/collections-and-streams/streams/gatherers/).

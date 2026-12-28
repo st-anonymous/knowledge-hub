@@ -57,7 +57,7 @@ JFR is an event recorder inside the JVM, with an overhead typically around 1% on
 
 `-XX:StartFlightRecording=maxage=1h,maxsize=200m,filename=/tmp/app.jfr,dumponexit=true`
 
-Look at, in this order: CPU by method, allocation by site, lock contention (`jdk.JavaMonitorEnter`), socket reads over the threshold, GC pauses, and `jdk.VirtualThreadPinned`. From JDK 27, JFR redacts command-line arguments and the values of environment variables and system properties inside the process (JEP 536). Recordings from older versions can contain secrets, so check before you share them.
+Look at, in this order: CPU by method, allocation by site, lock contention (`jdk.JavaMonitorEnter`), socket reads over the threshold, GC pauses, and `jdk.VirtualThreadPinned`. Recordings include command-line arguments, environment variables and system properties, which can contain secrets, so check before you share them.
 
 **Flame graphs:** width is time, height is only stack depth. Look for wide plateaus at the top. async-profiler can sample CPU, allocation, locks and wall-clock time. Use **wall-clock** mode when the service is slow but the CPU is idle.
 

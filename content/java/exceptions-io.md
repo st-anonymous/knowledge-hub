@@ -133,7 +133,7 @@ For most request-response services, blocking code on virtual threads gives simil
 :::
 
 :::note Tested
-The code on this page comes from `LanguageDemo.java` (Java 21) in the hub's `code/java` folder, whose `main` checks every snippet.
+The code on this page comes from `LanguageDemo.java` (Java 25) in the hub's `code/java` folder, whose `main` checks every snippet.
 :::
 
 **Official references:** [Java Core Libraries guide](https://docs.oracle.com/en/java/javase/25/core/index.html) (NIO, serialization filtering) and the [Security Developer Guide](https://docs.oracle.com/en/java/javase/25/security/index.html).

@@ -1,6 +1,6 @@
 # Official Java references
 
-Where to look things up, and in what order to read. Primary sources come first, because blog posts age badly: defaults and previews change every six months.
+Where to look things up, and in what order to read. Primary sources come first, because blog posts age badly: defaults and previews change between releases. Links point to Java 25, the current LTS.
 
 ## Learn a topic
 
@@ -38,9 +38,9 @@ Where to look things up, and in what order to read. Primary sources come first, 
 
 | Source | Use it for |
 |---|---|
-| [Java 27](https://blogs.oracle.com/java/post/the-arrival-of-java-27) and [Java 26](https://blogs.oracle.com/java/post/the-arrival-of-java-26) release posts | One paragraph per feature |
-| [JDK 27 significant changes](https://docs.oracle.com/en/java/javase/27/migrate/significant-changes-jdk-27-release.html) | Default changes since the last LTS |
-| [JDK 27 project page](https://openjdk.org/projects/jdk/27) | The list of JEPs. Each JEP's "Motivation" explains the design trade-off, which is what interviews ask about |
+| [Java 25 release post](https://blogs.oracle.com/java/post/the-arrival-of-java-25) | One paragraph per feature |
+| [JDK 25 migration guide](https://docs.oracle.com/en/java/javase/25/migrate/index.html) | Changes since the last LTS |
+| [JEP 505: structured concurrency](https://openjdk.org/jeps/505) | An example of a JEP. The "Motivation" section explains the design trade-off, which is what interviews ask about |
 
 ## Books that are still worth it
 

@@ -95,5 +95,5 @@ Not guaranteed for non-volatile `long` and `double`: the JLS allows a 64-bit wri
 :::
 
 :::note Tested
-The code on this page comes from `JavaInternalsDemo.java` (Java 21) in the hub's `code/java` folder, whose `main` checks every snippet, including the concurrency behaviour.
+The code on this page comes from `JavaInternalsDemo.java` (Java 25) in the hub's `code/java` folder, whose `main` checks every snippet, including the concurrency behaviour.
 :::

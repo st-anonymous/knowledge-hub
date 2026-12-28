@@ -154,5 +154,5 @@ It allocates a new table and transfers bins in strides, from the end of the tabl
 :::
 
 :::note Tested
-The code on this page comes from `JavaInternalsDemo.java` (Java 21) in the hub's `code/java` folder, whose `main` checks every snippet, including the concurrency behaviour.
+The code on this page comes from `JavaInternalsDemo.java` (Java 25) in the hub's `code/java` folder, whose `main` checks every snippet, including the concurrency behaviour.
 :::

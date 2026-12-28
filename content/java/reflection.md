@@ -54,7 +54,7 @@ static List<String> validate(Object bean) throws IllegalAccessException {
 
 **Modules:** since Java 17 you cannot open JDK internals with a command-line switch for everything; `setAccessible` on them throws `InaccessibleObjectException`. The narrow escape hatch is `--add-opens java.base/java.lang=ALL-UNNAMED`. Your own named modules must `opens` a package for frameworks to reflect on it.
 
-**Final fields:** from JDK 26, changing a `final` field through deep reflection prints a warning (JEP 500), and a later release is planned to refuse it. Serialisers and injectors should use constructors instead.
+**Final fields:** deep reflection can still change a non-static `final` field of an ordinary class in Java 25, but not of a record. Do not rely on it: it breaks the visibility guarantee and JIT assumptions. Serialisers and injectors should use constructors instead.
 
 **Method handles** (`MethodHandles.lookup()`) check access once, when they are looked up. The JIT can optimise one held in a `static final` field almost like a direct call. `VarHandle` does the same for fields; see [atomics](#java-atomics-page).
 
@@ -132,7 +132,7 @@ Looking up members is the slow part: scanning and copying `Method` objects on ea
 :::
 
 :::note Tested
-The code on this page comes from `LanguageDemo.java` (Java 21) in the hub's `code/java` folder, whose `main` checks every snippet.
+The code on this page comes from `LanguageDemo.java` (Java 25) in the hub's `code/java` folder, whose `main` checks every snippet.
 :::
 
 **Official references:** [JDK Migration Guide](https://docs.oracle.com/en/java/javase/25/migrate/index.html) (strong encapsulation, annotation processing) and [Java Core Libraries guide](https://docs.oracle.com/en/java/javase/25/core/index.html).

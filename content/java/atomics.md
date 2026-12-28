@@ -147,7 +147,7 @@ No. Under heavy contention, retries waste CPU and cache lines bounce between cor
 :::
 
 :::note Tested
-The code on this page comes from `ConcurrencyToolsDemo.java` (Java 21) in the hub's `code/java` folder. Its `main` runs each class under contention.
+The code on this page comes from `ConcurrencyToolsDemo.java` (Java 25) in the hub's `code/java` folder. Its `main` runs each class under contention.
 :::
 
 **Official references:** [jcstress](https://github.com/openjdk/jcstress/) and the [Java Language Specification, chapter 17](https://docs.oracle.com/javase/specs/jls/se25/html/).

@@ -151,7 +151,7 @@ Not in `HashMap<Integer, Integer>`: with the table slot, node and two boxed inte
 :::
 
 :::note Tested
-The code on this page comes from `CollectionsStreamsDemo.java` (Java 21) in the hub's `code/java` folder, whose `main` checks every snippet.
+The code on this page comes from `CollectionsStreamsDemo.java` (Java 25) in the hub's `code/java` folder, whose `main` checks every snippet.
 :::
 
 **Official reference:** [The Collections Framework on dev.java](https://dev.java/learn/api/collections-and-streams/collections-framework/intro/).

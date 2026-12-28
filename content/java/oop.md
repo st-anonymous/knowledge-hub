@@ -148,7 +148,7 @@ When implementations share mutable state, need constructor enforcement, or need 
 :::
 
 :::note Tested
-The code on this page comes from `LanguageDemo.java` (Java 21) in the hub's `code/java` folder, whose `main` checks every snippet.
+The code on this page comes from `LanguageDemo.java` (Java 25) in the hub's `code/java` folder, whose `main` checks every snippet.
 :::
 
 **Official reference:** [Java Language Specification, SE 25](https://docs.oracle.com/javase/specs/jls/se25/html/) (chapter 8 for classes, 12.5 for instance creation, 15.12 for method resolution).

@@ -99,7 +99,7 @@ First measure where the time goes, since it is often the application: scanning, 
 More in [Modern Java](#java-modern-page).
 
 :::q[mid] Which Java version should a new service use?
-The latest LTS that your framework supports: Java 25 (September 2025). Releases come every six months, and an LTS every two years, with Java 29 planned for September 2027. The current feature release is 27, which gets updates only until 28 arrives, so it suits teams that upgrade twice a year.
+The latest LTS that your framework supports: Java 25 (September 2025). Releases come every six months, but only an LTS (every two years: 17, 21, 25) gets long-term updates, so most production teams move from LTS to LTS.
 :::
 
 :::q[senior] Which three features since Java 8 changed how you write code?

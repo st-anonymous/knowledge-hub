@@ -114,7 +114,7 @@ Inject a `java.time.Clock` instead of calling `Instant.now()` directly. Producti
 :::
 
 :::note Tested
-The code on this page comes from `LanguageDemo.java` (Java 21) in the hub's `code/java` folder, whose `main` checks every snippet.
+The code on this page comes from `LanguageDemo.java` (Java 25) in the hub's `code/java` folder, whose `main` checks every snippet.
 :::
 
 **Official reference:** [Java Core Libraries guide, JDK 25](https://docs.oracle.com/en/java/javase/25/core/index.html).

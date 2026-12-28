@@ -18,7 +18,7 @@
 | [Locks](#java-locks-page) | Unlock in `finally`, await in a `while` loop; AQS is a CAS on `state` plus a queue; read-write locks only for long reads |
 | [Atomics](#java-atomics-page) | CAS retries; ABA solved with a version; `LongAdder` for hot counters; swap an immutable snapshot for several fields |
 | [Executors](#java-executors-page) | Bounded queues and a rejection policy; size CPU pools ≈ cores, I/O pools larger or virtual threads; CompletableFuture with an explicit executor |
-| [Virtual threads](#java-virtual-page) | More throughput for waiting work, not lower latency; never pool; scoped values final in 25, structured concurrency still a preview in 27 |
+| [Virtual threads](#java-virtual-page) | More throughput for waiting work, not lower latency; never pool; scoped values final in 25, structured concurrency still a preview |
 | [JVM](#java-jvm-page) | Class loading, heap vs metaspace vs stacks, JIT tiers, escape analysis |
 | [GC](#java-gc-page) | G1 default (region-based, pause target); ZGC for low pause; diagnose with GC logs and allocation rate, not guesswork |
 | [Profiling](#java-profiling-page) | Capture evidence before restarting; three thread dumps; JFR for CPU and allocation; retained size and path to GC roots; JMH for benchmarks |

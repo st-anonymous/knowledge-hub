@@ -104,7 +104,7 @@ Arrays predate generics. Covariance let methods like `sort(Object[])` accept any
 :::
 
 :::note Tested
-The code on this page comes from `LanguageDemo.java` (Java 21) in the hub's `code/java` folder, whose `main` checks every snippet.
+The code on this page comes from `LanguageDemo.java` (Java 25) in the hub's `code/java` folder, whose `main` checks every snippet.
 :::
 
 **Official references:** [Generics on dev.java](https://dev.java/learn/generics/) and the [Java Language Specification, SE 25](https://docs.oracle.com/javase/specs/jls/se25/html/) (4.6 erasure, 4.7 reifiable types).
