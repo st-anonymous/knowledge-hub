@@ -18,3 +18,4 @@
 - Java: all seven existing pages reviewed. They target Java 25, the current LTS, and link to the new pages.
 - Java and Spring revision sheet covers the new pages. Study plan weeks 2 and 3 list some of them as optional reading.
 - New tested code: `LanguageDemo`, `CollectionsStreamsDemo`, `ConcurrencyToolsDemo`, `StructuredDemo` (uses preview features) and `StringJoinBenchmark` (JMH).
+- Java memory model: what changes when a write sits inside, before or after a `synchronized` block (atomicity, visibility, reordering), with a quick check question.
