@@ -42,6 +42,19 @@ static final class Worker implements Runnable {
 - Reentrant; the lock is the object's monitor (or the `Class` for static methods).
 - JVM optimisations: biased locking was removed (JDK 15 deprecation, later removed); thin locks use CAS and inflate to OS-backed monitors under contention.
 
+### Inside, before or after the block
+
+Take a `set()` that does `count++` and assigns `obj`, where `obj` is always read and written under `synchronized(this)`. `obj` is safe wherever `count++` goes; `count` is not:
+
+| `count++` placed | Atomic across threads | Visible to a thread that later locks `this` |
+|---|---|---|
+| Inside the block | Yes | Yes |
+| Before the block | No, updates can be lost | Yes: program order to the unlock, then the monitor rule |
+| After the block | No, updates can be lost | Not guaranteed: it follows the unlock, so this release doesn't publish it |
+
+- The JVM may move ordinary accesses **into** a synchronized block but not **out** of it ("roach motel" ordering). It may therefore turn the last two into the first, but never rely on it.
+- Visibility needs the **same lock** on both sides. A reader that takes no lock, or a different one, gets no guarantee even when the write is inside the block.
+
 ## Safe publication and double-checked locking
 
 An object reference published without a happens-before edge can be seen **before its constructor's writes**. That's why double-checked locking needs `volatile`:
@@ -84,6 +97,10 @@ Next: how [locks and synchronizers](#java-locks-page) and [atomics](#java-atomic
 
 :::q[mid] A background thread loops on `while (!stopped)` and never stops after another thread sets `stopped = true`. Why?
 `stopped` isn't volatile and isn't accessed under a lock, so there's no happens-before edge. The JIT may hoist the read out of the loop and spin on a cached value forever. Make it `volatile` (or an `AtomicBoolean`), or use interruption.
+:::
+
+:::q[mid] A setter does `count++` just before its `synchronized(this)` block instead of inside it. What breaks?
+Atomicity, not visibility. Two threads can both read 5 and both write 6, losing an update. The write is still visible to any thread that later acquires the same lock, because it precedes the unlock in program order. Move it after the block and that visibility guarantee goes too. Put it inside the block, or use `AtomicLong` or `LongAdder` if only the counter matters.
 :::
 
 :::q[senior] Why is double-checked locking broken without volatile?
