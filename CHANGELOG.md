@@ -9,3 +9,9 @@
 
 ## 2026-12-25
 - Renamed the site to "Knowledge Hub" (browser tab, header and home page) and added a logo, also used as the tab icon and phone home screen icon.
+
+## 2026-12-28
+- Java: 13 new pages. Core: objects and dispatch, strings/numbers/dates, generics in depth, lambdas and streams, exceptions and I/O, reflection and proxies. Internals: collections framework, profiling and incident diagnosis. Concurrency: locks and synchronizers, atomics and lock-free code, virtual threads with scoped values and structured concurrency. Practice: question bank and official references with a reading order.
+- Java: all seven existing pages reviewed. They target Java 25, the current LTS, and link to the new pages.
+- Java and Spring revision sheet covers the new pages. Study plan weeks 2 and 3 list some of them as optional reading.
+- New tested code: `LanguageDemo`, `CollectionsStreamsDemo`, `ConcurrencyToolsDemo`, `StructuredDemo` (uses preview features) and `StringJoinBenchmark` (JMH).

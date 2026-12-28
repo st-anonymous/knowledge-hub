@@ -5,12 +5,25 @@
 | Topic | Remember |
 |---|---|
 | [Core](#java-core-page) | equals/hashCode contract, immutability, String pool, checked vs unchecked exceptions, generics erasure |
+| [Objects and dispatch](#java-oop-page) | Pass-by-value always; overrides use the runtime type, overloads and fields the declared type; never call overridable methods in a constructor |
+| [Values](#java-values-page) | Money in minor units or `BigDecimal`; `Integer` cache -128 to 127; `Instant` for events, local time plus zone for future appointments |
+| [Generics](#java-generics-page) | Erasure, bridge methods, PECS; an anonymous subclass keeps its type argument (`TypeReference`) |
+| [Streams](#java-streams-page) | Lazy, one element at a time; `toMap` needs a merge function; no side effects; parallel only for CPU-heavy work |
+| [Exceptions and I/O](#java-io-page) | Close in reverse order, suppressed exceptions; `Files.lines` must be closed; never deserialise untrusted bytes |
+| [Reflection and proxies](#java-reflection-page) | `RUNTIME` retention; JDK proxy needs an interface, CGLIB a non-final class; self-invocation skips both |
 | [Modern Java](#java-modern-page) | Records, sealed types plus pattern matching for switch, text blocks, virtual threads (Java 21) |
 | [HashMap and ConcurrentHashMap](#java-hashmap) | Buckets turn into trees at 8 entries (with capacity ≥ 64); resize doubles; CHM uses CAS plus per-bin locks, no global lock; iterators are weakly consistent |
+| [Collections](#java-collections-page) | `ArrayList` and `ArrayDeque` by default; `TreeMap` for floor and ceiling; sorted sets use `compareTo`, not `equals`; views follow the original, copies do not |
 | [Memory model](#java-jmm) | happens-before via locks, volatile, thread start/join, final fields; volatile gives visibility and ordering, not atomicity of compound actions |
+| [Locks](#java-locks-page) | Unlock in `finally`, await in a `while` loop; AQS is a CAS on `state` plus a queue; read-write locks only for long reads |
+| [Atomics](#java-atomics-page) | CAS retries; ABA solved with a version; `LongAdder` for hot counters; swap an immutable snapshot for several fields |
 | [Executors](#java-executors-page) | Bounded queues and a rejection policy; size CPU pools ≈ cores, I/O pools larger or virtual threads; CompletableFuture with an explicit executor |
+| [Virtual threads](#java-virtual-page) | More throughput for waiting work, not lower latency; never pool; scoped values final in 25, structured concurrency still a preview |
 | [JVM](#java-jvm-page) | Class loading, heap vs metaspace vs stacks, JIT tiers, escape analysis |
 | [GC](#java-gc-page) | G1 default (region-based, pause target); ZGC for low pause; diagnose with GC logs and allocation rate, not guesswork |
+| [Profiling](#java-profiling-page) | Capture evidence before restarting; three thread dumps; JFR for CPU and allocation; retained size and path to GC roots; JMH for benchmarks |
+
+Then run the [question bank](#java-questions-page) out loud.
 
 Virtual threads: great for blocking I/O at high concurrency; pinning happened inside `synchronized` before JDK 24 (JEP 491 removed most of it); do not pool them; limit downstream concurrency with semaphores.
 
