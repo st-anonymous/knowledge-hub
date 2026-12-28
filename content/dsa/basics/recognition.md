@@ -9,7 +9,8 @@ The input size tells you the complexity budget (roughly 10^8 simple operations p
 | n up to | Target complexity | Usual approaches |
 |---|---|---|
 | 10 to 12 | O(n!) or O(2^n · n) | Permutations, backtracking |
-| 20 to 25 | O(2^n) | Subsets, bitmask DP, meet in the middle (n ≈ 40) |
+| 20 to 25 | O(2^n) | Subsets, bitmask DP |
+| Around 40 | O(2^(n/2) · n) | [Meet in the middle](#dsa-bits-page) |
 | 100 to 500 | O(n³) | Interval DP, Floyd–Warshall |
 | 1,000 to 5,000 | O(n²) | 2D DP, all pairs |
 | 10^5 to 10^6 | O(n log n) or O(n) | Sorting, heaps, binary search, two pointers, prefix sums, hashing, union-find |
@@ -19,19 +20,26 @@ The input size tells you the complexity budget (roughly 10^8 simple operations p
 
 | The problem says | Think of |
 |---|---|
+| Best contiguous sum, majority element, values 1..n in O(1) space | [Array techniques](#dsa-array-page): Kadane, vote, cyclic sort |
 | Contiguous subarray or substring, monotonic condition | [Sliding window](#dsa-window) |
 | Subarray sum or count with negatives | [Prefix sums plus hash map](#dsa-hashing) |
-| Sorted input, pair or triplet target | Two pointers |
-| "Minimum possible maximum", "at least X days" | Binary search on the answer |
-| Next greater or smaller element, spans, histograms | Monotonic stack |
-| Top k, k-th largest, merge k sorted, streaming median | Heaps |
-| Dependencies, ordering of tasks | Topological sort |
-| Connected components, merging groups, cycle detection in undirected graphs | Union-find |
-| Shortest path, unweighted grid | BFS; weighted: Dijkstra; 0/1 weights: 0-1 BFS |
-| All combinations, subsets, placements | Backtracking |
-| Optimal value with overlapping choices | DP: identify state, transition, base case |
-| Prefix lookups, word search, autocomplete | Trie |
-| Intervals: merge, insert, meeting rooms | Sort by start (or end), sweep, heap |
+| Sorted input, pair or triplet target | [Two pointers](#dsa-window) |
+| "Minimum possible maximum", "at least X days" | [Binary search on the answer](#dsa-bsearch) |
+| Next greater or smaller element, spans, histograms | [Monotonic stack](#dsa-mono-stack) |
+| Matching, nesting, expressions; "design a class with O(1) operations" | [Stacks, queues and design](#dsa-stacks-page) |
+| Top k, k-th largest, merge k sorted, streaming median | [Heaps](#dsa-heaps-topk) |
+| Count pairs i < j by value; small integer keys | [Modified sorts](#dsa-sorting-page) |
+| Range queries mixed with updates | [Fenwick or segment tree](#dsa-range-page) |
+| Dependencies, ordering of tasks | [Topological sort](#dsa-graphs-page) |
+| Connected components, merging groups, cycle detection in undirected graphs | [Union-find](#dsa-union-find-page) |
+| Mutual reachability, single points of failure, use every edge once, assignment | [Advanced graphs](#dsa-adv-graphs-page) |
+| Shortest path, unweighted grid | BFS; weighted: [Dijkstra](#dsa-paths-page); 0/1 weights: 0-1 BFS |
+| All combinations, subsets, placements | [Backtracking](#dsa-backtracking-page) |
+| Optimal value with overlapping choices | [DP](#dsa-dp-core): identify state, transition, base case |
+| Two players playing optimally, probability after k steps | [Game or probability DP](#dsa-dp-advanced) |
+| Prefix lookups, word search, autocomplete | [Trie](#dsa-tries-page) |
+| Pattern search, repeated substring, palindromic substring | [String algorithms](#dsa-strings-page) |
+| Intervals: merge, insert, meeting rooms | [Greedy](#dsa-greedy-page): sort by start (or end), sweep, heap |
 
 ## How a senior runs the 45 minutes
 

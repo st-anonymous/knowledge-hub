@@ -98,6 +98,44 @@ long long countNoAdjacentEqual(long long N) {
     };
     return go(go, 0, 10, true, false);
 }
+// ==== game
+// LC 486 / 877: two players take from either end. dp[l][r] = best score difference (mover minus opponent) on a[l..r].
+bool firstPlayerWins(const vector<int>& a) {
+    int n = a.size(); vector<int> dp(a);                        // length 1: take it
+    for (int len = 2; len <= n; ++len)
+        for (int l = 0; l + len <= n; ++l)
+            dp[l] = max(a[l] - dp[l + 1], a[l + len - 1] - dp[l]);   // after my move the opponent becomes the mover
+    return dp[0] >= 0;
+}
+// ==== deque-dp
+// LC 1696: dp[i] = a[i] + max(dp[i-k..i-1]). The window maximum comes from a monotonic deque: O(n) instead of O(nk).
+int maxResult(const vector<int>& a, int k) {
+    int n = a.size(); vector<int> dp(n); dp[0] = a[0]; deque<int> dq{0};
+    for (int i = 1; i < n; ++i) {
+        if (dq.front() < i - k) dq.pop_front();
+        dp[i] = a[i] + dp[dq.front()];
+        while (!dq.empty() && dp[dq.back()] <= dp[i]) dq.pop_back();
+        dq.push_back(i);
+    }
+    return dp[n - 1];
+}
+// ==== prob-dp
+// LC 688: probability that a knight is still on an n x n board after k random moves. Push probability forward, step by step.
+double knightProbability(int n, int k, int row, int col) {
+    const int dr[] = {1,2,2,1,-1,-2,-2,-1}, dc[] = {2,1,-1,-2,-2,-1,1,2};
+    vector<vector<double>> cur(n, vector<double>(n, 0)); cur[row][col] = 1;
+    while (k--) {
+        vector<vector<double>> next(n, vector<double>(n, 0));
+        for (int r = 0; r < n; ++r) for (int c = 0; c < n; ++c) if (cur[r][c] > 0)
+            for (int d = 0; d < 8; ++d) {
+                int nr = r + dr[d], nc = c + dc[d];
+                if (nr >= 0 && nc >= 0 && nr < n && nc < n) next[nr][nc] += cur[r][c] / 8;
+            }
+        cur = next;
+    }
+    double total = 0; for (auto& row_ : cur) total = accumulate(row_.begin(), row_.end(), total);
+    return total;
+}
 // ==== end
 
 int main() {
@@ -115,6 +153,20 @@ int main() {
         long long brute = 0;
         for (long long x = 0; x <= N; ++x) { string d = to_string(x); bool ok = true; for (size_t i = 1; i < d.size(); ++i) if (d[i] == d[i-1]) ok = false; brute += ok; }
         assert(countNoAdjacentEqual(N) == brute);
+    }
+    assert(!firstPlayerWins({1,5,2}) && firstPlayerWins({1,5,233,7}) && firstPlayerWins({5,3,4,5}));
+    assert(maxResult({1,-1,-2,4,-7,3}, 2) == 7 && maxResult({10,-5,-2,4,0,3}, 3) == 17 && maxResult({1,-5,-20,4,-1,3,-6,-3}, 2) == 0);
+    assert(abs(knightProbability(3, 2, 0, 0) - 0.0625) < 1e-9 && abs(knightProbability(1, 0, 0, 0) - 1) < 1e-9);
+    {
+        mt19937 g(4);
+        for (int it = 0; it < 300; ++it) {
+            int n = 1 + g() % 9, k = 1 + g() % 4; vector<int> a(n), dp(n, INT_MIN); for (int& x : a) x = (int)(g() % 21) - 10;
+            dp[0] = a[0]; for (int i = 1; i < n; ++i) for (int j = max(0, i - k); j < i; ++j) dp[i] = max(dp[i], dp[j] + a[i]);
+            assert(maxResult(a, k) == dp[n - 1]);
+            for (int& x : a) x = abs(x);
+            auto play = [&](auto&& self, int l, int r) -> int { return l > r ? 0 : max(a[l] - self(self, l + 1, r), a[r] - self(self, l, r - 1)); };
+            assert(firstPlayerWins(a) == (play(play, 0, n - 1) >= 0));
+        }
     }
     puts("dp part 2: all tests passed");
 }

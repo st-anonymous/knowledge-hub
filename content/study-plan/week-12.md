@@ -25,7 +25,7 @@ Budget: about 16 hours. If interviews are already scheduled, move the mocks to m
 ## Revision sheets
 
 Reread only the rows you marked weak in week 11:
-[system design](#rev-system-design), [components](#rev-components), [Java and Spring](#rev-java-spring), [DSA](#rev-dsa), [AI](#rev-ai).
+[system design](#rev-system-design), [components](#rev-components), [Java and Spring](#rev-java-spring), [DSA](#rev-dsa) and [templates](#rev-dsa-templates), [AI](#rev-ai).
 
 ## Self-check
 

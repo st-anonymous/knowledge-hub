@@ -24,7 +24,7 @@ Read each sheet, then test yourself on every row without looking:
 1. [System design](#rev-system-design)
 2. [Components](#rev-components)
 3. [Java and Spring](#rev-java-spring)
-4. [DSA patterns](#rev-dsa): 6 timed problems, one each from the patterns you feel weakest on.
+4. [DSA patterns](#rev-dsa) and [templates](#rev-dsa-templates): 6 timed problems, one each from the patterns you feel weakest on.
 5. [AI](#rev-ai)
 
 Mark any row you could not explain and reread only that page.

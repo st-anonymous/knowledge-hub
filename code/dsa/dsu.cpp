@@ -75,6 +75,29 @@ vector<int> numIslands2(int R, int C, const vector<pair<int,int>>& adds) {
     }
     return out;
 }
+// ==== prim
+// Prim's minimum spanning tree with a heap, O(E log V). Grow one tree: always add the cheapest edge that leaves it.
+long long primMST(const vector<vector<pair<int,int>>>& adj) {   // adj[u] = {v, w}; returns -1 if disconnected
+    int n = adj.size(), taken = 0; long long cost = 0;
+    vector<char> in(n, 0); priority_queue<pair<int,int>, vector<pair<int,int>>, greater<>> pq; pq.push({0, 0});
+    while (!pq.empty()) {
+        auto [w, u] = pq.top(); pq.pop();
+        if (in[u]) continue;                                    // stale entry
+        in[u] = 1; cost += w; ++taken;
+        for (auto [v, c] : adj[u]) if (!in[v]) pq.push({c, v});
+    }
+    return taken == n ? cost : -1;
+}
+// LC 1584 with array-based Prim: O(V^2) time, O(V) memory. Best for dense graphs, because no edge list is stored.
+int minCostConnectPrim(const vector<vector<int>>& p) {
+    int n = p.size(), cost = 0; vector<int> best(n, INT_MAX); vector<char> in(n, 0); best[0] = 0;
+    for (int it = 0; it < n; ++it) {
+        int u = -1; for (int i = 0; i < n; ++i) if (!in[i] && (u == -1 || best[i] < best[u])) u = i;
+        in[u] = 1; cost += best[u];
+        for (int v = 0; v < n; ++v) if (!in[v]) best[v] = min(best[v], abs(p[u][0] - p[v][0]) + abs(p[u][1] - p[v][1]));
+    }
+    return cost;
+}
 // ==== end
 
 int main() {
@@ -87,5 +110,15 @@ int main() {
     assert((numIslands2(3, 3, {{0,0},{0,1},{1,2},{2,1},{1,1}}) == vector<int>{1,1,2,3,1}));
     assert((numIslands2(2, 2, {{0,0},{0,0}}) == vector<int>{1,1}));
     DSU d(5); d.unite(0,1); d.unite(3,4); assert(d.components == 3 && d.size(1) == 2 && d.find(0) == d.find(1));
+    {
+        mt19937 g(8);
+        for (int it = 0; it < 200; ++it) {
+            int n = 1 + g() % 10; vector<vector<int>> p(n); for (auto& q : p) q = {(int)(g() % 20), (int)(g() % 20)};
+            vector<vector<pair<int,int>>> adj(n);
+            for (int i = 0; i < n; ++i) for (int j = 0; j < n; ++j) if (i != j) adj[i].push_back({j, abs(p[i][0] - p[j][0]) + abs(p[i][1] - p[j][1])});
+            int k = minCostConnectPoints(p); assert(minCostConnectPrim(p) == k && primMST(adj) == k);
+        }
+        assert(primMST({{}, {}}) == -1);
+    }
     puts("dsu: all tests passed");
 }

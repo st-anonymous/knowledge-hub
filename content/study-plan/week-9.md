@@ -28,6 +28,7 @@ Payments-style questions (wallets, ledgers, refunds, idempotency) show up in man
 
 1. [Greedy and intervals](#dsa-greedy-page): solve 8 from the list, including 435, 253, 1235 and 630.
 2. Mixed review: 4 random problems from earlier pattern pages, timed at 25 minutes each.
+3. Optional, about 1.5 hours: [Range queries](#dsa-range-page). Write a Fenwick tree from memory, then solve 307 and 315.
 
 ## Self-check
 

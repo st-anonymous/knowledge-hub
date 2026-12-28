@@ -3,7 +3,7 @@
 Graph problems are rarely labelled as graphs. The skill is spotting the graph (grid cells, words one letter apart, courses with prerequisites, states of a puzzle), choosing the traversal, and writing it without the classic bugs: marking visited too late, recursion depth on big grids, and missing disconnected components.
 
 :::tip Recognise it
-"Minimum number of steps/moves" with equal cost → **BFS**. "Count regions / connected groups" → DFS, BFS or [union-find](#dsa-union-find-page). "Order with dependencies" or "can all be finished" → **topological sort**. "Two groups with no conflicts" → **bipartite check**. Weighted shortest path → Dijkstra (week 5).
+"Minimum number of steps/moves" with equal cost → **BFS**. "Count regions / connected groups" → DFS, BFS or [union-find](#dsa-union-find-page). "Order with dependencies" or "can all be finished" → **topological sort**. "Two groups with no conflicts" → **bipartite check**. Weighted shortest path → [Dijkstra](#dsa-paths-page).
 :::
 
 ## Representation in C++
@@ -131,7 +131,7 @@ bool isBipartite(const vector<vector<int>>& g) {
 
 ## BFS on an implicit graph (LC 127)
 
-Erasing words from the dictionary as they are enqueued doubles as the visited set. Bidirectional BFS (expand the smaller frontier each step) cuts the search dramatically for big dictionaries; mention it as the optimisation.
+Erasing words from the dictionary as they are enqueued doubles as the visited set. Bidirectional BFS (below) is the optimisation.
 
 ```cpp
 // LC 127: shortest transformation. BFS over implicit graph; generate neighbours by changing one letter.
@@ -152,6 +152,35 @@ int ladderLength(const string& begin, const string& end, const vector<string>& w
                 ch = orig;
             }
         }
+    }
+    return 0;
+}
+```
+
+### Bidirectional BFS
+
+Search from both ends and always expand the smaller frontier. With branching factor b and distance d, two searches of depth d/2 visit about 2·b^(d/2) states instead of b^d. It needs a known target and moves that can be reversed.
+
+```cpp
+// LC 127 with bidirectional BFS: always expand the smaller frontier; stop when the two meet.
+int ladderLengthBidirectional(const string& begin, const string& end, const vector<string>& words) {
+    unordered_set<string> dict(words.begin(), words.end());
+    if (!dict.count(end)) return 0;
+    unordered_set<string> a{begin}, b{end}; dict.erase(begin); dict.erase(end);
+    for (int steps = 1; !a.empty() && !b.empty(); ++steps) {
+        if (a.size() > b.size()) swap(a, b);
+        unordered_set<string> next;
+        for (string w : a)
+            for (char& ch : w) {
+                char orig = ch;
+                for (char c = 'a'; c <= 'z'; ++c) {
+                    ch = c;
+                    if (c != orig && b.count(w)) return steps + 1;
+                    if (dict.erase(w)) next.insert(w);
+                }
+                ch = orig;
+            }
+        a = move(next);
     }
     return 0;
 }
@@ -187,6 +216,10 @@ GNode* cloneGraph(GNode* start) {
 - **Directed vs undirected cycle detection** use different rules.
 - **Recursion depth:** prefer iterative for grids; for recursive DFS on trees of 10^5 nodes, know your stack limit.
 - **Shortest path needs BFS, not DFS:** DFS finds a path, not the shortest. With 0/1 weights, use 0-1 BFS with a deque.
+
+## Where to go next
+
+Weighted edges: [shortest paths](#dsa-paths-page). Minimum spanning tree: [union-find](#dsa-union-find-page). Strongly connected components, bridges, Euler paths, matching and flow: [advanced graphs](#dsa-adv-graphs-page).
 
 ## Practice list
 

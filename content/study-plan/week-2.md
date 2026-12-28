@@ -51,6 +51,7 @@ These build on week 1 and pair well with the LLD concurrency page. Skip them if 
 1. [Binary search and search on the answer](#dsa-bsearch): solve 8 from the list, including 410, 4 and 2141.
 2. [Monotonic stack](#dsa-mono-stack): solve 8 from the list, including 84, 85 and 907.
 3. Re-solve any week 1 problem you needed a hint for.
+4. Optional, about 1.5 hours: [Array techniques](#dsa-array-page) and [stacks, queues and design](#dsa-stacks-page). Solve 41, 31, 224 and 460.
 
 ## Self-check
 

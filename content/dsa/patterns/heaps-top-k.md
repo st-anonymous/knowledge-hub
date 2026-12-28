@@ -20,6 +20,34 @@ A heap answers "what is the best element right now?" in O(log n) per update. Sen
 `priority_queue` puts the element that compares **greatest** on top, so a comparator returning `a > b` gives a min-heap. Say it out loud in the interview; it is the most common bug.
 :::
 
+## A heap from scratch
+
+"Implement a priority queue" is a common warm-up. The tree lives in an array, `push` sifts up and `pop` sifts down.
+
+```cpp
+// A min-heap from scratch. Children of i are 2i + 1 and 2i + 2, the parent is (i - 1) / 2.
+class MinHeap {
+    vector<int> a;
+    void up(int i) { while (i && a[i] < a[(i - 1) / 2]) { swap(a[i], a[(i - 1) / 2]); i = (i - 1) / 2; } }
+    void down(int i) {
+        for (int n = a.size(); 2 * i + 1 < n; ) {
+            int c = 2 * i + 1; if (c + 1 < n && a[c + 1] < a[c]) ++c;          // smaller child
+            if (a[i] <= a[c]) return;
+            swap(a[i], a[c]); i = c;
+        }
+    }
+public:
+    MinHeap() = default;
+    explicit MinHeap(vector<int> v) : a(move(v)) { for (int i = (int)a.size() / 2 - 1; i >= 0; --i) down(i); }   // heapify: O(n)
+    void push(int x) { a.push_back(x); up((int)a.size() - 1); }
+    int top() const { return a[0]; }
+    void pop() { a[0] = a.back(); a.pop_back(); if (!a.empty()) down(0); }
+    bool empty() const { return a.empty(); }
+};
+```
+
+Building from n items by sifting down from the last parent is O(n); n separate pushes cost O(n log n). [Heapsort](#dsa-sorting-page) uses the same sift-down.
+
 ## Top-k with a size-k heap (LC 347)
 
 To keep the k **largest**, use a **min**-heap of size k: the root is the weakest of the current top k, so evicting it is O(log k). Total O(n log k), memory O(k), and it works on a stream.

@@ -43,7 +43,7 @@ vector<int> findRedundantConnection(const vector<vector<int>>& edges) {
 
 ## Kruskal's minimum spanning tree (LC 1584)
 
-Sort edges by weight, add each edge that connects two different components. Stop after n − 1 edges. For dense graphs (all pairs, as here), Prim's with an O(V²) array is asymptotically better; mention it.
+Sort edges by weight, add each edge that connects two different components. Stop after n − 1 edges. For dense graphs (all pairs, as here), array-based Prim (below) is asymptotically better.
 
 ```cpp
 // LC 1584: minimum spanning tree with Kruskal. Sort edges, add if they join two components.
@@ -59,6 +59,42 @@ int minCostConnectPoints(const vector<vector<int>>& p) {
     return cost;
 }
 ```
+
+## Prim's minimum spanning tree
+
+Kruskal merges a forest edge by edge; Prim grows a single tree. Both rely on the **cut property**: the cheapest edge leaving any set of nodes belongs to some minimum spanning tree.
+
+```cpp
+// Prim's minimum spanning tree with a heap, O(E log V). Grow one tree: always add the cheapest edge that leaves it.
+long long primMST(const vector<vector<pair<int,int>>>& adj) {   // adj[u] = {v, w}; returns -1 if disconnected
+    int n = adj.size(), taken = 0; long long cost = 0;
+    vector<char> in(n, 0); priority_queue<pair<int,int>, vector<pair<int,int>>, greater<>> pq; pq.push({0, 0});
+    while (!pq.empty()) {
+        auto [w, u] = pq.top(); pq.pop();
+        if (in[u]) continue;                                    // stale entry
+        in[u] = 1; cost += w; ++taken;
+        for (auto [v, c] : adj[u]) if (!in[v]) pq.push({c, v});
+    }
+    return taken == n ? cost : -1;
+}
+// LC 1584 with array-based Prim: O(V^2) time, O(V) memory. Best for dense graphs, because no edge list is stored.
+int minCostConnectPrim(const vector<vector<int>>& p) {
+    int n = p.size(), cost = 0; vector<int> best(n, INT_MAX); vector<char> in(n, 0); best[0] = 0;
+    for (int it = 0; it < n; ++it) {
+        int u = -1; for (int i = 0; i < n; ++i) if (!in[i] && (u == -1 || best[i] < best[u])) u = i;
+        in[u] = 1; cost += best[u];
+        for (int v = 0; v < n; ++v) if (!in[v]) best[v] = min(best[v], abs(p[u][0] - p[v][0]) + abs(p[u][1] - p[v][1]));
+    }
+    return cost;
+}
+```
+
+| | Kruskal | Prim (heap) | Prim (array) |
+|---|---|---|---|
+| Time | O(E log E) | O(E log V) | O(V²) |
+| Best for | Sparse graphs, edges given as a list | Sparse graphs, adjacency lists | Dense graphs, edges computed on the fly |
+
+Prim looks like Dijkstra, but the heap key is the weight of the **single edge** into the node, not the distance from the start.
 
 ## Grouping by shared attributes (LC 721)
 

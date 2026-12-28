@@ -87,6 +87,26 @@ int findMaximizedCapital(int k, int w, const vector<int>& profits, const vector<
     }
     return w;
 }
+// ==== binary-heap
+// A min-heap from scratch. Children of i are 2i + 1 and 2i + 2, the parent is (i - 1) / 2.
+class MinHeap {
+    vector<int> a;
+    void up(int i) { while (i && a[i] < a[(i - 1) / 2]) { swap(a[i], a[(i - 1) / 2]); i = (i - 1) / 2; } }
+    void down(int i) {
+        for (int n = a.size(); 2 * i + 1 < n; ) {
+            int c = 2 * i + 1; if (c + 1 < n && a[c + 1] < a[c]) ++c;          // smaller child
+            if (a[i] <= a[c]) return;
+            swap(a[i], a[c]); i = c;
+        }
+    }
+public:
+    MinHeap() = default;
+    explicit MinHeap(vector<int> v) : a(move(v)) { for (int i = (int)a.size() / 2 - 1; i >= 0; --i) down(i); }   // heapify: O(n)
+    void push(int x) { a.push_back(x); up((int)a.size() - 1); }
+    int top() const { return a[0]; }
+    void pop() { a[0] = a.back(); a.pop_back(); if (!a.empty()) down(0); }
+    bool empty() const { return a.empty(); }
+};
 // ==== end
 
 int main() {
@@ -108,5 +128,16 @@ int main() {
     assert(leastInterval({'A','A','A','B','B','B'}, 2) == 8);
     assert(leastInterval({'A','C','A','B','D','B'}, 1) == 6);
     assert(findMaximizedCapital(2, 0, {1,2,3}, {0,1,1}) == 4);
+    {
+        mt19937 g(5);
+        for (int it = 0; it < 200; ++it) {
+            vector<int> v(g() % 20); for (int& x : v) x = g() % 10;
+            MinHeap h(v); priority_queue<int, vector<int>, greater<int>> pq(v.begin(), v.end());
+            for (int op = 0; op < 40; ++op) {
+                if (g() % 2 || pq.empty()) { int x = g() % 10; h.push(x); pq.push(x); } else { h.pop(); pq.pop(); }
+                assert(h.empty() == pq.empty() && (pq.empty() || h.top() == pq.top()));
+            }
+        }
+    }
     puts("heaps: all tests passed");
 }

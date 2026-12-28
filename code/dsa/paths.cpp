@@ -88,6 +88,25 @@ vector<vector<ll>> floyd(int n, const vector<array<int,3>>& edges) {
                 if (d[i][k] + d[k][j] < d[i][j]) d[i][j] = d[i][k] + d[k][j];
     return d;
 }
+// ==== astar
+// A* on a grid of walls ('#'): Dijkstra ordered by g + h, where h (Manhattan distance) never overestimates the rest.
+int aStar(const vector<string>& g, pair<int,int> s, pair<int,int> t) {
+    int R = g.size(), C = g[0].size();
+    auto h = [&](int r, int c) { return abs(r - t.first) + abs(c - t.second); };
+    vector<vector<int>> dist(R, vector<int>(C, INT_MAX)); dist[s.first][s.second] = 0;
+    priority_queue<array<int,4>, vector<array<int,4>>, greater<>> pq; pq.push({h(s.first, s.second), 0, s.first, s.second});
+    while (!pq.empty()) {
+        auto [f, d, r, c] = pq.top(); pq.pop();
+        if (pair{r, c} == t) return d;                          // first time the goal is popped, d is optimal
+        if (d > dist[r][c]) continue;
+        for (auto [dr, dc] : {pair{1,0}, {-1,0}, {0,1}, {0,-1}}) {
+            int nr = r + dr, nc = c + dc;
+            if (nr < 0 || nc < 0 || nr >= R || nc >= C || g[nr][nc] == '#' || d + 1 >= dist[nr][nc]) continue;
+            dist[nr][nc] = d + 1; pq.push({d + 1 + h(nr, nc), d + 1, nr, nc});
+        }
+    }
+    return -1;
+}
 // ==== end
 
 int main() {
@@ -108,6 +127,19 @@ int main() {
         for (int e = 0; e < n * 2; ++e) { int u = rng() % n, v = rng() % n, w = rng() % 20; es.push_back({u, v, w}); adj[u].push_back({v, w}); adj[v].push_back({u, w}); }
         auto f = floyd(n, es);
         for (int s = 0; s < n; ++s) { auto dj = dijkstra(n, adj, s); for (int t = 0; t < n; ++t) assert(dj[t] == f[s][t]); }
+    }
+    {
+        mt19937 gen(6);
+        for (int it = 0; it < 300; ++it) {
+            int R = 1 + gen() % 6, C = 1 + gen() % 6; vector<string> g(R, string(C, '.'));
+            for (auto& row : g) for (char& ch : row) if (gen() % 3 == 0) ch = '#';
+            pair<int,int> s{gen() % R, gen() % C}, t{gen() % R, gen() % C}; g[s.first][s.second] = g[t.first][t.second] = '.';
+            vector<vector<int>> d(R, vector<int>(C, -1)); queue<pair<int,int>> q; q.push(s); d[s.first][s.second] = 0;
+            while (!q.empty()) { auto [r, c] = q.front(); q.pop(); for (auto [dr, dc] : {pair{1,0}, {-1,0}, {0,1}, {0,-1}}) { int nr = r + dr, nc = c + dc;
+                if (nr < 0 || nc < 0 || nr >= R || nc >= C || g[nr][nc] == '#' || d[nr][nc] != -1) continue;
+                d[nr][nc] = d[r][c] + 1; q.push({nr, nc}); } }
+            assert(aStar(g, s, t) == d[t.first][t.second]);
+        }
     }
     puts("paths: all tests passed");
 }

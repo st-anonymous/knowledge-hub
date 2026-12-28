@@ -77,7 +77,7 @@
          "title": "Week 5 checklist",
          "file": "study-plan/week-5.md",
          "blurb": "Reading, practice and self-check for the week.",
-         "reviewed": "2026-12-18"
+         "reviewed": "2026-12-28"
         }
        ]
       },
@@ -91,7 +91,7 @@
          "title": "Week 6 checklist",
          "file": "study-plan/week-6.md",
          "blurb": "Reading, practice and self-check for the week.",
-         "reviewed": "2026-12-16"
+         "reviewed": "2026-12-28"
         }
        ]
       },
@@ -133,7 +133,7 @@
          "title": "Week 9 checklist",
          "file": "study-plan/week-9.md",
          "blurb": "Reading, practice and self-check for the week.",
-         "reviewed": "2026-12-16"
+         "reviewed": "2026-12-28"
         }
        ]
       },
@@ -161,7 +161,7 @@
          "title": "Week 11 checklist",
          "file": "study-plan/week-11.md",
          "blurb": "Reading, practice and self-check for the week.",
-         "reviewed": "2026-12-16"
+         "reviewed": "2026-12-28"
         }
        ]
       },
@@ -175,7 +175,7 @@
          "title": "Week 12 checklist",
          "file": "study-plan/week-12.md",
          "blurb": "Reading, practice and self-check for the week.",
-         "reviewed": "2026-12-16"
+         "reviewed": "2026-12-28"
         }
        ]
       }
@@ -215,7 +215,14 @@
          "title": "DSA patterns",
          "file": "revision/dsa.md",
          "blurb": "Signal to pattern to complexity, constraint table, round script.",
-         "reviewed": "2026-12-16"
+         "reviewed": "2026-12-28"
+        },
+        {
+         "id": "rev-dsa-templates",
+         "title": "DSA templates and traps",
+         "file": "revision/dsa-templates.md",
+         "blurb": "One short C++ template and the main mistake for every pattern.",
+         "reviewed": "2026-12-28"
         },
         {
          "id": "rev-ai",
@@ -1228,7 +1235,7 @@
          "title": "Pattern recognition and the senior approach",
          "file": "dsa/basics/recognition.md",
          "blurb": "Constraints to complexity, signals to patterns, practice method.",
-         "reviewed": "2026-12-16"
+         "reviewed": "2026-12-28"
         }
        ]
       }
@@ -1238,6 +1245,20 @@
      "id": "dsa-patterns",
      "title": "Patterns",
      "groups": [
+      {
+       "id": "dsa-array-tech",
+       "title": "Array techniques",
+       "blurb": "Kadane, majority vote, Dutch flag, cyclic sort, matrix walks.",
+       "pages": [
+        {
+         "id": "dsa-array-page",
+         "title": "Array techniques",
+         "file": "dsa/patterns/array-techniques.md",
+         "blurb": "Kadane, majority vote, Dutch flag, cyclic sort, next permutation, matrices.",
+         "reviewed": "2026-12-28"
+        }
+       ]
+      },
       {
        "id": "dsa-arrays",
        "title": "Hashing and prefix sums",
@@ -1267,6 +1288,20 @@
        ]
       },
       {
+       "id": "dsa-sorting",
+       "title": "Sorting algorithms",
+       "blurb": "Merge, quick, heap, counting and radix sort, inversions.",
+       "pages": [
+        {
+         "id": "dsa-sorting-page",
+         "title": "Sorting algorithms",
+         "file": "dsa/patterns/sorting.md",
+         "blurb": "Comparison table, six sorts in C++, inversions, what libraries use.",
+         "reviewed": "2026-12-28"
+        }
+       ]
+      },
+      {
        "id": "dsa-binary-search",
        "title": "Binary search and on the answer",
        "blurb": "Monotonic predicates, minimise the maximum, partition search.",
@@ -1277,6 +1312,20 @@
          "file": "dsa/patterns/binary-search.md",
          "blurb": "One template, five solved problems in C++.",
          "reviewed": "2026-12-16"
+        }
+       ]
+      },
+      {
+       "id": "dsa-stacks",
+       "title": "Stacks, queues and design",
+       "blurb": "Brackets, calculators, ring buffer, O(1) class design.",
+       "pages": [
+        {
+         "id": "dsa-stacks-page",
+         "title": "Stacks, queues and data structure design",
+         "file": "dsa/patterns/stacks-queues-design.md",
+         "blurb": "Matching, expressions, min stack, RandomizedSet, LFU cache.",
+         "reviewed": "2026-12-28"
         }
        ]
       },
@@ -1317,8 +1366,8 @@
          "id": "dsa-trees-bst",
          "title": "Trees and BST",
          "file": "dsa/patterns/trees-bst.md",
-         "blurb": "Recursion contracts, bounds, LCA, iterative in-order, serialize.",
-         "reviewed": "2026-12-16"
+         "blurb": "Recursion contracts, LCA, iterative and Morris in-order, binary lifting, rerooting.",
+         "reviewed": "2026-12-28"
         }
        ]
       },
@@ -1331,8 +1380,8 @@
          "id": "dsa-heaps-topk",
          "title": "Heaps and top-k",
          "file": "dsa/patterns/heaps-top-k.md",
-         "blurb": "Size-k heaps, quickselect, k-way merge, two heaps.",
-         "reviewed": "2026-12-16"
+         "blurb": "Heap from scratch, size-k heaps, quickselect, k-way merge, two heaps.",
+         "reviewed": "2026-12-28"
         }
        ]
       },
@@ -1345,8 +1394,8 @@
          "id": "dsa-graphs-page",
          "title": "Graphs: BFS, DFS, topological sort",
          "file": "dsa/patterns/graphs.md",
-         "blurb": "Multi-source BFS, components, Kahn, cycles, bipartite.",
-         "reviewed": "2026-12-16"
+         "blurb": "Multi-source and bidirectional BFS, components, Kahn, cycles, bipartite.",
+         "reviewed": "2026-12-28"
         }
        ]
       },
@@ -1359,8 +1408,8 @@
          "id": "dsa-paths-page",
          "title": "Shortest paths",
          "file": "dsa/patterns/shortest-paths.md",
-         "blurb": "Dijkstra, Bellman-Ford with k stops, 0-1 BFS, Floyd.",
-         "reviewed": "2026-12-16"
+         "blurb": "Dijkstra, Bellman-Ford with k stops, 0-1 BFS, Floyd, A*.",
+         "reviewed": "2026-12-28"
         }
        ]
       },
@@ -1373,8 +1422,22 @@
          "id": "dsa-union-find-page",
          "title": "Union-find",
          "file": "dsa/patterns/union-find.md",
-         "blurb": "DSU, cycle detection, Kruskal, grouping, online connectivity.",
-         "reviewed": "2026-12-16"
+         "blurb": "DSU, cycle detection, Kruskal and Prim, grouping, online connectivity.",
+         "reviewed": "2026-12-28"
+        }
+       ]
+      },
+      {
+       "id": "dsa-adv-graphs",
+       "title": "Advanced graphs",
+       "blurb": "SCC, bridges, Euler paths, matching, max flow.",
+       "pages": [
+        {
+         "id": "dsa-adv-graphs-page",
+         "title": "Advanced graphs",
+         "file": "dsa/patterns/advanced-graphs.md",
+         "blurb": "Low-link, Tarjan, Kosaraju, bridges, Hierholzer, matching, Dinic.",
+         "reviewed": "2026-12-28"
         }
        ]
       },
@@ -1401,15 +1464,15 @@
          "id": "dsa-dp-core",
          "title": "DP part 1: core families",
          "file": "dsa/patterns/dp-core.md",
-         "blurb": "Linear, knapsack, LIS, two-string, grid, prefix DP.",
-         "reviewed": "2026-12-16"
+         "blurb": "Linear, knapsack, LIS, two-string, regex, grid, prefix DP.",
+         "reviewed": "2026-12-28"
         },
         {
          "id": "dsa-dp-advanced",
          "title": "DP part 2: advanced states",
          "file": "dsa/patterns/dp-advanced.md",
-         "blurb": "Interval, state machine, tree, bitmask and digit DP.",
-         "reviewed": "2026-12-16"
+         "blurb": "Interval, state machine, tree, bitmask, digit, game and probability DP.",
+         "reviewed": "2026-12-28"
         }
        ]
       },
@@ -1429,15 +1492,43 @@
       },
       {
        "id": "dsa-tries",
-       "title": "Tries and strings",
+       "title": "Tries",
        "blurb": "",
        "pages": [
         {
          "id": "dsa-tries-page",
-         "title": "Tries and string search",
+         "title": "Tries",
          "file": "dsa/patterns/tries.md",
-         "blurb": "Trie pool, wildcards, word search II, XOR trie, KMP pointers.",
-         "reviewed": "2026-12-16"
+         "blurb": "Trie pool, wildcards, word search II, XOR trie.",
+         "reviewed": "2026-12-28"
+        }
+       ]
+      },
+      {
+       "id": "dsa-strings",
+       "title": "String algorithms",
+       "blurb": "KMP, Z, rolling hash, palindromes, Aho-Corasick.",
+       "pages": [
+        {
+         "id": "dsa-strings-page",
+         "title": "String algorithms",
+         "file": "dsa/patterns/string-algorithms.md",
+         "blurb": "Linear-time search, substring hashing, Manacher, many patterns at once.",
+         "reviewed": "2026-12-28"
+        }
+       ]
+      },
+      {
+       "id": "dsa-range",
+       "title": "Range queries",
+       "blurb": "Fenwick tree, segment tree, lazy propagation, sparse table.",
+       "pages": [
+        {
+         "id": "dsa-range-page",
+         "title": "Range queries: Fenwick and segment trees",
+         "file": "dsa/patterns/range-queries.md",
+         "blurb": "Choosing the structure, four implementations, coordinate compression.",
+         "reviewed": "2026-12-28"
         }
        ]
       },
@@ -1450,8 +1541,8 @@
          "id": "dsa-bits-page",
          "title": "Bit manipulation and math",
          "file": "dsa/patterns/bits-math.md",
-         "blurb": "XOR tricks, submasks, modular arithmetic, reservoir sampling.",
-         "reviewed": "2026-12-16"
+         "blurb": "XOR tricks, modular math, matrix power, meet in the middle, sampling, geometry.",
+         "reviewed": "2026-12-28"
         }
        ]
       }

@@ -7,7 +7,8 @@ Pick the algorithm from the edge weights, not from habit. Most interview problem
 | All equal | BFS ([graphs](#dsa-graphs-page)) | O(V + E) |
 | 0 or 1 | 0-1 BFS with a deque | O(V + E) |
 | Non-negative | Dijkstra with a heap | O((V + E) log V) |
-| Negative edges, or "at most k edges" | Bellman-Ford | O(V × E) or O(k × E) |
+| Negative edges, or "at most k edges" | Bellman-Ford; if one more round after V − 1 still improves something, there is a negative cycle | O(V × E) or O(k × E) |
+| Single target with a distance estimate | A* | At most Dijkstra's with a consistent estimate |
 | All pairs, small V (≤ 400) | Floyd-Warshall | O(V³) |
 | DAG | Topological order + relax | O(V + E), negative weights fine |
 
@@ -124,6 +125,33 @@ vector<vector<ll>> floyd(int n, const vector<array<int,3>>& edges) {
 }
 ```
 
+## A*: Dijkstra with a direction
+
+When there is one target and you can estimate the remaining distance, order the heap by `g + h`: the cost so far plus the estimate. If h never overestimates (**admissible**), the result is optimal. If it also never drops by more than the edge cost (**consistent**), each node is expanded at most once. With h = 0 it is plain Dijkstra.
+
+```cpp
+// A* on a grid of walls ('#'): Dijkstra ordered by g + h, where h (Manhattan distance) never overestimates the rest.
+int aStar(const vector<string>& g, pair<int,int> s, pair<int,int> t) {
+    int R = g.size(), C = g[0].size();
+    auto h = [&](int r, int c) { return abs(r - t.first) + abs(c - t.second); };
+    vector<vector<int>> dist(R, vector<int>(C, INT_MAX)); dist[s.first][s.second] = 0;
+    priority_queue<array<int,4>, vector<array<int,4>>, greater<>> pq; pq.push({h(s.first, s.second), 0, s.first, s.second});
+    while (!pq.empty()) {
+        auto [f, d, r, c] = pq.top(); pq.pop();
+        if (pair{r, c} == t) return d;                          // first time the goal is popped, d is optimal
+        if (d > dist[r][c]) continue;
+        for (auto [dr, dc] : {pair{1,0}, {-1,0}, {0,1}, {0,-1}}) {
+            int nr = r + dr, nc = c + dc;
+            if (nr < 0 || nc < 0 || nr >= R || nc >= C || g[nr][nc] == '#' || d + 1 >= dist[nr][nc]) continue;
+            dist[nr][nc] = d + 1; pq.push({d + 1 + h(nr, nc), d + 1, nr, nc});
+        }
+    }
+    return -1;
+}
+```
+
+Use Manhattan distance for 4 directions, Chebyshev for 8 directions of equal cost, and straight-line distance for roads.
+
 ## Pitfalls
 
 - **Negative edges break Dijkstra** (a settled node might later get cheaper).
@@ -134,7 +162,7 @@ vector<vector<ll>> floyd(int n, const vector<array<int,3>>& edges) {
 
 ## Where it shows up in system design
 
-Ride-hailing ETA and routing (contraction hierarchies and A* in practice), network routing (OSPF is Dijkstra), dependency resolution (DAG ordering). Mention A* when asked about maps: Dijkstra plus a heuristic that never overestimates.
+Ride-hailing ETA and routing (contraction hierarchies and A* in practice), network routing (OSPF is Dijkstra), dependency resolution (DAG ordering). Mention A* when asked about maps.
 
 ## Practice list
 

@@ -142,10 +142,125 @@ int pathSum(Node* root, long long target) {
 }
 ```
 
+## Rebuild from two traversals (LC 105)
+
+```cpp
+// LC 105: rebuild from pre-order and in-order (unique values). The next pre-order value is the root; in-order splits the sides.
+Node* buildTree(const vector<int>& pre, const vector<int>& in) {
+    unordered_map<int,int> at; for (int i = 0; i < (int)in.size(); ++i) at[in[i]] = i;
+    int next = 0;
+    auto rec = [&](auto&& self, int lo, int hi) -> Node* {      // in-order range [lo, hi)
+        if (lo == hi) return nullptr;
+        Node* n = new Node(pre[next++]); int mid = at[n->val];
+        n->left = self(self, lo, mid); n->right = self(self, mid + 1, hi);     // left first: pre-order visits it first
+        return n;
+    };
+    return rec(rec, 0, in.size());
+}
+```
+
+From in-order and **post**-order (LC 106), read the post-order from the back and build the right side first.
+
+## Insert and delete in a BST (LC 701, 450)
+
+```cpp
+// LC 701 and LC 450: insert into and delete from a BST, O(h). Both return the new root of the subtree.
+Node* insertBST(Node* n, int x) {
+    if (!n) return new Node(x);
+    if (x < n->val) n->left = insertBST(n->left, x); else n->right = insertBST(n->right, x);
+    return n;
+}
+Node* deleteBST(Node* n, int x) {
+    if (!n) return nullptr;
+    if (x < n->val) n->left = deleteBST(n->left, x);
+    else if (x > n->val) n->right = deleteBST(n->right, x);
+    else if (!n->left || !n->right) { Node* child = n->left ? n->left : n->right; delete n; return child; }
+    else {                                                      // two children: copy the in-order successor, delete it below
+        Node* s = n->right; while (s->left) s = s->left;
+        n->val = s->val; n->right = deleteBST(n->right, s->val);
+    }
+    return n;
+}
+```
+
+Without rebalancing, sorted input degrades the tree to a list with O(n) operations. AVL trees (height difference of at most 1, faster lookups) and red-black trees (at most twice the minimum height, fewer rotations per update) fix this with rotations. Nobody expects you to code the balancing; be able to say which one the libraries use and why.
+
+## Morris traversal: O(1) space (LC 94)
+
+Instead of a stack, temporarily point the in-order predecessor's empty right link at the current node. Each edge is walked a constant number of times, so it stays O(n).
+
+```cpp
+// Morris in-order: O(n) time, O(1) extra space. Thread each left subtree's rightmost node to the current node, then unthread.
+vector<int> morrisInorder(Node* cur) {
+    vector<int> out;
+    while (cur) {
+        if (!cur->left) { out.push_back(cur->val); cur = cur->right; continue; }
+        Node* pred = cur->left; while (pred->right && pred->right != cur) pred = pred->right;
+        if (!pred->right) { pred->right = cur; cur = cur->left; }              // first visit: add the thread, go left
+        else { pred->right = nullptr; out.push_back(cur->val); cur = cur->right; }   // back via the thread: restore the tree
+    }
+    return out;
+}
+```
+
+The tree is modified during the walk, so it is not safe with concurrent readers, and stopping early leaves threads behind.
+
+## Binary lifting: k-th ancestor and LCA with many queries (LC 1483)
+
+One LCA query is best answered with the recursion above. For 10^5 queries, precompute the 2^k-th ancestor of every node and jump in powers of two.
+
+```cpp
+// Binary lifting on a rooted tree: up[k][v] = the 2^k-th ancestor of v. O(n log n) build, O(log n) per query.
+struct Lifting {
+    int LOG; vector<int> depth; vector<vector<int>> up;
+    Lifting(const vector<vector<int>>& adj, int root) : LOG(bit_width(adj.size())), depth(adj.size(), 0), up(LOG, vector<int>(adj.size(), root)) {
+        vector<int> order{root};                                // BFS: no recursion depth risk
+        for (size_t i = 0; i < order.size(); ++i) {
+            int u = order[i];
+            for (int k = 1; k < LOG; ++k) up[k][u] = up[k - 1][up[k - 1][u]];   // parents are finished first
+            for (int v : adj[u]) if (v != up[0][u]) { up[0][v] = u; depth[v] = depth[u] + 1; order.push_back(v); }
+        }
+    }
+    int kthAncestor(int v, int k) const {                       // LC 1483
+        if (k > depth[v]) return -1;
+        for (int b = 0; b < LOG; ++b) if (k >> b & 1) v = up[b][v];
+        return v;
+    }
+    int lca(int a, int b) const {
+        if (depth[a] < depth[b]) swap(a, b);
+        a = kthAncestor(a, depth[a] - depth[b]);
+        if (a == b) return a;
+        for (int k = LOG - 1; k >= 0; --k) if (up[k][a] != up[k][b]) { a = up[k][a]; b = up[k][b]; }
+        return up[0][a];                                        // both now sit just below the LCA
+    }
+    int dist(int a, int b) const { return depth[a] + depth[b] - 2 * depth[lca(a, b)]; }
+};
+```
+
+The same table can hold the minimum, maximum or sum of the edges along each jump, which answers path queries (LC 2846).
+
+## Rerooting: an answer for every node (LC 834)
+
+If the question is "compute X with each node as the root", do not run n separate DFS passes. Solve it for one root bottom-up, then move the root along each edge top-down in O(1).
+
+```cpp
+// LC 834: sum of distances from every node, by rerooting. Moving the root from u to child v brings size[v] nodes one step
+// closer and pushes the other n - size[v] one step away.
+vector<int> sumOfDistances(int n, const vector<vector<int>>& adj) {
+    vector<int> size(n, 1), ans(n, 0), parent(n, -1), order{0};
+    for (size_t i = 0; i < order.size(); ++i) for (int v : adj[order[i]]) if (v != parent[order[i]]) { parent[v] = order[i]; order.push_back(v); }
+    for (int i = n - 1; i > 0; --i) {                           // children before parents: sizes, and the answer for the root
+        int v = order[i], p = parent[v];
+        size[p] += size[v]; ans[p] += ans[v] + size[v];
+    }
+    for (int i = 1; i < n; ++i) { int v = order[i]; ans[v] = ans[parent[v]] - size[v] + (n - size[v]); }   // parents first
+    return ans;
+}
+```
+
 ## Senior notes
 
 - **Recursion depth:** a skewed tree of 10⁵ nodes can overflow the stack (about 1 MB default on many judges with deep frames). Mention the iterative version or an explicit stack.
-- **Morris traversal** gives O(1) extra space in-order by temporarily threading right pointers; know that it exists and that it mutates the tree during traversal.
 - **Balanced BSTs in practice:** `std::map`/`std::set` are red-black trees: O(log n) insert, erase, `lower_bound`. Java's `TreeMap` is the same. Use them for "ordered set with floor/ceiling" problems instead of writing your own.
 - **Lambdas recursing in C++20:** `auto f = [&](auto&& self, ...)` is the pattern used above; `std::function` works but is slower.
 
@@ -167,6 +282,11 @@ int pathSum(Node* root, long long target) {
 | 662 | Maximum Width | Index nodes, watch overflow | Medium |
 | 968 | Binary Tree Cameras | Greedy post-order with 3 states | Hard |
 | 337 | House Robber III | Tree DP: return (take, skip) | Medium |
+| 94 | Binary Tree Inorder Traversal | Recursive, stack, Morris | Easy |
+| 701 / 450 | Insert into / Delete Node in a BST | Successor replacement | Medium |
+| 834 | Sum of Distances in Tree | Rerooting | Hard |
+| 1483 | Kth Ancestor of a Tree Node | Binary lifting | Hard |
+| 2846 | Minimum Edge Weight Equilibrium Queries in a Tree | LCA + counts per weight | Hard |
 
 :::note Tested
 Source: `code/dsa/trees.cpp`, compiled with `-std=c++20 -fsanitize=address,undefined` (no leaks: every test tree is freed).
