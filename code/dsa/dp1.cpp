@@ -87,6 +87,19 @@ bool wordBreak(const string& s, const vector<string>& words) {
             if (dp[i - len] && dict.count(s.substr(i - len, len))) dp[i] = 1;
     return dp[s.size()];
 }
+// ==== regex
+// LC 10: regular expression matching with '.' and '*'. dp[i][j]: does s[0..i) match p[0..j)?
+bool isMatch(const string& s, const string& p) {
+    int n = s.size(), m = p.size(); vector<vector<char>> dp(n + 1, vector<char>(m + 1, 0)); dp[0][0] = 1;
+    for (int i = 0; i <= n; ++i)
+        for (int j = 1; j <= m; ++j) {
+            if (p[j - 1] == '*') {
+                dp[i][j] = dp[i][j - 2];                        // zero copies of the starred character
+                if (i && (p[j - 2] == '.' || p[j - 2] == s[i - 1])) dp[i][j] |= dp[i - 1][j];   // one more copy
+            } else if (i && (p[j - 1] == '.' || p[j - 1] == s[i - 1])) dp[i][j] = dp[i - 1][j - 1];
+        }
+    return dp[n][m];
+}
 // ==== end
 
 int main() {
@@ -108,5 +121,6 @@ int main() {
         for (int i = 0; i < n; ++i) { for (int j = 0; j < i; ++j) if (a[j] < a[i]) d[i] = max(d[i], d[j] + 1); best = max(best, d[i]); }
         assert(lengthOfLIS(a) == best);
     }
+    assert(!isMatch("aa", "a") && isMatch("aa", "a*") && isMatch("ab", ".*") && isMatch("aab", "c*a*b") && !isMatch("mississippi", "mis*is*p*."));
     puts("dp part 1: all tests passed");
 }

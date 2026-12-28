@@ -1,6 +1,6 @@
 # Dynamic programming, part 1: the core families
 
-DP is "recursion with memory" over a well-defined state. The senior skill is not memorising tables but **defining the state in one sentence**, writing the transition, getting the iteration order right, and compressing memory when asked. Part 2 covers intervals, trees, bitmasks and state machines.
+DP is "recursion with memory" over a well-defined state. The senior skill is not memorising tables but **defining the state in one sentence**, writing the transition, getting the iteration order right, and compressing memory when asked. [Part 2](#dsa-dp-advanced) covers intervals, trees, bitmasks, state machines, games and probability.
 
 :::tip The four questions
 1. **State:** what does `dp[i]` (or `dp[i][j]`) mean, in words?
@@ -15,7 +15,7 @@ If you cannot answer 1 in one sentence, write the brute-force recursion first, t
 
 | Signal | Family | Examples |
 |---|---|---|
-| Decide take or skip along a sequence | Linear DP | House robber, decode ways, climbing stairs |
+| Decide take or skip along a sequence | Linear DP | House robber, decode ways, climbing stairs, [Kadane](#dsa-array-page) |
 | Fill a capacity or reach a sum with items | Knapsack (0/1 or unbounded) | Coin change, partition subset, target sum |
 | Increasing subsequence, chains, envelopes | LIS | 300, 354, 1964 |
 | Two strings aligned character by character | 2D string DP | LCS, edit distance, distinct subsequences |
@@ -115,6 +115,27 @@ int editDistance(const string& a, const string& b) {
     return prev[b.size()];
 }
 ```
+
+### Pattern matching: regular expressions (LC 10)
+
+The same table with a different transition. `x*` either matches nothing (skip two pattern characters) or absorbs one more character (stay on the same pattern position).
+
+```cpp
+// LC 10: regular expression matching with '.' and '*'. dp[i][j]: does s[0..i) match p[0..j)?
+bool isMatch(const string& s, const string& p) {
+    int n = s.size(), m = p.size(); vector<vector<char>> dp(n + 1, vector<char>(m + 1, 0)); dp[0][0] = 1;
+    for (int i = 0; i <= n; ++i)
+        for (int j = 1; j <= m; ++j) {
+            if (p[j - 1] == '*') {
+                dp[i][j] = dp[i][j - 2];                        // zero copies of the starred character
+                if (i && (p[j - 2] == '.' || p[j - 2] == s[i - 1])) dp[i][j] |= dp[i - 1][j];   // one more copy
+            } else if (i && (p[j - 1] == '.' || p[j - 1] == s[i - 1])) dp[i][j] = dp[i - 1][j - 1];
+        }
+    return dp[n][m];
+}
+```
+
+Wildcard matching (LC 44) is simpler: its `*` stands alone, so `dp[i][j] = dp[i][j-1] || dp[i-1][j]`.
 
 ## Grid DP (LC 64)
 

@@ -28,6 +28,7 @@ Timed drills: notification service in 60 minutes, including the retry tests with
 1. [Shortest paths](#dsa-paths-page): solve 6 from the list, including 787, 1631 and 1368.
 2. [Union-find](#dsa-union-find-page): solve 6 from the list, including 721, 305 and 399.
 3. Revisit 2 graph problems from week 4.
+4. Optional, about 1.5 hours: [Advanced graphs](#dsa-adv-graphs-page). Solve 1192 and 332.
 
 ## Self-check
 

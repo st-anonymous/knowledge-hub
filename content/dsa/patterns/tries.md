@@ -1,4 +1,4 @@
-# Tries and string search
+# Tries
 
 A trie stores strings by shared prefixes, so prefix queries cost O(length of the prefix) regardless of how many words exist. It is the right tool for autocomplete, prefix counting, matching many words at once (word search II), and, as a **binary** trie, for maximum XOR problems.
 
@@ -122,15 +122,9 @@ int findMaximumXOR(const vector<int>& a) {
 }
 ```
 
-## Related string tools (name them, know when)
+## Related string tools
 
-| Tool | Use |
-|---|---|
-| **KMP prefix function** | Find a pattern in a text in O(n + m); also "shortest palindrome" (LC 214), repeated substring |
-| **Z-function** | All occurrences of a pattern; string periods |
-| **Rolling hash (Rabin-Karp)** | Many substring comparisons, longest duplicate substring (with binary search) |
-| **Aho-Corasick** | Many patterns over a stream (trie + failure links); content filters |
-| **Suffix array / automaton** | Advanced; mention only if asked |
+KMP, Z-function, rolling hash, Manacher and Aho-Corasick (a trie with failure links) have their own page with code: [string algorithms](#dsa-strings-page).
 
 ## Tries in system design
 
@@ -149,9 +143,6 @@ Autocomplete services keep a trie (or a sorted list per prefix) with the **top-k
 | 421 | Maximum XOR of Two Numbers | Binary trie | Medium |
 | 1707 | Maximum XOR With an Element From Array | Offline queries sorted by limit | Hard |
 | 336 | Palindrome Pairs | Reversed words in a trie | Hard |
-| 28 | Find the Index of the First Occurrence | KMP | Easy |
-| 214 | Shortest Palindrome | Prefix function | Hard |
-| 1044 | Longest Duplicate Substring | Binary search + rolling hash | Hard |
 
 :::note Tested
 Source: `code/dsa/trie.cpp`, compiled with `-std=c++20 -fsanitize=address,undefined`.

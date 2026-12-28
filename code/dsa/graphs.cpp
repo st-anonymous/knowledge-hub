@@ -125,6 +125,29 @@ GNode* cloneGraph(GNode* start) {
     }
     return copy[start];
 }
+// ==== bidirectional
+// LC 127 with bidirectional BFS: always expand the smaller frontier; stop when the two meet.
+int ladderLengthBidirectional(const string& begin, const string& end, const vector<string>& words) {
+    unordered_set<string> dict(words.begin(), words.end());
+    if (!dict.count(end)) return 0;
+    unordered_set<string> a{begin}, b{end}; dict.erase(begin); dict.erase(end);
+    for (int steps = 1; !a.empty() && !b.empty(); ++steps) {
+        if (a.size() > b.size()) swap(a, b);
+        unordered_set<string> next;
+        for (string w : a)
+            for (char& ch : w) {
+                char orig = ch;
+                for (char c = 'a'; c <= 'z'; ++c) {
+                    ch = c;
+                    if (c != orig && b.count(w)) return steps + 1;
+                    if (dict.erase(w)) next.insert(w);
+                }
+                ch = orig;
+            }
+        a = move(next);
+    }
+    return 0;
+}
 // ==== end
 
 int main() {
@@ -149,5 +172,14 @@ int main() {
     assert(seen.size() == 4);
     for (auto u : seen) delete u;
     for (auto u : ns) delete u;
+    {
+        mt19937 g(2);
+        auto word = [&] { string s; for (int i = 0; i < 3; ++i) s += char('a' + g() % 3); return s; };
+        for (int it = 0; it < 500; ++it) {
+            vector<string> w; for (int i = 0; i < 9; ++i) w.push_back(word());
+            string a = word(), b = word(); if (a == b) continue;
+            assert(ladderLength(a, b, w) == ladderLengthBidirectional(a, b, w));
+        }
+    }
     puts("graphs: all tests passed");
 }

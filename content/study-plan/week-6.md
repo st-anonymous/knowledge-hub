@@ -21,7 +21,8 @@ After this week you have read Postgres, Redis, Kafka, Elasticsearch and Cassandr
 ## DSA in C++ (about 4 hours)
 
 1. [Backtracking](#dsa-backtracking-page): solve 6 from the list, including 47, 40, 51 and 698.
-2. [Tries and string search](#dsa-tries-page): solve 5 from the list, including 212, 421 and 1268.
+2. [Tries](#dsa-tries-page): solve 5 from the list, including 212, 421 and 1268.
+3. Optional, about 1.5 hours: [String algorithms](#dsa-strings-page). Write KMP from memory, then solve 214 and 1044.
 
 ## Self-check
 

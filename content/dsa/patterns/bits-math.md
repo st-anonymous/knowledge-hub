@@ -95,6 +95,64 @@ struct Comb {
 - Subtraction: `(a - b + MOD) % MOD`, because `%` of a negative number is negative in C++.
 - gcd and lcm: `std::gcd`, `std::lcm` exist; `lcm = a / gcd(a,b) * b` to avoid overflow.
 
+Fermat needs a prime modulus. Extended Euclid gives an inverse for any modulus m with gcd(a, m) = 1:
+
+```cpp
+// Extended Euclid: returns g = gcd(a, b) and sets x, y so that a*x + b*y = g. Gives inverses for any modulus coprime to a.
+ll egcd(ll a, ll b, ll& x, ll& y) {
+    if (!b) { x = 1; y = 0; return a; }
+    ll x1, y1, g = egcd(b, a % b, x1, y1);
+    x = y1; y = x1 - a / b * y1;
+    return g;
+}
+ll inverse(ll a, ll m) { ll x, y; return egcd(a, m, x, y) == 1 ? (x % m + m) % m : -1; }     // -1: no inverse exists
+```
+
+## Matrix power: recurrences with huge n
+
+"n up to 10^18" rules out O(n). Write the recurrence as a matrix that maps one state vector to the next, and raise it to the n-th power by squaring. This covers Fibonacci, tiling problems (LC 790) and counting walks of length n in a graph (the n-th power of the adjacency matrix).
+
+```cpp
+// Matrix power: any linear recurrence of order k in O(k^3 log n). Fibonacci is {{1,1},{1,0}}^n.
+using Mat = vector<vector<ll>>;
+Mat matmul(const Mat& A, const Mat& B, ll mod) {
+    int n = A.size(); Mat C(n, vector<ll>(n, 0));
+    for (int i = 0; i < n; ++i) for (int k = 0; k < n; ++k) for (int j = 0; j < n; ++j) C[i][j] = (C[i][j] + A[i][k] * B[k][j]) % mod;
+    return C;
+}
+Mat matpow(Mat A, ll e, ll mod) {
+    int n = A.size(); Mat R(n, vector<ll>(n, 0)); for (int i = 0; i < n; ++i) R[i][i] = 1;
+    for (; e; e >>= 1) { if (e & 1) R = matmul(R, A, mod); A = matmul(A, A, mod); }
+    return R;
+}
+ll fib(ll n, ll mod) { return matpow({{1, 1}, {1, 0}}, n, mod)[0][1]; }
+```
+
+## Meet in the middle (LC 1755)
+
+For n around 40, 2^40 subsets are too many, but two halves of 2^20 are not. Enumerate both halves, sort one and look up the best partner for each sum of the other: O(2^(n/2) · n).
+
+```cpp
+// LC 1755: subset sum closest to goal, n up to 40. Meet in the middle: 2^(n/2) sums per half, sort one, binary search it.
+int minAbsDifference(const vector<int>& a, int goal) {
+    auto sums = [](const vector<int>& v) {
+        vector<ll> s{0};
+        for (int x : v) { size_t m = s.size(); for (size_t i = 0; i < m; ++i) s.push_back(s[i] + x); }
+        return s;
+    };
+    auto mid = a.begin() + a.size() / 2;
+    vector<ll> L = sums({a.begin(), mid}), R = sums({mid, a.end()});
+    sort(R.begin(), R.end());
+    ll best = LLONG_MAX;
+    for (ll x : L) {
+        auto it = lower_bound(R.begin(), R.end(), goal - x);    // the closest partner is this one or the one before
+        if (it != R.end()) best = min(best, abs(x + *it - goal));
+        if (it != R.begin()) best = min(best, abs(x + *prev(it) - goal));
+    }
+    return (int)best;
+}
+```
+
 ## Reservoir sampling
 
 ```cpp
@@ -110,6 +168,48 @@ vector<int> reservoir(const vector<int>& stream, int k, mt19937& rng) {
 ```
 
 Why it is uniform: item i (0-based, i ≥ k) enters with probability k/(i+1), and each later item j evicts a given slot with probability 1/(j+1). The product telescopes to k/n for every item. This is the answer to "sample k log lines from a stream of unknown size" in a system design round too.
+
+## Shuffling and rejection sampling (LC 384, 470)
+
+```cpp
+// LC 384: Fisher-Yates shuffle. Position i gets a uniform pick from the i + 1 values not yet placed: all n! orders equally likely.
+void shuffleArray(vector<int>& a, mt19937& rng) {
+    for (int i = (int)a.size() - 1; i > 0; --i) swap(a[i], a[uniform_int_distribution<int>(0, i)(rng)]);
+}
+// LC 470: rand10 from rand7 by rejection. Two rolls give a uniform value in 0..48; keep 0..39, otherwise roll again.
+template <class F> int rand10(F rand7) {
+    while (true) { int v = (rand7() - 1) * 7 + rand7() - 1; if (v < 40) return v % 10 + 1; }
+}
+```
+
+Swapping each position with a random index from the **whole** array is a well-known bug: it has n^n equally likely outcomes, which n! does not divide for n > 2, so some orders come up more often. For a weighted pick (LC 528), binary search a random number in the prefix sums.
+
+## Geometry basics (LC 587)
+
+The cross product covers most interview geometry without floating point: its sign gives the turn direction, zero means collinear, and its absolute value is twice the area of the triangle.
+
+```cpp
+// LC 587: convex hull (Andrew's monotone chain), O(n log n). cross > 0 means the turn o -> a -> b is to the left.
+using P = pair<ll,ll>;
+ll cross(P o, P a, P b) { return (a.first - o.first) * (b.second - o.second) - (a.second - o.second) * (b.first - o.first); }
+vector<P> convexHull(vector<P> p) {                             // counter-clockwise, without collinear border points
+    sort(p.begin(), p.end()); p.erase(unique(p.begin(), p.end()), p.end());
+    if (p.size() < 3) return p;
+    vector<P> h;
+    for (int pass = 0; pass < 2; ++pass) {                      // lower hull, then upper hull over the reversed order
+        size_t base = h.size();
+        for (P q : p) {
+            while (h.size() >= base + 2 && cross(h[h.size() - 2], h.back(), q) <= 0) h.pop_back();
+            h.push_back(q);
+        }
+        h.pop_back();                                           // the last point starts the other half
+        reverse(p.begin(), p.end());
+    }
+    return h;
+}
+```
+
+For "maximum points on a line" (LC 149), count slopes from each point as reduced fractions (divide by the gcd, fix the sign), never as doubles.
 
 ## Questions
 
@@ -135,4 +235,8 @@ Reservoir sampling with k = 1: keep line i with probability 1/(i+1). The kept li
 
 ## Practice set
 
-LC 136, 137, 260, 191, 338 (counting bits DP), 268 (missing number), 190 (reverse bits), 78 (subsets by mask), 1986 or 698 (bitmask partition), 50 (pow), 204 (count primes), 382, 398, 1922 (count good numbers, fast power).
+LC 136, 137, 260, 191, 338 (counting bits DP), 268 (missing number), 190 (reverse bits), 78 (subsets by mask), 1986 or 698 (bitmask partition), 50 (pow), 204 (count primes), 382, 398, 1922 (count good numbers, fast power), 1755 and 2035 (meet in the middle), 790 (tiling, matrix power), 384 (shuffle), 470 (rejection sampling), 528 (weighted pick), 149 (points on a line), 587 (convex hull).
+
+:::note Tested
+Source: `code/dsa/bits.cpp`, compiled with `-std=c++20 -fsanitize=address,undefined`. Meet in the middle, inverses and the hull are checked on 200 random inputs, and the random functions with frequency counts.
+:::

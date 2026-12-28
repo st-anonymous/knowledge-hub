@@ -29,6 +29,7 @@ Re-read the [LLD and machine coding framework](#playbook-lld) first. For each ca
 1. [Heaps and top-k](#dsa-heaps-topk): solve 8 from the list, including 295, 23 and 502.
 2. [Trees and BST](#dsa-trees-bst): solve 8 from the list, including 124, 297 and 437.
 3. Re-solve two binary-search-on-answer problems from week 2 without notes.
+4. Optional, about 1 hour: [Sorting algorithms](#dsa-sorting-page). Write merge sort and quicksort from memory, then solve 315.
 
 ## Self-check
 

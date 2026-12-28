@@ -9,6 +9,9 @@ Part 1 covered sequences, knapsacks and strings ([DP part 1](#dsa-dp-core)). Har
 | State machine | A few modes per step (holding, cooldown, k transactions) | O(n × states) |
 | Bitmask of used items | n ≤ 20, "visit all", "assign each", subsets | O(2^n × n) |
 | Digit position + flags | Count numbers in [L, R] with a digit property | O(digits × states × 10) |
+| Game position | Two players, both play optimally | States × moves |
+| Probability or expected value per state | "Probability that…", random moves | States × outcomes |
+| Best of a sliding range of earlier states | `dp[i]` depends on the max of the last k values | O(n) with a deque |
 
 ## Interval DP: think about the last action (LC 312)
 
@@ -139,6 +142,72 @@ long long countNoAdjacentEqual(long long N) {
 }
 ```
 
+## Game DP (LC 486, 877)
+
+Store the best score **difference** for the player to move. The opponent's best result is then simply subtracted, and you do not need a separate state for whose turn it is.
+
+```cpp
+// LC 486 / 877: two players take from either end. dp[l][r] = best score difference (mover minus opponent) on a[l..r].
+bool firstPlayerWins(const vector<int>& a) {
+    int n = a.size(); vector<int> dp(a);                        // length 1: take it
+    for (int len = 2; len <= n; ++len)
+        for (int l = 0; l + len <= n; ++l)
+            dp[l] = max(a[l] - dp[l + 1], a[l + len - 1] - dp[l]);   // after my move the opponent becomes the mover
+    return dp[0] >= 0;
+}
+```
+
+For win/lose games, a position is winning if **some** move leads to a losing position for the opponent; memoise over the state (LC 464 uses a bitmask). For several independent piles, the Sprague-Grundy rule applies: XOR the pile values, and the mover loses exactly when the result is 0 (Nim).
+
+## Probability DP (LC 688)
+
+```cpp
+// LC 688: probability that a knight is still on an n x n board after k random moves. Push probability forward, step by step.
+double knightProbability(int n, int k, int row, int col) {
+    const int dr[] = {1,2,2,1,-1,-2,-2,-1}, dc[] = {2,1,-1,-2,-2,-1,1,2};
+    vector<vector<double>> cur(n, vector<double>(n, 0)); cur[row][col] = 1;
+    while (k--) {
+        vector<vector<double>> next(n, vector<double>(n, 0));
+        for (int r = 0; r < n; ++r) for (int c = 0; c < n; ++c) if (cur[r][c] > 0)
+            for (int d = 0; d < 8; ++d) {
+                int nr = r + dr[d], nc = c + dc[d];
+                if (nr >= 0 && nc >= 0 && nr < n && nc < n) next[nr][nc] += cur[r][c] / 8;
+            }
+        cur = next;
+    }
+    double total = 0; for (auto& row_ : cur) total = accumulate(row_.begin(), row_.end(), total);
+    return total;
+}
+```
+
+Pushing forward gives probabilities. For **expected values**, work backward from the end states: `E[s] = cost + sum(p × E[next])`.
+
+## Speeding up the transition (LC 1696)
+
+When the transition takes the best of a window of earlier states, a [monotonic deque](#dsa-window) removes a factor of k.
+
+```cpp
+// LC 1696: dp[i] = a[i] + max(dp[i-k..i-1]). The window maximum comes from a monotonic deque: O(n) instead of O(nk).
+int maxResult(const vector<int>& a, int k) {
+    int n = a.size(); vector<int> dp(n); dp[0] = a[0]; deque<int> dq{0};
+    for (int i = 1; i < n; ++i) {
+        if (dq.front() < i - k) dq.pop_front();
+        dp[i] = a[i] + dp[dq.front()];
+        while (!dq.empty() && dp[dq.back()] <= dp[i]) dq.pop_back();
+        dq.push_back(i);
+    }
+    return dp[n - 1];
+}
+```
+
+| Transition | Speed-up |
+|---|---|
+| Max or min over the last k states | Monotonic deque, O(1) amortised |
+| Max or min over a range of **values** | [Segment tree](#dsa-range-page), O(log n) |
+| Sum over a range of states | Prefix sums, O(1) |
+| Min of `m[j]·x[i] + b[j]` | Convex hull trick, O(log n) or O(1) amortised |
+| Linear recurrence with huge n | [Matrix power](#dsa-bits-page), O(k³ log n) |
+
 ## How to approach an unknown DP in an interview
 
 1. Write the brute-force recursion with explicit parameters.
@@ -165,6 +234,11 @@ long long countNoAdjacentEqual(long long N) {
 | 1125 | Smallest Sufficient Team | Mask of skills | Hard |
 | 902 | Numbers At Most N Given Digit Set | Digit DP | Hard |
 | 233 | Number of Digit One | Digit DP | Hard |
+| 486 / 877 | Predict the Winner / Stone Game | Game, score difference | Medium |
+| 464 | Can I Win | Game over a bitmask | Medium |
+| 1406 | Stone Game III | Game, take 1 to 3 | Hard |
+| 688 / 837 | Knight Probability / New 21 Game | Probability | Medium |
+| 1696 / 1425 | Jump Game VI / Constrained Subsequence Sum | Monotonic deque | Medium / Hard |
 
 :::note Tested
 Source: `code/dsa/dp2.cpp`, compiled with `-std=c++20 -fsanitize=address,undefined`. Digit DP is cross-checked by brute force.
