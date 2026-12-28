@@ -1,6 +1,6 @@
 # Modern Java (17 to 25)
 
-Interviewers at product companies increasingly expect Java 17+ idioms: records for data, sealed types with pattern matching for closed domain models, and knowing what Java 21 and 25 (the current LTS releases) changed. Use them in machine-coding rounds; they make code shorter and safer.
+Interviewers at product companies increasingly expect Java 17+ idioms: records for data, sealed types with pattern matching for closed domain models, and knowing what Java 21 and 25 (the current LTS releases) changed. This hub targets Java 25. Use them in machine-coding rounds; they make code shorter and safer.
 
 ## What changed, LTS to LTS
 
@@ -11,7 +11,7 @@ Interviewers at product companies increasingly expect Java 17+ idioms: records f
 | 22 to 24 | Unnamed variables `_`, foreign function and memory API (final), stream gatherers (final in 24), class-file API, virtual threads no longer pin on `synchronized` (JEP 491, Java 24) |
 | **25** (LTS) | Scoped values (final), flexible constructor bodies (statements before `super(...)`), module import declarations, compact source files and instance `main`, compact object headers (product), AOT method profiling |
 
-Structured concurrency is still a preview in 25; mention it as the direction, not as production API.
+Structured concurrency is still a preview in 25, as are primitive types in patterns and stable values; mention them as the direction, not as production API.
 
 ## Records
 
@@ -104,7 +104,7 @@ static String newerApis() {
 
 ## Virtual threads in one paragraph
 
-Virtual threads (Java 21) are cheap threads scheduled by the JVM onto a few carrier threads; blocking I/O unmounts them instead of blocking an OS thread. They let you write simple blocking code (JDBC, HTTP clients) at high concurrency. They do not make CPU-bound work faster, and limited resources (a 50-connection DB pool) still need limits (a semaphore), not more threads. Full detail: [Executors and virtual threads](#java-executors-page).
+Virtual threads (Java 21) are cheap threads scheduled by the JVM onto a few carrier threads; blocking I/O unmounts them instead of blocking an OS thread. They let you write simple blocking code (JDBC, HTTP clients) at high concurrency. They do not make CPU-bound work faster, and limited resources (a 50-connection DB pool) still need limits (a semaphore), not more threads. Full detail: [Virtual threads and structured concurrency](#java-virtual-page).
 
 ## Quick check
 

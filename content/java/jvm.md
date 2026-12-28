@@ -35,7 +35,7 @@ Pod limit 2 GiB with `-Xmx2g` will be OOMKilled: metaspace, thread stacks, code 
 - Header: mark word (8 bytes: hash, lock bits, GC age) + class pointer (4 bytes compressed). Total 12 bytes, padded to 8-byte alignment.
 - `new Integer(1)` ≈ 16 bytes vs 4 for an `int`. A `HashMap` entry is ~32 bytes plus key and value objects.
 - **Compressed oops**: 32-bit references for heaps under ~32 GB. Crossing 32 GB makes every reference 8 bytes, so a 33 GB heap can hold less than a 31 GB heap.
-- **Compact object headers** (JEP 519, product in JDK 25, opt-in with `-XX:+UseCompactObjectHeaders`) shrink the header to 8 bytes: 10–20% less heap for object-heavy apps.
+- **Compact object headers** (JEP 519, a product feature in JDK 25, opt-in with `-XX:+UseCompactObjectHeaders`) shrink the header to 8 bytes: 10–20% less heap for object-heavy apps.
 
 ## Class loading
 
@@ -71,6 +71,8 @@ Tiered compilation makes code fast after warm-up. C2 optimisations worth naming:
 | GC behaviour? | `-Xlog:gc*:file=gc.log` and a GC log analyser |
 | Class histogram quickly? | `jcmd <pid> GC.class_histogram` |
 | Native memory? | Native Memory Tracking |
+
+How to read what these tools give you: [Profiling, benchmarking and incidents](#java-profiling-page).
 
 Always set `-XX:+HeapDumpOnOutOfMemoryError -XX:HeapDumpPath=...` in production (on a volume with space).
 

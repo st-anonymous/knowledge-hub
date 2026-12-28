@@ -22,6 +22,7 @@ Re-read the [LLD and machine coding framework](#playbook-lld) first. For each ca
 1. [JVM memory, class loading and JIT](#java-jvm-page): memory areas, container sizing, warm-up, the diagnostic tool table.
 2. [Garbage collection](#java-gc-page): G1 vs ZGC, reading symptoms, tuning order.
 3. Practise one incident story out loud: "pod OOMKilled with a healthy heap".
+4. Optional, about 1 hour: [Profiling, benchmarking and incidents](#java-profiling-page), then a first pass through the [Java question bank](#java-questions-page).
 
 ## DSA in C++ (about 5 hours)
 

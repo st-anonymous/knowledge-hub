@@ -107,7 +107,7 @@ Virtual threads are cheap user-mode threads scheduled by the JVM onto a few carr
 - **Limit concurrency with semaphores,** not pool sizes: 10,000 virtual threads can still overwhelm a database with 20 connections.
 - **Pinning:** before JDK 24, blocking inside `synchronized` pinned the carrier thread; JEP 491 (JDK 24) removed that for monitors. Native calls can still pin.
 - **ThreadLocals:** work but get expensive with millions of threads; scoped values are the replacement (finalised in JDK 25).
-- **Structured concurrency** (`StructuredTaskScope`) treats a group of subtasks as one unit with shared cancellation; still a preview API as of JDK 25.
+- **Structured concurrency** (`StructuredTaskScope`) treats a group of subtasks as one unit with shared cancellation; still a preview API as of JDK 25. See [virtual threads in depth](#java-virtual-page).
 
 ```java
 static int virtualThreads() throws Exception {
@@ -141,5 +141,5 @@ If it's I/O-bound with thread-per-request blocking (JDBC, REST clients) and thre
 :::
 
 :::note Tested
-The code on this page comes from `JavaInternalsDemo.java` (Java 21) in the hub's `code/java` folder, whose `main` checks every snippet, including the concurrency behaviour.
+The code on this page comes from `JavaInternalsDemo.java` (Java 25) in the hub's `code/java` folder, whose `main` checks every snippet, including the concurrency behaviour.
 :::

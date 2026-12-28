@@ -1,6 +1,6 @@
 # Java language core: what seniors are asked
 
-"Basics" questions at SDE2/SDE3 are traps for imprecise answers: equals and hashCode, immutability, string handling, generics and erasure, exceptions, and streams. This page gives the precise version of each.
+"Basics" questions at SDE2/SDE3 are traps for imprecise answers: equals and hashCode, immutability, string handling, generics and erasure, exceptions, and streams. This page gives the precise version of each. For more depth, continue with [objects and dispatch](#java-oop-page), [strings, numbers and dates](#java-values-page), [generics](#java-generics-page), [streams](#java-streams-page) and [exceptions and I/O](#java-io-page).
 
 ## equals and hashCode
 
