@@ -102,7 +102,7 @@ def sample(logits, temperature=1.0, top_p=1.0, rng=random.Random(0)) -> int:
 | Top-p (nucleus) | Sample only from the smallest set covering probability p |
 
 :::note Current APIs
-Some newer hosted models no longer accept sampling parameters at all and expose reasoning effort instead (for example, Anthropic's current models use an `effort` setting with adaptive thinking). The concepts still matter for open models and for explaining variability.
+Some newer hosted models no longer accept sampling parameters at all and expose reasoning effort instead (for example, Anthropic's current models reject `temperature`, `top_p` and `top_k` with an error, and use an `effort` setting with adaptive thinking). The concepts still matter for open models and for explaining variability.
 :::
 
 ## Context window, cost and latency

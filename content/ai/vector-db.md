@@ -52,6 +52,7 @@ On 3,000 random 32-dimensional vectors with 30 clusters, the tests measure recal
 "Similar documents **where tenant = X and date > Y**" is harder than it looks:
 - **Post-filtering** (search then filter) can return fewer than k results when the filter is selective.
 - **Pre-filtering** (filter then exact search) is accurate but slow for large matches.
+- **Iterative scans** (pgvector 0.8+) keep scanning the index until enough rows pass the filter, which fixes the "too few results" problem of post-filtering at the cost of more work.
 - Modern engines integrate filters into the graph traversal (filtered HNSW) or partition by the filter key (one index per tenant).
 
 ## Options

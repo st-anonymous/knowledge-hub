@@ -56,7 +56,7 @@ Always use `EXPLAIN (ANALYZE, BUFFERS)` on a realistic dataset.
 1. **Compare estimated rows with actual rows.** A 100× miss is the root cause of most bad plans (nested loop chosen for what turns out to be a million rows).
 2. **Look at `Buffers: shared hit/read`.** Reads mean disk or OS cache; high hit counts still mean lots of work.
 3. **Look for `Sort Method: external merge`** (spilling to disk: raise `work_mem` for that query) and `Rows Removed by Filter` (an index that does not match the predicate).
-4. **Fix the estimate before forcing the plan:** `ANALYZE`, raise the statistics target for skewed columns, or add **extended statistics** (`CREATE STATISTICS ... (dependencies, ndistinct)`) for correlated columns like `city` and `zip`.
+4. **Fix the estimate before forcing the plan:** `ANALYZE`, raise the statistics target for skewed columns, or add **extended statistics** (`CREATE STATISTICS ... (dependencies, ndistinct)`) for correlated columns like `city` and `zip`. Core Postgres had no planner hints for years; PostgreSQL 19 ships the `pg_plan_advice` and `pg_stash_advice` extensions to pin a plan. Treat them as an emergency tool, not the first fix.
 
 :::warn Classic traps
 - **Function or cast on the column** (`WHERE date(created_at) = ...`, or comparing `varchar` with a `numeric` parameter): the index cannot be used. Rewrite as a range or add an expression index.

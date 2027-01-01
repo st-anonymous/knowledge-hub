@@ -93,7 +93,7 @@ Lag per partition = log end offset minus committed offset. Growing lag means con
 ## Parallelism beyond partitions
 
 - **Within a consumer:** hand records to a worker pool, but then track per-partition completion and commit only the lowest fully processed offset. Libraries such as Confluent's Parallel Consumer do this, with ordering per key.
-- **Share groups (KIP-932):** a queue-style group where many consumers read the same partition and acknowledge records individually. Useful when ordering does not matter and you want more consumers than partitions.
+- **Share groups (KIP-932):** a queue-style group where many consumers read the same partition and acknowledge records individually. Useful when ordering does not matter and you want more consumers than partitions. Production ready since Kafka 4.2, which also lets a consumer renew its lock on a record that takes long to process (KIP-1222).
 
 ## Quick check
 

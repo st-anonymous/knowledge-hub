@@ -30,7 +30,7 @@ Read this the night before an interview. Each line links back to the page that e
 - **Consumer lag growing?** Scale consumers up to partition count, then optimise processing (batch, async I/O), then add partitions.
 - **Poison message?** Retry topic(s) with backoff, then a dead letter topic; never block the partition forever. [Patterns](#kafka-patterns)
 - **DB and Kafka must agree?** Transactional outbox + CDC, not dual writes.
-- **Queue semantics needed** (per-message ack, competing consumers beyond partition count)? Kafka 4.x share groups (KIP-932) or RabbitMQ/SQS.
+- **Queue semantics needed** (per-message ack, competing consumers beyond partition count)? Kafka share groups (KIP-932, production ready since 4.2) or RabbitMQ/SQS.
 
 ## Ten questions to answer in 60 seconds each
 

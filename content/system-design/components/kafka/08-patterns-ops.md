@@ -37,6 +37,7 @@ flowchart LR
 - Do not block a partition forever on one bad record: after N attempts, publish to a **dead letter topic** with headers holding the error, original topic, partition and offset.
 - Use **retry topics** with delays for transient errors so the main topic keeps flowing. Note this gives up strict ordering for retried keys.
 - Alert on DLQ volume and build a replay tool.
+- With **share groups**, the broker can do this for you: since Kafka 4.4 (KIP-1191) it moves records that cannot be processed to a dead letter topic set with the `errors.deadletterqueue.*` group configs. Regular consumer groups still need the pattern above.
 
 ## Transactional outbox
 

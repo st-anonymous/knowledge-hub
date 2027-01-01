@@ -41,7 +41,7 @@ flowchart LR
 - Clients cache the slot map. A wrong node answers `MOVED` (update the map) or `ASK` (slot is migrating, ask the other node once).
 - **Multi-key commands, transactions and Lua scripts must touch keys in one slot.** Use **hash tags**: `{user:42}:cart` and `{user:42}:profile` hash only the part in braces, so they share a slot.
 - Nodes gossip on a cluster bus; if a majority of primaries see a primary as failed, its replica is promoted.
-- Resharding moves slots online, key by key.
+- Resharding moves slots online. Classically this goes key by key, with `ASK` redirects meanwhile. Redis 8.4 added atomic slot migration (`CLUSTER MIGRATION`), which moves whole slots with their data, and `redis-cli --cluster reshard` uses it since 8.10.
 
 :::tip Hot keys
 Sharding does not help a single hot key: all traffic for it hits one primary. Fixes: client-side (near) caching with short TTL or Redis client-side caching (`CLIENT TRACKING`), replicate the key under N suffixes and read a random one, or split the value (counters split into N sub-counters summed on read).
@@ -53,7 +53,7 @@ Redis (and Redis Cluster) is **AP-leaning with asynchronous replication**: ackno
 
 ## Managed options
 
-ElastiCache/MemoryDB (MemoryDB adds a durable multi-AZ transaction log, so acknowledged writes survive), Azure Cache for Redis, GCP Memorystore, Redis Cloud. Mention MemoryDB when an interviewer wants Redis speed with durability.
+ElastiCache/MemoryDB (MemoryDB adds a durable multi-AZ transaction log, so acknowledged writes survive), Azure Managed Redis (the successor to Azure Cache for Redis, which is being retired), GCP Memorystore, Redis Cloud. Mention MemoryDB when an interviewer wants Redis speed with durability.
 
 ## Quick check
 

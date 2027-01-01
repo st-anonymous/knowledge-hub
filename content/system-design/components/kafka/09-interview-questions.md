@@ -93,7 +93,7 @@ Clarify: latency, ordering per account, sinks. Ingest to a topic keyed by accoun
 :::
 
 :::q[senior] Kafka or RabbitMQ for a task queue of image resize jobs?
-Jobs are independent, need per-message acks, maybe priorities and delays, and do not need replay. RabbitMQ (or SQS) fits better: competing consumers per message, no partition cap on workers, retries per message. Kafka works if you already run it and want replay or high volume, and share groups (KIP-932) now make queue semantics possible, but per-message routing and delay remain weaker.
+Jobs are independent, need per-message acks, maybe priorities and delays, and do not need replay. RabbitMQ (or SQS) fits better: competing consumers per message, no partition cap on workers, retries per message. Kafka works if you already run it and want replay or high volume, and share groups (KIP-932, production ready since 4.2, with dead letter queues since 4.4) give you competing consumers and per-message acks, but per-message routing, priorities and delay remain weaker.
 :::
 
 :::q[senior] How would you build a delayed message (deliver after 30 minutes) on Kafka?

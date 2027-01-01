@@ -77,15 +77,16 @@ flowchart LR
 | Command | Does | Locks |
 |---|---|---|
 | `VACUUM` | Marks dead tuple space reusable, updates visibility map, freezes | No blocking of reads or writes |
-| `VACUUM FULL` | Rewrites the table compactly, returns space to the OS | `ACCESS EXCLUSIVE`: blocks everything. Use `pg_repack` online instead |
+| `VACUUM FULL` | Rewrites the table compactly, returns space to the OS | `ACCESS EXCLUSIVE`: blocks everything. Use `REPACK (CONCURRENTLY)` (PostgreSQL 19) or the `pg_repack` extension online instead |
 | `ANALYZE` | Refreshes planner statistics | Light |
 
-Autovacuum triggers when dead tuples exceed `autovacuum_vacuum_threshold + scale_factor × rows`. The default scale factor (20%) is far too lazy for a 500M-row table: set a per-table scale factor of 0.01 or a fixed threshold, raise `autovacuum_vacuum_cost_limit`, and add workers for busy databases.
+Autovacuum triggers when dead tuples exceed `autovacuum_vacuum_threshold + scale_factor × rows`. The default scale factor (20%) is far too lazy for a 500M-row table: set a per-table scale factor of 0.01 or a fixed threshold, raise `autovacuum_vacuum_cost_limit`, and add workers for busy databases. PostgreSQL 19 also scores tables to decide which to vacuum first (`pg_stat_autovacuum_scores`) and can vacuum indexes with parallel workers (`autovacuum_max_parallel_workers`).
 
 ## Recent versions worth knowing
 
 - **PostgreSQL 17:** incremental backups with `pg_basebackup`, faster vacuum memory handling, logical replication slots that survive failover (failover slots).
 - **PostgreSQL 18:** asynchronous I/O for reads, `uuidv7()` for time-ordered UUIDs (better index locality than v4), skip scan on multicolumn B-tree indexes, and virtual generated columns.
+- **PostgreSQL 19** (November 2026): `REPACK` replaces `VACUUM FULL` and `CLUSTER`, and its `CONCURRENTLY` option blocks reads and writes only briefly at the end; `INSERT ... ON CONFLICT DO SELECT`; sequences in logical replication; `WAIT FOR LSN` for read-your-writes on a standby; JIT off by default. SQL/PGQ graph queries and `FOR PORTION OF` were in the betas but pulled before release, so older articles that list them are wrong.
 
 Mention version features only when relevant; interviewers care more about mechanisms.
 
@@ -100,7 +101,7 @@ An update whose new version fits on the same page and changes no indexed column,
 :::
 
 :::q[senior] Your 2 TB table's disk usage keeps growing although row count is flat. Walk through your investigation.
-Check `pg_stat_user_tables` for `n_dead_tup` and `last_autovacuum`; check for old transactions and replication slots holding back xmin (`pg_stat_activity`, `pg_replication_slots`); estimate bloat with `pgstattuple`. Fix the blocker first, then tune per-table autovacuum (lower scale factor, higher cost limit). Reclaim space online with `pg_repack`. Long-term: partition the table by time so old data is dropped with `DROP PARTITION` instead of `DELETE`.
+Check `pg_stat_user_tables` for `n_dead_tup` and `last_autovacuum`; check for old transactions and replication slots holding back xmin (`pg_stat_activity`, `pg_replication_slots`); estimate bloat with `pgstattuple`. Fix the blocker first, then tune per-table autovacuum (lower scale factor, higher cost limit). Reclaim space online with `REPACK (CONCURRENTLY)` on PostgreSQL 19, or `pg_repack` before it. Long-term: partition the table by time so old data is dropped with `DROP PARTITION` instead of `DELETE`.
 :::
 
 :::q[senior] Why does Postgres need a connection pooler, and what breaks in transaction pooling mode?

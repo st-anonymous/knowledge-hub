@@ -15,7 +15,7 @@ Each request picks a consistency level (CL): how many replicas must acknowledge.
 **Strong consistency rule:** if `R + W > RF`, every read overlaps the latest write. With RF 3, `LOCAL_QUORUM` writes (2) + `LOCAL_QUORUM` reads (2) = 4 > 3.
 
 :::warn It is still not linearizable everywhere
-Conflicts resolve by **last write wins on timestamps** (client or coordinator clocks). Two concurrent writes to the same cell: the higher timestamp wins, the other is silently lost. Clock skew makes this worse. For compare-and-set, use **lightweight transactions** (`INSERT ... IF NOT EXISTS`, `UPDATE ... IF version = ?`), which run Paxos (4 round trips; use sparingly). General multi-partition ACID transactions (CEP-15, built on the Accord protocol) are being developed; do not design around them yet.
+Conflicts resolve by **last write wins on timestamps** (client or coordinator clocks). Two concurrent writes to the same cell: the higher timestamp wins, the other is silently lost. Clock skew makes this worse. For compare-and-set, use **lightweight transactions** (`INSERT ... IF NOT EXISTS`, `UPDATE ... IF version = ?`), which run Paxos (4 round trips; use sparingly). General multi-partition ACID transactions (CEP-15, built on the Accord protocol) arrive with Cassandra 6.0, which was still in alpha in January 2027, with Accord off by default. Know the name, but do not design around them yet.
 :::
 
 ## How replicas converge
@@ -38,7 +38,8 @@ Avoid: using Cassandra as a queue, wide deletes in hot partitions, inserting nul
 
 - **Adding nodes** streams token ranges; vnodes make it smoother. Scale before disks pass ~50% (compaction needs room).
 - **Monitoring:** p99 read/write latency per table, pending compactions, dropped mutations, tombstones per read, partition size histograms, GC pauses (JVM; ScyllaDB avoids the JVM with a shard-per-core C++ design).
-- **Cassandra 5.0** brought Storage-Attached Indexes (SAI), vector search, trie-based memtables and SSTables, and the unified compaction strategy.
+- **Cassandra 5.0** brought Storage-Attached Indexes (SAI), vector search, trie-based memtables and SSTables, and the unified compaction strategy. It is the current stable line.
+- **Cassandra 6.0** (alpha) moves schema and topology changes out of gossip into an ordered log (transactional cluster metadata, CEP-21) and adds built-in automatic repair (CEP-37) next to Accord transactions.
 
 ## Cassandra vs alternatives
 

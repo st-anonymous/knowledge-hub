@@ -17,7 +17,7 @@ flowchart LR
 | **Physical streaming** | Ships WAL bytes; replica is a byte-identical copy | HA standby, read replicas | Whole cluster only; same major version |
 | **Synchronous** | Commit waits for named standby(s) to flush or apply | Zero data loss (RPO 0) | Adds a network round trip to every commit; if the standby dies, commits stall unless you list alternatives (`ANY 1 (s1, s2)`) |
 | **Asynchronous** (default) | Commit does not wait | Read scaling, cross-region DR | Failover can lose the last few transactions; replicas lag |
-| **Logical** | Decodes WAL into row changes; publish/subscribe per table | Zero-downtime major upgrades, CDC, partial replication | DDL is not replicated; needs primary keys; slots retain WAL if the consumer stops |
+| **Logical** | Decodes WAL into row changes; publish/subscribe per table | Zero-downtime major upgrades, CDC, partial replication | DDL is not replicated; sequences only from PostgreSQL 19; needs primary keys; slots retain WAL if the consumer stops |
 
 :::warn Replication slots can fill the disk
 A slot guarantees the primary keeps WAL until the consumer confirms it. A dead CDC connector or replica means WAL piles up until the disk is full and the primary stops. Set `max_slot_wal_keep_size` and alert on slot lag.
@@ -26,7 +26,7 @@ A slot guarantees the primary keeps WAL until the consumer confirms it. A dead C
 ### Read replicas and consistency
 
 Reads from an async replica can be stale (replica lag from milliseconds to seconds under load). Patterns:
-- **Read your writes:** route a user's reads to the primary for a few seconds after they write, or wait until the replica's replay LSN passes the write's LSN (`pg_last_wal_replay_lsn()`).
+- **Read your writes:** route a user's reads to the primary for a few seconds after they write, or wait until the replica's replay LSN passes the write's LSN (`pg_last_wal_replay_lsn()`, or the `WAIT FOR LSN` command in PostgreSQL 19).
 - **Monotonic reads:** pin a session to one replica.
 - Long queries on a replica can conflict with WAL replay (`canceling statement due to conflict with recovery`): `hot_standby_feedback = on` fixes that but bloats the primary.
 
@@ -82,5 +82,5 @@ Measure first: which tables and queries dominate (`pg_stat_statements`), WAL vol
 :::
 
 :::q[senior] How do you do a major version upgrade with near-zero downtime?
-Logical replication from the old cluster to a new cluster on the new version: copy schema, create publication and subscription, let it catch up, verify, then a short write freeze, wait for zero lag, sync sequences (logical replication does not replicate them), and switch the connection endpoint. Alternatively `pg_upgrade --link` with a short maintenance window, or the managed provider's blue/green deployment.
+Logical replication from the old cluster to a new cluster on the new version: copy schema, create publication and subscription, let it catch up, verify, then a short write freeze, wait for zero lag, sync sequences (logical replication covers them only from PostgreSQL 19, with `FOR ALL SEQUENCES`; copy them yourself from older versions), and switch the connection endpoint. Alternatively `pg_upgrade --link` with a short maintenance window, or the managed provider's blue/green deployment.
 :::

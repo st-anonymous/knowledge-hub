@@ -88,7 +88,7 @@ Single atomic statement: `UPDATE stock SET qty = qty - 1 WHERE sku = ? AND qty >
 :::
 
 :::q[mid] Why is "SELECT then INSERT if not exists" unsafe, and what do you use?
-Two transactions can both see "not exists" and both insert. Use a unique constraint plus `INSERT ... ON CONFLICT DO NOTHING / DO UPDATE` (upsert), which is atomic.
+Two transactions can both see "not exists" and both insert. Use a unique constraint plus `INSERT ... ON CONFLICT DO NOTHING / DO UPDATE` (upsert), which is atomic. For "get or create", PostgreSQL 19 adds `ON CONFLICT DO SELECT ... RETURNING`, which returns the existing row; before that, `DO NOTHING` returns no row and you select again.
 :::
 
 :::q[senior] You run payments at serializable. Throughput drops and you see many 40001 errors. What do you do?

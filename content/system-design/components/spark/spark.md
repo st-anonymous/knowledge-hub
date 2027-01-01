@@ -18,6 +18,7 @@ flowchart LR
 - **Catalyst** optimises DataFrame/SQL plans (predicate pushdown, column pruning, join reordering); **Tungsten** uses compact binary rows and code generation. Prefer DataFrames/SQL over RDDs.
 - **Adaptive Query Execution (AQE)**, on by default since Spark 3.2: re-plans at stage boundaries using real statistics (coalesces small shuffle partitions, switches to broadcast joins, splits skewed partitions).
 - **Spark 4.0** (2025): ANSI SQL mode by default, a `VARIANT` type for semi-structured data, Spark Connect as the client-server API, and Python data source APIs.
+- **Spark 4.1 and 4.2** (4.2 is the current line): real-time mode for streaming (below), declarative pipelines with automatic CDC upserts, a SQL `CHANGES` clause for row-level changes, geospatial types, Arrow-based Python UDFs by default, and Java 25 support.
 
 ## Joins
 
@@ -46,6 +47,8 @@ Spark usually reads and writes **open table formats** on object storage: **Apach
 ## Structured Streaming
 
 The same DataFrame API over an unbounded table, executed as micro-batches (100 ms to minutes). Checkpointing stores offsets and state; exactly-once with idempotent or transactional sinks. Good when latency of seconds is fine and the team already writes Spark; Flink for lower latency and heavy state.
+
+**Real-time mode** (`Trigger.RealTime`, since Spark 4.1) keeps long-running tasks instead of launching one batch after another, which brings latency down to milliseconds. In Spark 4.2 it is stateless only (no aggregations, deduplication or stream-stream joins), reads only from Kafka and needs `update` output mode. The Kafka sink is at-least-once. So "Spark cannot do low latency" is outdated, but Flink is still the answer for low latency **with** state.
 
 ## Questions
 
