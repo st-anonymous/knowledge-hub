@@ -67,7 +67,7 @@ URL rules check **who** may call an endpoint; most real breaches are **broken ob
 
 ## Service to service
 
-mTLS through a mesh, or OAuth 2 client credentials (`spring-boot-starter-oauth2-client` with a token cache) so each service has its own identity and scopes. Propagating the end user's token downstream is fine for user context, but do not let internal services trust headers that external clients could set.
+mTLS through a mesh, or OAuth 2 client credentials (`spring-boot-starter-security-oauth2-client`, without `security-` before Boot 4, with a token cache) so each service has its own identity and scopes. Propagating the end user's token downstream is fine for user context, but do not let internal services trust headers that external clients could set.
 
 ## Quick check
 

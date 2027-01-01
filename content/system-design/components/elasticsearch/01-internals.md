@@ -26,7 +26,7 @@ flowchart LR
 
 For each term, a **postings list** of document ids (with frequencies and positions). A query is analysed the same way, postings lists are intersected or unioned, and documents are scored with **BM25** (term frequency with saturation, inverse document frequency, length normalisation).
 
-Other per-field structures: **doc values** (columnar, on disk) for sorting and aggregations; **BKD trees** for numbers, dates and geo points; **HNSW graphs** for dense vectors (kNN search).
+Other per-field structures: **doc values** (columnar, on disk) for sorting and aggregations; **BKD trees** for numbers, dates and geo points; **HNSW graphs** for dense vectors (kNN search). Elasticsearch 9 also offers **DiskBBQ**, a cluster-based index of quantised vectors that reads from disk, so it needs far less RAM than HNSW.
 
 ## The write path
 

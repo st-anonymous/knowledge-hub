@@ -68,7 +68,7 @@ KIP-890 (Kafka 4.0) hardened transactions on the server side: the broker verifie
 
 ## Kafka Streams
 
-Setting `processing.guarantee=exactly_once_v2` in Kafka Streams wires all of this up: one transactional producer per stream thread, state store changelogs and output in the same transaction, offsets committed atomically.
+Setting `processing.guarantee=exactly_once_v2` in Kafka Streams wires all of this up: one transactional producer per stream thread, state store changelogs and output in the same transaction, offsets committed atomically. Since Kafka 4.2, Streams applications can also use a broker-side rebalance protocol (KIP-1071), the Streams counterpart of KIP-848.
 
 ## Patterns for external side effects
 

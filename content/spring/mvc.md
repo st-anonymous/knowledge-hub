@@ -70,7 +70,7 @@ class ApiErrors {
 | **`RestClient`** (Spring 6.1+) | Fluent synchronous client; the default choice for new blocking code |
 | HTTP interface clients (`@HttpExchange`) | Declarative interface backed by RestClient or WebClient |
 | `WebClient` | Reactive; also usable from blocking code |
-| `RestTemplate` | In maintenance mode |
+| `RestTemplate` | Deprecated since Spring Framework 7.1 (Boot 4.2): migrate to `RestClient` |
 | OpenFeign | Declarative, popular in Spring Cloud stacks |
 
 Always configure **connect and read timeouts**, a bounded connection pool, retries only for idempotent calls with backoff, and a circuit breaker (Resilience4j). Propagate trace context automatically via Micrometer Tracing.

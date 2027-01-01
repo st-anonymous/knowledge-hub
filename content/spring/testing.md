@@ -6,7 +6,7 @@ Senior engineers are expected to have opinions on **what** to test at which leve
 
 | Level | Tool | Tests | Speed |
 |---|---|---|---|
-| Unit | JUnit 5, AssertJ, Mockito (sparingly) | Domain logic, strategies, mappers; no Spring context | Milliseconds |
+| Unit | JUnit (6 with Boot 4), AssertJ, Mockito (sparingly) | Domain logic, strategies, mappers; no Spring context | Milliseconds |
 | Slice | `@WebMvcTest`, `@DataJpaTest`, `@JsonTest` | One layer with only its beans (controller + validation + error mapping; repository + real DB) | Seconds |
 | Integration | `@SpringBootTest` + **Testcontainers** | Real Postgres, Kafka, Redis in containers; full wiring | Seconds to tens of seconds |
 | Contract | Spring Cloud Contract, Pact | Provider and consumer agree on API and message shapes | Fast |
@@ -21,9 +21,9 @@ Principles: test behaviour, not implementation; prefer real dependencies over mo
 @Testcontainers
 class OrderFlowIT {
     @Container @ServiceConnection
-    static PostgreSQLContainer<?> pg = new PostgreSQLContainer<>("postgres:17");
+    static PostgreSQLContainer pg = new PostgreSQLContainer("postgres:18");
     @Container @ServiceConnection
-    static KafkaContainer kafka = new KafkaContainer("apache/kafka:3.9.0");
+    static KafkaContainer kafka = new KafkaContainer("apache/kafka:4.2.0");
 
     @Autowired OrderService orders;
     @Autowired OrderRepository repo;
@@ -36,6 +36,8 @@ class OrderFlowIT {
     }
 }
 ```
+
+The snippet uses Testcontainers 2 (Boot 4), where each container class lives in its module package, such as `org.testcontainers.postgresql`. In version 1 the Postgres class was generic (`PostgreSQLContainer<?>`). Pin the image to the version you run in production.
 
 `@ServiceConnection` (Boot 3.1+) wires container URLs into the application automatically. Reuse containers across test classes (singleton containers or the reuse feature) to keep the suite fast.
 
@@ -54,8 +56,8 @@ class OrderFlowIT {
 
 ## Keeping tests fast and reliable
 
-- Context caching: tests with the same configuration share one Spring context. Every `@MockitoBean` (formerly `@MockBean`) or property change creates a new context; standardise a few base configurations.
-- Parallel execution in JUnit 5 for unit tests; integration tests with isolated data (unique ids per test) rather than cleaning tables.
+- Context caching: tests with the same configuration share one Spring context. Every `@MockitoBean` (`@MockBean` before, removed in Boot 4) or property change creates a new context; standardise a few base configurations.
+- Parallel execution in JUnit for unit tests; integration tests with isolated data (unique ids per test) rather than cleaning tables.
 - Quarantine and fix flaky tests; a flaky suite trains people to ignore failures.
 - Mutation testing (PIT) occasionally to find assertions that check nothing.
 

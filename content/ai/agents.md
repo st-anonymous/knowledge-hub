@@ -152,7 +152,7 @@ With the Anthropic Python SDK the loop has the same shape: send `tools` with JSO
 ## Multi-agent and MCP
 
 - **Orchestrator and workers:** one agent plans and hands sub-tasks to workers with their own short contexts. Good for breadth (research many sources) and for keeping each context small. Costs more tokens and adds coordination failure modes.
-- **MCP (Model Context Protocol):** a standard way to expose tools and data to any compatible client, so one integration (Jira, Postgres, your internal API) serves many agents. In design answers, MCP is the "tool gateway" box with auth and audit.
+- **MCP (Model Context Protocol):** a standard way to expose tools and data to any compatible client, so one integration (Jira, Postgres, your internal API) serves many agents. In design answers, MCP is the "tool gateway" box with auth and audit. The July 2026 version of the spec made the protocol **stateless**: no handshake and no session header, every request carries its own client details, so an MCP server scales behind a plain load balancer like any HTTP service. A server that needs state returns a handle that the model passes back.
 
 ## Security: the lethal combination
 

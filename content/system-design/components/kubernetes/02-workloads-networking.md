@@ -38,7 +38,7 @@ strategy:
 
 Zero-downtime checklist:
 1. Readiness probe gates traffic to new pods.
-2. **Graceful shutdown:** on SIGTERM, stop accepting new work, finish in-flight requests, then exit within `terminationGracePeriodSeconds` (default 30 s). Spring Boot: `server.shutdown=graceful`.
+2. **Graceful shutdown:** on SIGTERM, stop accepting new work, finish in-flight requests, then exit within `terminationGracePeriodSeconds` (default 30 s). Spring Boot: `server.shutdown=graceful` (the default since 3.4).
 3. A short `preStop` sleep (5–10 s) so endpoint removal propagates to load balancers and kube-proxy before the app stops listening.
 4. **PodDisruptionBudget** so node drains do not take too many replicas at once.
 5. Backward-compatible changes (API and database) because old and new versions run together.
@@ -49,9 +49,9 @@ Canary and blue/green are done with two Deployments behind weighted routing (Gat
 
 | Scaler | Scales | Signal |
 |---|---|---|
-| **HPA** | Replica count | CPU or memory utilisation relative to **requests**, custom metrics (RPS, queue lag) |
+| **HPA** | Replica count | CPU or memory utilisation relative to **requests**, custom metrics (RPS, queue lag). Since 1.37 `minReplicas: 0` works by default (beta), but only with an object or external metric, because zero pods report no CPU |
 | **KEDA** | Replicas, including to zero | Event sources: Kafka lag, SQS depth, cron |
-| **VPA** | Requests and limits | Historical usage (recommendation mode is safest) |
+| **VPA** | Requests and limits | Historical usage (recommendation mode is safest). In-place pod resize, stable since 1.35, changes CPU and memory without recreating the pod; a JVM still keeps the heap size it started with |
 | **Cluster Autoscaler / Karpenter** | Nodes | Pending pods that cannot be scheduled |
 
 HPA reacts in tens of seconds; new nodes take minutes. For spiky traffic keep headroom (lower target utilisation), use scheduled scaling before known peaks, and scale on a leading signal (queue lag, RPS) rather than CPU.

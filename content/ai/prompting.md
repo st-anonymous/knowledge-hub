@@ -50,16 +50,18 @@ class Ticket(BaseModel):
 
 client = anthropic.Anthropic()
 response = client.messages.parse(
-    model="claude-opus-5-5",
+    model="claude-opus-5-6",
     max_tokens=16000,
     system=[{"type": "text", "text": SYSTEM, "cache_control": {"type": "ephemeral"}}],  # cache the stable prefix
     messages=[{"role": "user", "content": ticket_prompt(ticket_text)}],
     output_format=Ticket,
 )
-if response.stop_reason == "refusal":
-    ...  # handle declines before reading content
+if response.stop_reason != "end_turn":
+    raise RuntimeError(f"no usable output: {response.stop_reason}")   # refusal, max_tokens, schema_enforcement_failed
 ticket = response.parsed_output   # a validated Ticket instance
 ```
+
+Always check the stop reason first. Even with constrained decoding a reply can be a refusal, be cut off at `max_tokens`, or end as `schema_enforcement_failed` when the model could not match the schema. `parse()` can also raise a validation error on cut-off JSON, so catch that and retry a bounded number of times.
 
 ## Validate and retry (provider-agnostic)
 

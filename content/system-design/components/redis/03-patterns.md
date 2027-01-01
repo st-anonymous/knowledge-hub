@@ -34,6 +34,8 @@ SET lock:order:42 <random-token> NX PX 30000     # acquire with a lease
 if redis.call("GET", KEYS[1]) == ARGV[1] then return redis.call("DEL", KEYS[1]) else return 0 end
 ```
 
+From Redis 8.4, `DELEX lock:order:42 IFEQ <random-token>` does the same compare-and-delete in one command. Know the Lua version too, since many deployments run older Redis.
+
 :::warn Why this is not enough for correctness
 A process can pause (GC, VM stall) longer than the lease; the lock expires, another process acquires it, and now both act. Failover can also lose the lock key (async replication). **Redlock** (majority of 5 independent nodes) reduces the failover risk but not the pause problem. The fix is a **fencing token**: a monotonically increasing number issued with the lock, and the protected resource rejects writes with an older token. If the resource cannot check tokens, use Redis locks only for efficiency (avoid duplicate work), not for correctness, and use a consensus system (etcd, ZooKeeper) or database constraints when correctness matters.
 :::
@@ -47,7 +49,7 @@ A process can pause (GC, VM stall) longer than the lease; the lock expires, anot
 | Sliding window counter | Two fixed windows weighted by overlap | Close enough, O(1) memory |
 | Token bucket | Hash `{tokens, last_refill}` updated in Lua | Allows controlled bursts; the usual production choice |
 
-Run the check-and-update in **one Lua script** so it is atomic. The in-process version with strategies is the [rate limiter LLD](#lld-rate-limiter); the distributed design comes in the HLD case study.
+Run the check-and-update in **one Lua script** so it is atomic. Since Redis 8.8 a fixed window with a hard cap also fits in one command: `INCREX rl:42 BYINT 1 UBOUND 100 EX 60 ENX` returns the new value and the increment applied, and an applied increment of 0 means reject. The in-process version with strategies is the [rate limiter LLD](#lld-rate-limiter); the distributed design comes in the HLD case study.
 
 ## More patterns
 

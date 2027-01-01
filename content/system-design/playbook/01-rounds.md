@@ -14,10 +14,15 @@ Loops differ by company, but most MNC and product-company loops for these levels
 |---|---|---|---|---|
 | DSA / problem solving | 45 to 60 min, 1 or 2 rounds | One or two coding problems, optimal solution, clean code | High | Medium to high |
 | LLD or machine coding | 60 to 120 min | Model a system in classes; machine coding means running code in your IDE | High | Medium |
+| AI-assisted coding (some companies) | About 60 min | Work in a small multi-file codebase with an AI assistant: understand it, fix or extend it, verify the result | Medium to high | Medium to high |
 | HLD | 45 to 60 min | Architecture of a large system, scale and trade-offs | Medium (often lighter) | High, often decisive |
 | Hiring manager / behavioural | 45 to 60 min | Past projects, ownership, conflict, impact | Medium | High |
 
 Some companies merge LLD and HLD into one "system design" round and let you steer; ask the recruiter which format to expect.
+
+:::note AI-assisted coding rounds
+Candidate guides report that Meta has been replacing one of its two coding rounds with an AI-assisted one, and that Google has tried a similar format. Not every candidate gets it, and details change often, so ask your recruiter. You are judged on how you direct and check the assistant, not on how much it writes: read the code first, state your plan, ask for small pieces, run tests, and explain every line you keep. Practise DSA without AI as before, because the classic round has not gone away.
+:::
 
 ## LLD vs machine coding vs HLD
 
@@ -63,6 +68,10 @@ For your target (SDE2/3, 5 years, Java and Spring):
 
 :::q[basic] What is the difference between an LLD round and a machine coding round?
 Both model a system in classes. LLD is discussed on a whiteboard or doc, with a class diagram and key code. Machine coding requires a working, runnable program in your IDE within a fixed time (often 90 minutes), usually with in-memory storage and a driver that demos the flows. Machine coding weighs correctness, completeness and code structure more heavily.
+:::
+
+:::q[mid] In an AI-assisted coding round, what are interviewers looking for?
+That you stay in charge. Understand the existing code and the requirement before prompting, break the work into small steps, and give the assistant precise context. Then review its output as you would a pull request: check edge cases and complexity, run the tests, add missing ones, and reject what you cannot explain. Pasting a large generated solution and hoping it passes is the common way to fail.
 :::
 
 :::q[mid] What separates an SDE3 HLD answer from an SDE2 one?

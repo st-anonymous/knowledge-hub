@@ -41,7 +41,7 @@ See the full [Kafka revision sheet](#kafka-revision). Five lines: partitioned, r
 
 ## Flink and Spark
 
-[Flink](#flink-page): true streaming with event time and watermarks; keyed state with checkpoints (Chandy-Lamport style barriers) for exactly-once state; two-phase commit sinks for end-to-end exactly-once. [Spark](#spark-page): batch and micro-batch; narrow vs wide transformations, shuffles are the cost; skew fixed with salting or AQE; broadcast joins for small tables.
+[Flink](#flink-page): true streaming with event time and watermarks; keyed state with checkpoints (Chandy-Lamport style barriers) for exactly-once state; two-phase commit sinks for end-to-end exactly-once. [Spark](#spark-page): batch and micro-batch, with a millisecond real-time mode for stateless jobs since 4.1; narrow vs wide transformations, shuffles are the cost; skew fixed with salting or AQE; broadcast joins for small tables.
 
 ## Picking between them
 

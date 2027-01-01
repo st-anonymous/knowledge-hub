@@ -12,7 +12,7 @@
 | Throughput | Very high (GB/s per cluster) | Moderate (tens of thousands msg/s per node typical) | Effectively unlimited, per-request cost |
 | Pick when | Event streaming, CDC, many independent consumers, replay | Task queues with complex routing and per-message semantics | You want zero operations on AWS |
 
-RabbitMQ **quorum queues** (Raft-replicated) are the durable default today; classic mirrored queues are gone. Kafka's **share groups** bring queue-like per-message consumption to Kafka. Pulsar separates serving (brokers) from storage (BookKeeper), with native multi-tenancy and geo-replication.
+RabbitMQ **quorum queues** (Raft-replicated) are the durable default today; classic mirrored queues are gone. Kafka's **share groups** (production ready since 4.2) bring queue-like per-message consumption to Kafka. Pulsar separates serving (brokers) from storage (BookKeeper), with native multi-tenancy and geo-replication.
 
 :::q[mid] When would you pick RabbitMQ over Kafka?
 For work queues where each message is a task with its own retry, delay, priority and dead-lettering, with flexible routing rules, moderate volume, and no need to replay history. Kafka when events are facts many consumers read independently, at high volume, with replay and ordering by key.
@@ -37,7 +37,7 @@ With one language and Spring, libraries plus the platform (Spring Cloud Gateway 
 
 ## Object storage, data lakes and Iceberg
 
-- **Object storage** (S3, GCS, Azure Blob, MinIO): flat key → object, very high durability (11 nines), cheap, unlimited, strong read-after-write consistency on S3 since 2020, high per-request latency (tens of ms). Good for files, media, backups and the data lake. Not a filesystem: no atomic rename of directories, listing is slow, and small objects are costly per request.
+- **Object storage** (S3, GCS, Azure Blob; self-hosted options such as Ceph, since the open source MinIO repository is no longer maintained): flat key → object, very high durability (11 nines), cheap, unlimited, strong read-after-write consistency on S3 since 2020, high per-request latency (tens of ms). Good for files, media, backups and the data lake. Not a filesystem: no atomic rename of directories, listing is slow, and small objects are costly per request.
 - **Patterns:** pre-signed URLs for direct client upload and download, multipart upload for big files, lifecycle rules to move objects to colder tiers, versioning and object lock for protection.
 - **Data lake → lakehouse:** raw Parquet files on S3 lacked transactions and schema management. **Apache Iceberg** (and Delta Lake, Hudi) add a metadata layer: snapshots for ACID commits and time travel, schema and partition evolution, hidden partitioning, and file-level statistics for pruning. Engines (Spark, Flink, Trino, Snowflake, BigQuery, ClickHouse) read the same tables.
 

@@ -18,7 +18,7 @@ flowchart LR
 |---|---|---|
 | **Flink** | True streaming, per-event, rich state and event time | Low latency (ms to s), complex stateful logic, large state |
 | Kafka Streams | Library inside your service, state in RocksDB + changelog topics | Kafka-to-Kafka processing owned by an application team, no cluster to run |
-| Spark Structured Streaming | Micro-batches (or continuous mode) | Team already on Spark, seconds of latency fine, shared batch and streaming code |
+| Spark Structured Streaming | Micro-batches; real-time mode (Spark 4.1+) for stateless Kafka pipelines | Team already on Spark, seconds of latency fine, shared batch and streaming code |
 
 ## Runtime in one table
 
@@ -67,6 +67,8 @@ A slow operator fills network buffers; upstream slows down automatically (credit
 ## Flink SQL
 
 Much streaming ETL is now written in Flink SQL: windowed aggregations, temporal joins against changelog tables (CDC), and `MATCH_RECOGNIZE` for patterns. Mention it as the productivity path; the DataStream API for custom logic.
+
+**Versions:** Flink 2.0 (2025) removed the old DataSet API (batch now runs on DataStream or SQL) and introduced disaggregated state, where the ForSt backend keeps state in object storage so large jobs rescale and recover faster. Flink 2.4 came out in December 2026. Check upgrades for changed defaults: in 2.4, `CAST(bytes AS STRING)` fails on invalid UTF-8 instead of passing it through.
 
 ## Questions
 

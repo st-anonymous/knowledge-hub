@@ -58,6 +58,7 @@ Sorted sets are implemented as a **skip list plus a hash table**: the hash gives
 | `noeviction` | Writes fail with OOM error | Redis as a primary store or queue: never silently lose data |
 | `allkeys-lru` / `allkeys-lfu` | Evict approximately least recently / least frequently used of all keys | Pure cache (LFU resists one-off scans) |
 | `volatile-lru` / `volatile-ttl` | Evict only keys that have a TTL | Mixed cache and persistent data (better: separate instances) |
+| `allkeys-lrm` / `volatile-lrm` (Redis 8.6+) | Evict the least recently **modified** keys; reads do not keep a key alive | Entries that go stale with age even when read often |
 
 LRU is approximated by sampling a few keys (`maxmemory-samples`), not a true global LRU list. Compare with the exact [LRU cache LLD](#lld-lru).
 

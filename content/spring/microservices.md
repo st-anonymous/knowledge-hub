@@ -58,6 +58,8 @@ sequenceDiagram
 | Rate limiter | Protect yourself or a downstream |
 | Fallback | Cached data, defaults, or degraded feature |
 
+Spring Framework 7 has the two simplest ones built in: `@Retryable` and `@ConcurrencyLimit`, switched on with `@EnableResilientMethods`. Use Resilience4j when you need circuit breakers, rate limiters or their metrics.
+
 ## Other building blocks
 
 | Need | Spring / ecosystem option |

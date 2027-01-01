@@ -75,7 +75,7 @@ flowchart LR
 | Routing features | Minimal | Rich (exchanges, bindings) | Minimal | Moderate |
 
 :::note Version notes (Kafka 4.x)
-Kafka 4.0 (2025) removed ZooKeeper entirely: clusters run in **KRaft** mode. 4.0 also made the new consumer group protocol (KIP-848) generally available and introduced **share groups** (KIP-932, "queues for Kafka") as early access, which lets several consumers read the same partition with per-record acknowledgement. Tiered storage (KIP-405) became production ready in 3.9.
+Kafka 4.0 (2025) removed ZooKeeper entirely: clusters run in **KRaft** mode. 4.0 also made the new consumer group protocol (KIP-848) generally available. **Share groups** (KIP-932, "queues for Kafka"), which let several consumers read the same partition with per-record acknowledgement, became production ready in 4.2 (early 2026). Kafka 4.4 (October 2026) added dead letter queues for share groups. Tiered storage (KIP-405) has been production ready since 3.9.
 :::
 
 ## Quick check
