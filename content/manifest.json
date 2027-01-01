@@ -201,14 +201,14 @@
          "title": "Components",
          "file": "revision/components.md",
          "blurb": "Kafka, Postgres, Redis, Kubernetes, ES, Cassandra, Flink, Spark.",
-         "reviewed": "2026-12-16"
+         "reviewed": "2027-01-01"
         },
         {
          "id": "rev-java-spring",
          "title": "Java and Spring",
          "file": "revision/java-spring.md",
          "blurb": "Internals, concurrency, Spring proxies, transactions, JPA.",
-         "reviewed": "2026-12-28"
+         "reviewed": "2027-01-01"
         },
         {
          "id": "rev-dsa",
@@ -222,7 +222,7 @@
          "title": "AI",
          "file": "revision/ai.md",
          "blurb": "LLMs, RAG, vector search, agents, evals, GenAI design.",
-         "reviewed": "2026-12-16"
+         "reviewed": "2027-01-01"
         }
        ],
        "blurb": "One-page summaries per track, with links to every full page."
@@ -298,7 +298,7 @@
          "title": "Design rounds at SDE2 and SDE3",
          "file": "system-design/playbook/01-rounds.md",
          "blurb": "Round types, what is scored, how expectations change by level.",
-         "reviewed": "2026-12-16"
+         "reviewed": "2027-01-01"
         },
         {
          "id": "playbook-hld",
@@ -739,70 +739,70 @@
          "title": "Overview and when to use it",
          "file": "system-design/components/kafka/01-overview.md",
          "blurb": "The log abstraction, core vocabulary, Kafka vs queues.",
-         "reviewed": "2026-12-16"
+         "reviewed": "2027-01-01"
         },
         {
          "id": "kafka-architecture",
          "title": "Architecture and KRaft",
          "file": "system-design/components/kafka/02-architecture.md",
          "blurb": "Brokers, controllers, topics, partitions, request flow.",
-         "reviewed": "2026-12-16"
+         "reviewed": "2027-01-01"
         },
         {
          "id": "kafka-replication",
          "title": "Replication and durability",
          "file": "system-design/components/kafka/03-replication.md",
          "blurb": "Leaders, ISR, high watermark, acks, min.insync.replicas.",
-         "reviewed": "2026-12-16"
+         "reviewed": "2027-01-01"
         },
         {
          "id": "kafka-producers",
          "title": "Producers",
          "file": "system-design/components/kafka/04-producers.md",
          "blurb": "Batching, partitioning, idempotence, ordering.",
-         "reviewed": "2026-12-16"
+         "reviewed": "2027-01-01"
         },
         {
          "id": "kafka-consumers",
          "title": "Consumers and groups",
          "file": "system-design/components/kafka/05-consumers.md",
          "blurb": "Group coordination, rebalancing, offsets, lag.",
-         "reviewed": "2026-12-16"
+         "reviewed": "2027-01-01"
         },
         {
          "id": "kafka-semantics",
          "title": "Delivery semantics and transactions",
          "file": "system-design/components/kafka/06-semantics.md",
          "blurb": "At-most, at-least and exactly-once in practice.",
-         "reviewed": "2026-12-16"
+         "reviewed": "2027-01-01"
         },
         {
          "id": "kafka-storage",
          "title": "Storage internals",
          "file": "system-design/components/kafka/07-storage.md",
          "blurb": "Segments, indexes, retention, compaction, tiered storage, why it is fast.",
-         "reviewed": "2026-12-16"
+         "reviewed": "2027-01-01"
         },
         {
          "id": "kafka-patterns",
          "title": "Design patterns and operations",
          "file": "system-design/components/kafka/08-patterns-ops.md",
          "blurb": "Partition sizing, hot keys, DLQs, outbox, schemas, monitoring.",
-         "reviewed": "2026-12-16"
+         "reviewed": "2027-01-01"
         },
         {
          "id": "kafka-questions",
          "title": "Interview question bank",
          "file": "system-design/components/kafka/09-interview-questions.md",
          "blurb": "Graded questions with model answers.",
-         "reviewed": "2026-12-16"
+         "reviewed": "2027-01-01"
         },
         {
          "id": "kafka-revision",
          "title": "Revision sheet",
          "file": "system-design/components/kafka/10-revision.md",
          "blurb": "Numbers, mechanisms, decision rules and ten rapid questions.",
-         "reviewed": "2026-12-16"
+         "reviewed": "2027-01-01"
         }
        ]
       },
@@ -816,35 +816,35 @@
          "title": "Internals: MVCC, WAL, vacuum",
          "file": "system-design/components/postgres/01-internals.md",
          "blurb": "Process model, MVCC costs, what commit waits for, autovacuum.",
-         "reviewed": "2026-12-16"
+         "reviewed": "2027-01-01"
         },
         {
          "id": "pg-indexes",
          "title": "Indexes and query planning",
          "file": "system-design/components/postgres/02-indexes-queries.md",
          "blurb": "Index types, composite design, EXPLAIN, classic traps.",
-         "reviewed": "2026-12-16"
+         "reviewed": "2027-01-01"
         },
         {
          "id": "pg-transactions",
          "title": "Transactions and locking",
          "file": "system-design/components/postgres/03-transactions-locking.md",
          "blurb": "Isolation levels, anomalies, row locks, SKIP LOCKED, safe migrations.",
-         "reviewed": "2026-12-16"
+         "reviewed": "2027-01-01"
         },
         {
          "id": "pg-scaling",
          "title": "Replication, HA, partitioning, sharding",
          "file": "system-design/components/postgres/04-scaling-ha.md",
          "blurb": "Streaming and logical replication, Patroni, partitioning, Citus.",
-         "reviewed": "2026-12-16"
+         "reviewed": "2027-01-01"
         },
         {
          "id": "pg-questions",
          "title": "Interview questions",
          "file": "system-design/components/postgres/05-questions.md",
          "blurb": "Graded questions and scenarios with model answers.",
-         "reviewed": "2026-12-16"
+         "reviewed": "2027-01-01"
         }
        ]
       },
@@ -858,28 +858,28 @@
          "title": "Core model and data structures",
          "file": "system-design/components/redis/01-core.md",
          "blurb": "Why it is fast, structures per use case, eviction, atomicity.",
-         "reviewed": "2026-12-16"
+         "reviewed": "2027-01-01"
         },
         {
          "id": "redis-cluster",
          "title": "Persistence, replication, cluster",
          "file": "system-design/components/redis/02-persistence-cluster.md",
          "blurb": "RDB vs AOF, Sentinel, hash slots, hot keys, what you lose.",
-         "reviewed": "2026-12-16"
+         "reviewed": "2027-01-01"
         },
         {
          "id": "redis-patterns",
          "title": "Patterns and failure modes",
          "file": "system-design/components/redis/03-patterns.md",
          "blurb": "Cache-aside, stampedes, locks and fencing, rate limiting.",
-         "reviewed": "2026-12-16"
+         "reviewed": "2027-01-01"
         },
         {
          "id": "redis-questions",
          "title": "Interview questions",
          "file": "system-design/components/redis/04-questions.md",
          "blurb": "Graded questions and scenarios with model answers.",
-         "reviewed": "2026-12-16"
+         "reviewed": "2027-01-01"
         }
        ]
       },
@@ -893,21 +893,21 @@
          "title": "Architecture and the control loop",
          "file": "system-design/components/kubernetes/01-architecture.md",
          "blurb": "Components, what apply does, core objects, scheduling.",
-         "reviewed": "2026-12-16"
+         "reviewed": "2027-01-01"
         },
         {
          "id": "k8s-workloads",
          "title": "Running a service well",
          "file": "system-design/components/kubernetes/02-workloads-networking.md",
          "blurb": "Probes, resources, rollouts, autoscaling, networking.",
-         "reviewed": "2026-12-16"
+         "reviewed": "2027-01-01"
         },
         {
          "id": "k8s-questions",
          "title": "Interview questions",
          "file": "system-design/components/kubernetes/03-questions.md",
          "blurb": "Graded questions and scenarios with model answers.",
-         "reviewed": "2026-12-16"
+         "reviewed": "2027-01-01"
         }
        ]
       },
@@ -921,7 +921,7 @@
          "title": "Gateway, edge and load balancers",
          "file": "system-design/components/api-gateway/01-gateway.md",
          "blurb": "Responsibilities, products, failure modes, auth at the edge.",
-         "reviewed": "2026-12-16"
+         "reviewed": "2027-01-01"
         }
        ]
       },
@@ -935,14 +935,14 @@
          "title": "How search works inside",
          "file": "system-design/components/elasticsearch/01-internals.md",
          "blurb": "Inverted index, write and read paths, refresh, shards.",
-         "reviewed": "2026-12-16"
+         "reviewed": "2027-01-01"
         },
         {
          "id": "es-design",
          "title": "Elasticsearch in system design",
          "file": "system-design/components/elasticsearch/02-in-design.md",
          "blurb": "CDC sync, relevance, failure modes, scenarios.",
-         "reviewed": "2026-12-16"
+         "reviewed": "2027-01-01"
         }
        ]
       },
@@ -956,14 +956,14 @@
          "title": "Architecture and data modelling",
          "file": "system-design/components/cassandra/01-architecture-modeling.md",
          "blurb": "Leaderless ring, LSM, query-first tables, bounded partitions.",
-         "reviewed": "2026-12-16"
+         "reviewed": "2027-01-01"
         },
         {
          "id": "cassandra-ops",
          "title": "Consistency, repair, operations",
          "file": "system-design/components/cassandra/02-consistency-ops.md",
          "blurb": "Tunable consistency, LWT, tombstones, repair, scenarios.",
-         "reviewed": "2026-12-16"
+         "reviewed": "2027-01-01"
         }
        ]
       },
@@ -977,7 +977,7 @@
          "title": "Flink",
          "file": "system-design/components/flink/flink.md",
          "blurb": "Event time, watermarks, keyed state, checkpoints, exactly-once.",
-         "reviewed": "2026-12-16"
+         "reviewed": "2027-01-01"
         }
        ]
       },
@@ -991,7 +991,7 @@
          "title": "Spark",
          "file": "system-design/components/spark/spark.md",
          "blurb": "Stages and shuffles, joins, skew, lakehouse context.",
-         "reviewed": "2026-12-16"
+         "reviewed": "2027-01-01"
         }
        ]
       },
@@ -1005,14 +1005,14 @@
          "title": "Datastores compared",
          "file": "system-design/components/comparisons/datastores.md",
          "blurb": "ClickHouse, MongoDB and a store-selection table.",
-         "reviewed": "2026-12-16"
+         "reviewed": "2027-01-01"
         },
         {
          "id": "cmp-messaging",
          "title": "Messaging, mesh and lake",
          "file": "system-design/components/comparisons/messaging-mesh-lake.md",
          "blurb": "RabbitMQ vs Kafka vs SQS, service mesh, S3 and Iceberg.",
-         "reviewed": "2026-12-16"
+         "reviewed": "2027-01-01"
         }
        ]
       }
@@ -1782,7 +1782,7 @@
          "title": "Container, DI and proxies",
          "file": "spring/core-di.md",
          "blurb": "Bean lifecycle, scopes, proxies, self-invocation, with a tested mini container.",
-         "reviewed": "2026-12-16"
+         "reviewed": "2027-01-01"
         }
        ]
       },
@@ -1796,7 +1796,7 @@
          "title": "Spring Boot internals",
          "file": "spring/boot.md",
          "blurb": "Auto-configuration, configuration precedence, startup, Actuator, versions.",
-         "reviewed": "2026-12-16"
+         "reviewed": "2027-01-01"
         }
        ]
       }
@@ -1816,7 +1816,7 @@
          "title": "Spring MVC and REST",
          "file": "spring/mvc.md",
          "blurb": "Request flow, threading, API design, errors, HTTP clients.",
-         "reviewed": "2026-12-16"
+         "reviewed": "2027-01-01"
         }
        ]
       },
@@ -1830,7 +1830,7 @@
          "title": "Transactions",
          "file": "spring/transactions.md",
          "blurb": "How @Transactional works, propagation, traps, outbox.",
-         "reviewed": "2026-12-16"
+         "reviewed": "2027-01-01"
         }
        ]
       },
@@ -1844,7 +1844,7 @@
          "title": "Spring Data JPA and Hibernate",
          "file": "spring/jpa.md",
          "blurb": "Persistence context, N+1, batching, locking, when to use SQL.",
-         "reviewed": "2026-12-16"
+         "reviewed": "2027-01-01"
         }
        ]
       }
@@ -1864,7 +1864,7 @@
          "title": "Spring Security",
          "file": "spring/security.md",
          "blurb": "Filter chain, JWT resource server, method security, CSRF and CORS.",
-         "reviewed": "2026-12-16"
+         "reviewed": "2027-01-01"
         }
        ]
       },
@@ -1878,7 +1878,7 @@
          "title": "Microservice patterns",
          "file": "spring/microservices.md",
          "blurb": "Boundaries, sagas, outbox, resilience, monolith or not.",
-         "reviewed": "2026-12-16"
+         "reviewed": "2027-01-01"
         }
        ]
       },
@@ -1892,7 +1892,7 @@
          "title": "Testing Spring services",
          "file": "spring/testing.md",
          "blurb": "Test levels, Testcontainers, testing concurrency, retries and N+1.",
-         "reviewed": "2026-12-16"
+         "reviewed": "2027-01-01"
         }
        ]
       }
@@ -1919,7 +1919,7 @@
          "title": "LLM basics for engineers",
          "file": "ai/llm-basics.md",
          "blurb": "Tokens, context, sampling, cost and latency budgets.",
-         "reviewed": "2026-12-16"
+         "reviewed": "2027-01-01"
         }
        ]
       },
@@ -1933,7 +1933,7 @@
          "title": "Prompting and structured output",
          "file": "ai/prompting.md",
          "blurb": "Templates, schemas, validation and retry, prompt injection.",
-         "reviewed": "2026-12-16"
+         "reviewed": "2027-01-01"
         }
        ]
       }
@@ -1953,7 +1953,7 @@
          "title": "RAG end to end",
          "file": "ai/rag.md",
          "blurb": "Chunking, embeddings, hybrid retrieval, grounding, retrieval evals.",
-         "reviewed": "2026-12-16"
+         "reviewed": "2027-01-01"
         }
        ]
       },
@@ -1967,7 +1967,7 @@
          "title": "Vector databases",
          "file": "ai/vector-db.md",
          "blurb": "Flat, IVF, HNSW, recall vs latency, filtering, pgvector.",
-         "reviewed": "2026-12-16"
+         "reviewed": "2027-01-01"
         }
        ]
       },
@@ -1981,7 +1981,7 @@
          "title": "Agents and tool use",
          "file": "ai/agents.md",
          "blurb": "The agent loop, tool validation, permissions, stop conditions, security.",
-         "reviewed": "2026-12-16"
+         "reviewed": "2027-01-01"
         }
        ]
       },
@@ -1995,7 +1995,7 @@
          "title": "Evaluating LLM features",
          "file": "ai/evaluation.md",
          "blurb": "Datasets, graders, LLM judges, confidence intervals, regression gates.",
-         "reviewed": "2026-12-16"
+         "reviewed": "2027-01-01"
         }
        ]
       }
@@ -2015,7 +2015,7 @@
          "title": "GenAI system design",
          "file": "ai/genai-system-design.md",
          "blurb": "A support assistant end to end: retrieval, tools, safety, cost.",
-         "reviewed": "2026-12-16"
+         "reviewed": "2027-01-01"
         }
        ]
       }
