@@ -147,7 +147,7 @@ Long runs blow the context window with old tool output. Options in rising order 
 
 ## Calling a real model
 
-With the Anthropic Python SDK the loop has the same shape: send `tools` with JSON schemas, and while the response's `stop_reason` is `"tool_use"`, run each `tool_use` block and send back a `tool_result` block with the same id (set `is_error` for failures). The SDK also ships a tool runner (`client.beta.messages.tool_runner`) that runs this loop for you, and Anthropic offers hosted agents if you do not want to run the loop yourself. Treat the exact API as something to look up when you build it; the interview is about the loop's responsibilities.
+With the Anthropic Python SDK the loop has the same shape: send `tools` with JSON schemas, and while the response's `stop_reason` is `"tool_use"`, run each `tool_use` block and send back a `tool_result` block with the same id (set `is_error` for failures). The SDK also ships a tool runner (`client.beta.messages.tool_runner`) that runs this loop for you, and Anthropic offers hosted agents if you do not want to run the loop yourself. For framework versions of this loop, see [LangChain and LangGraph](#ai-langgraph-page); for serving tools to many clients, see [MCP](#ai-mcp-page). Treat the exact API as something to look up when you build it; the interview is about the loop's responsibilities.
 
 ## Multi-agent and MCP
 

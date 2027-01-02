@@ -59,6 +59,18 @@ Run the check-and-update in **one Lua script** so it is atomic. The in-process v
 - **Geo search:** `GEOADD drivers lon lat id`, `GEOSEARCH ... BYRADIUS 2 km`; update positions every few seconds.
 - **Streams as a queue:** consumer groups with `XREADGROUP`, `XACK`, and `XAUTOCLAIM` for stuck messages; cap with `MAXLEN ~`. Good for modest volume; prefer Kafka for long retention, replay at scale and high throughput.
 
+## Redis in AI applications
+
+Job descriptions for AI platform roles list Redis for these jobs:
+
+| Use | Shape | Watch out for |
+|---|---|---|
+| **Semantic cache** | Embed the question, find the nearest cached question by vector search, return its answer if it is close enough | A loose threshold returns a wrong answer with confidence. Scope entries by tenant, permissions, model and prompt version, and expire them |
+| **Exact cache** | Hash of model, prompt and parameters as the key | Safe but rarely hits for free text. Good for embeddings of unchanged chunks |
+| **Vector search** | Redis query engine (HNSW or flat indexes with filters), or vector sets (`VADD`, `VSIM`) since Redis 8 | Vectors live in RAM. See [vector databases](#ai-vector-page) for sizing |
+| **Conversation and agent state** | History per session with a TTL, or a [LangGraph checkpointer](#ai-langgraph-page) | Eviction deletes a paused run. Use `noeviction` and persistence, apart from the cache |
+| **Token budgets** | Rate limit on tokens rather than requests, per user or tenant | The output size is unknown up front: reserve an estimate, then correct it |
+
 ## Redis vs alternatives (one line each)
 
 | Instead of Redis | When |
@@ -77,4 +89,8 @@ Two concurrent writers can update the cache in a different order than they commi
 
 :::q[senior] Is a Redis lock safe for preventing double charging a customer?
 No, not by itself: lease expiry during a pause and failover can let two holders proceed. Prevent double charging with an idempotency key enforced by a unique constraint in the payments database (or the payment provider's idempotency key), and use the Redis lock only to avoid wasted concurrent work.
+:::
+
+:::q[senior] Would you put a semantic cache in front of an LLM support bot?
+Only for questions whose answer is the same for everyone, such as policy questions. Personal questions ("where is my order") must bypass it. Start with a strict similarity threshold, tune it on labelled question pairs that look alike but need different answers, and clear entries when the source document changes. Report hit rate together with wrong-hit rate, since a cache that answers the wrong question costs more than the tokens it saves.
 :::

@@ -70,6 +70,30 @@ LRU is approximated by sampling a few keys (`maxmemory-samples`), not a true glo
 | `WATCH` + `MULTI` | Optimistic check-and-set; `EXEC` fails if a watched key changed | Retry loop under contention |
 | Lua script / Functions (`EVAL`, `FCALL`) | Whole script runs atomically, can branch on reads | Blocks the node while it runs; in a cluster all keys must be in one slot |
 
+## Lua scripting
+
+A script runs inside Redis as one atomic step, so a read, a decision and a write cannot interleave with another client. It also turns several round trips into one.
+
+```lua
+-- fixed-window limiter. KEYS[1] = counter, ARGV[1] = window seconds, ARGV[2] = limit
+local n = redis.call('INCR', KEYS[1])
+if n == 1 then redis.call('EXPIRE', KEYS[1], ARGV[1]) end
+return n <= tonumber(ARGV[2]) and 1 or 0
+```
+
+Run it with `EVAL "<script>" 1 rl:42 60 100`: the `1` is the number of keys, then come the keys, then the arguments. `KEYS` and `ARGV` count from 1, and arguments arrive as strings. Lock release is in [Patterns](#redis-patterns); a token bucket is in the [rate limiter case study](#hld-rate-limiter).
+
+| Topic | What to know |
+|---|---|
+| `EVALSHA` | Runs a cached script by SHA1, saving bandwidth. The cache is volatile (lost on restart, failover or `SCRIPT FLUSH`), so on `NOSCRIPT` load it again or fall back to `EVAL`. Inside a pipeline use plain `EVAL` |
+| Errors | `redis.call` raises and stops the script; `redis.pcall` returns the error so the script can handle it |
+| No rollback | Writes made before a runtime error stay. Validate first, write last |
+| Blocking | Nothing else runs meanwhile, so keep scripts short and loops bounded. `SCRIPT KILL` works only if the script has not written yet |
+| Keys | Pass every key through `KEYS`, never build names inside the script. In a cluster they must share a slot: use [hash tags](#redis-cluster) |
+| Functions (Redis 7+) | `FUNCTION LOAD` and `FCALL`: named libraries that are persisted and replicated with the data, so there is no `NOSCRIPT` handling. In a cluster, load them on every master yourself |
+
+From Spring, `StringRedisTemplate.execute(new DefaultRedisScript<>(lua, Long.class), keys, args...)` tries `EVALSHA` and falls back to `EVAL`. A template with JSON or JDK serializers would encode string arguments and break `tonumber`.
+
 ## Quick check
 
 :::q[mid] Why is Redis single-threaded, and is that a scalability limit?
@@ -82,4 +106,8 @@ A sorted set: `ZINCRBY board delta user` and `ZREVRANGE board 0 99 WITHSCORES`. 
 
 :::q[senior] Memory usage keeps growing although you set TTLs. What do you check?
 Keys without TTL (`INFO keyspace` shows keys vs expires; scan a sample with `OBJECT` and `TTL`); big keys (`redis-cli --bigkeys`, `MEMORY USAGE`); fragmentation (`mem_fragmentation_ratio` above 1.5: enable `activedefrag`); client output buffers from slow pub/sub subscribers or replicas; the replication backlog; and copy-on-write memory during RDB/AOF rewrite forks.
+:::
+
+:::q[mid] A Lua script fails halfway through. What happens to the writes it already made?
+They stay. Atomic here means isolated (no other command interleaves), not all-or-nothing. Check types, balances and arguments before the first write, and use `redis.pcall` where you want to handle an error and compensate inside the script.
 :::

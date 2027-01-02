@@ -9,6 +9,7 @@ Budget: about 16 hours. From this week, at least a third of your time is recall 
 1. [Agents and tool use](#ai-agents-page): run `agent_demo.py`, then add a new tool and a test for a new stop condition.
 2. [Evaluating LLM features](#ai-eval-page): graders, confidence intervals, slice gates. Change the candidate in `eval_demo.py` and see when the gate blocks it.
 3. [GenAI system design](#ai-system-design-page): do it as a timed 45-minute mock first, then compare.
+4. Optional, if the job description names them: [LangChain and LangGraph](#ai-langgraph-page) and [MCP](#ai-mcp-page). Run both demos, then explain node replay and the stateless MCP change without notes.
 
 ## HLD (about 4 hours)
 

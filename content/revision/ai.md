@@ -7,6 +7,8 @@
 | [RAG](#ai-rag-page) | Chunk with overlap and metadata; hybrid (BM25 plus vectors) with RRF; rerank; cite sources; evaluate retrieval and generation separately |
 | [Vector databases](#ai-vector-page) | Exact search is O(n); IVF and HNSW trade recall for speed; filtered search is the hard part; pgvector is enough for millions of vectors |
 | [Agents](#ai-agents-page) | Model chooses steps, code owns tools, validation, permissions, budgets and stop conditions; errors go back as data |
+| [LangChain and LangGraph](#ai-langgraph-page) | LangChain is components, LangGraph is the stateful runtime; reducers merge updates; checkpoints per thread; `interrupt()` for approvals; nodes replay from the first line, so make side effects idempotent |
+| [MCP](#ai-mcp-page) | An API whose caller is a model; tools, resources, prompts; stdio local, Streamable HTTP remote; stateless since July 2026; never pass tokens through |
 | [Evaluation](#ai-eval-page) | Real cases with slices; code graders first, calibrated LLM judges second; confidence intervals; gate on slices |
 | [GenAI system design](#ai-system-design-page) | Treat the model as an unreliable dependency: scoped tools, output checks, fallbacks, cost per resolved task |
 
