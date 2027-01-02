@@ -1986,6 +1986,34 @@
        ]
       },
       {
+       "id": "ai-langgraph",
+       "title": "LangChain and LangGraph",
+       "blurb": "Components, stateful graphs, human approval.",
+       "pages": [
+        {
+         "id": "ai-langgraph-page",
+         "title": "LangChain and LangGraph",
+         "file": "ai/langgraph.md",
+         "blurb": "Which layer to use, state and reducers, checkpoints, interrupts, replay, Java options.",
+         "reviewed": "2027-01-02"
+        }
+       ]
+      },
+      {
+       "id": "ai-mcp",
+       "title": "MCP",
+       "blurb": "Connecting models to tools and data.",
+       "pages": [
+        {
+         "id": "ai-mcp-page",
+         "title": "Model Context Protocol (MCP)",
+         "file": "ai/mcp.md",
+         "blurb": "Hosts, clients and servers, transports, the stateless 2026 spec, security, tool design.",
+         "reviewed": "2027-01-02"
+        }
+       ]
+      },
+      {
        "id": "ai-eval",
        "title": "Evaluation",
        "blurb": "Offline evals, LLM judges, monitoring.",

@@ -19,3 +19,8 @@
 - Java and Spring revision sheet covers the new pages. Study plan weeks 2 and 3 list some of them as optional reading.
 - New tested code: `LanguageDemo`, `CollectionsStreamsDemo`, `ConcurrencyToolsDemo`, `StructuredDemo` (uses preview features) and `StringJoinBenchmark` (JMH).
 - Java memory model: what changes when a write sits inside, before or after a `synchronized` block (atomicity, visibility, reordering), with a quick check question.
+
+## 2027-01-02
+- AI: two new pages, LangChain and LangGraph, and Model Context Protocol (2026-07-28 spec), with 12 interview questions and tested code (`langgraph_demo.py`, `mcp_demo.py`).
+- Redis patterns: Redis in AI applications (semantic cache, vector search, agent state, token budgets) and one question.
+- AI revision sheet, week 11 and the agents page link to the new pages.
